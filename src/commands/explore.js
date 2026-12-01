@@ -28,7 +28,7 @@ import {
   SHUSHAN_IMMUNITIES,
 } from "../shushan.js";
 import { persistSave } from "../storage.js";
-import { evaluateMortalLifespan, getPlayerAge } from "../story_db.js";
+import { evaluateMortalLifespan, getPlayerAge, syncWorldStoryOnTimeAdvance } from "../story_db.js";
 import { advanceTime } from "../time.js";
 
 const VALID_DIRS = new Set(["north", "south", "east", "west"]);
@@ -79,11 +79,17 @@ function serializeRoomData(room, save, worldData, lang) {
     });
   }
 
+  const isCrisisBrewing = Boolean(
+    room.crisis_node && save.story_db?.nodes?.[room.crisis_node]?.status === "brewing"
+  );
+  const roomDescObj = isCrisisBrewing && room.crisis_desc ? room.crisis_desc : room.desc;
+  const roomEnvObj = isCrisisBrewing && room.crisis_env_hints ? room.crisis_env_hints : room.env_hints;
+
   return {
     type: "room",
     id: room.id,
     name: room.name[lang] ?? room.name.zh,
-    desc: room.desc[lang] ?? room.desc.zh,
+    desc: roomDescObj[lang] ?? roomDescObj.zh,
     exits: Object.entries(room.exits).map(([dir, destId]) => {
       const dest = worldData.roomsById[destId];
       return {
@@ -92,7 +98,7 @@ function serializeRoomData(room, save, worldData, lang) {
         room_name: dest ? (dest.name[lang] ?? dest.name.zh) : destId,
       };
     }),
-    env_hints: room.env_hints?.[lang] ?? room.env_hints?.zh ?? [],
+    env_hints: roomEnvObj?.[lang] ?? roomEnvObj?.zh ?? [],
     capabilities: {
       can_rest: room.can_rest,
       rest_cost: room.rest_cost,
@@ -443,6 +449,8 @@ function handleWorldTravel({ targetRoomId, modeArg, save, worldData, config, rng
   const timeRes = advanceTime(save.world, player, quote.ke, { inCombat: false, worldData });
   events.push(...timeRes.events);
 
+  const storySync = syncWorldStoryOnTimeAdvance(save, { rng, lang });
+
   player.room_id = targetRoomId;
   syncCompanionsToRoom(save, targetRoomId);
   if (!player.explored_rooms.includes(targetRoomId)) {
@@ -461,13 +469,22 @@ function handleWorldTravel({ targetRoomId, modeArg, save, worldData, config, rng
       age_at_death: lifeRes.age,
       detail: worldEnding.summary,
     });
+  } else if (storySync.world_ending) {
+    worldEnding = storySync.world_ending;
+    events.push({
+      type: EVENT_TYPES.DEMO_CLEARED,
+      world_ending: true,
+      ending_id: worldEnding.id,
+      ending_name: worldEnding.name,
+      detail: worldEnding.summary,
+    });
   }
 
   player.turn_count = (player.turn_count ?? 0) + 1;
   persistSave(
     activeSlot,
     save,
-    worldEnding ? ["meta", "player", "world", "story_db"] : ["meta", "player", "world"]
+    worldEnding || storySync.changed ? ["meta", "player", "world", "story_db"] : ["meta", "player", "world"]
   );
   writeMapSvg(worldData, player.explored_rooms, player.room_id, lang);
 
@@ -488,6 +505,7 @@ function handleWorldTravel({ targetRoomId, modeArg, save, worldData, config, rng
       silver_spent: quote.silver,
       ke_elapsed: quote.ke,
       shichen_elapsed: Number((quote.ke / 8).toFixed(2)),
+      ...(storySync.progressed.length > 0 ? { world_events: storySync.progressed } : {}),
       ...(worldEnding ? { game_ended: true, world_ending: worldEnding } : {}),
     },
     gmHint: maybeGmHint(player, config, {
@@ -561,14 +579,39 @@ export function handleGo({ args, flags = {}, save, worldData, config, rng, activ
   }
   save.player.stats.jingli = Math.max(0, save.player.stats.jingli - 1);
 
+  const lang = save.meta.lang === "en" ? "en" : "zh";
   const timeRes = advanceTime(save.world, save.player, 1, { inCombat: false, worldData });
   events.push(...timeRes.events);
 
-  save.player.turn_count = (save.player.turn_count ?? 0) + 1;
-  persistSave(activeSlot, save, ["meta", "player", "world"]);
+  const storySync = syncWorldStoryOnTimeAdvance(save, { rng, lang });
+  let worldEnding = null;
+  if (storySync.world_ending) {
+    worldEnding = storySync.world_ending;
+    events.push({
+      type: EVENT_TYPES.DEMO_CLEARED,
+      world_ending: true,
+      ending_id: worldEnding.id,
+      ending_name: worldEnding.name,
+      detail: worldEnding.summary,
+    });
+  }
 
-  const lang = save.meta.lang === "en" ? "en" : "zh";
+  save.player.turn_count = (save.player.turn_count ?? 0) + 1;
+  persistSave(
+    activeSlot,
+    save,
+    storySync.changed || worldEnding ? ["meta", "player", "world", "story_db"] : ["meta", "player", "world"]
+  );
+
   writeMapSvg(worldData, save.player.explored_rooms, save.player.room_id, lang);
+
+  const goData =
+    storySync.progressed.length > 0 || worldEnding
+      ? {
+          ...(storySync.progressed.length > 0 ? { world_events: storySync.progressed } : {}),
+          ...(worldEnding ? { game_ended: true, world_ending: worldEnding } : {}),
+        }
+      : undefined;
 
   return buildSuccessEnvelope({
     activeSlot,
@@ -576,7 +619,12 @@ export function handleGo({ args, flags = {}, save, worldData, config, rng, activ
     hud: buildHud(save, worldData),
     context: buildContext(save, worldData),
     events,
-    gmHint: maybeGmHint(save.player, config, { lang }),
+    ...(goData ? { data: goData } : {}),
+    gmHint: maybeGmHint(save.player, config, {
+      force: Boolean(worldEnding),
+      lang,
+      ended: Boolean(worldEnding),
+    }),
   });
 }
 

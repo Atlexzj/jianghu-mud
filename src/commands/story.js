@@ -11,6 +11,7 @@ import {
   createNarrativeItem,
   ensureStoryDb,
   finalizeWorldEnding,
+  getWorldPhaseInfo,
   recordStoryChoice,
   resolveDynamicQuest,
   WORLD_ENDINGS,
@@ -82,6 +83,7 @@ export function handleStory({ args, flags, save, worldData, config, activeSlot }
       data: {
         action: "query",
         game_ended: Boolean(save.world?.flags?.game_ended),
+        ...getWorldPhaseInfo(save, lang),
         world_trajectory: db.world_trajectory ?? null,
         world_ending: db.world_ending ?? null,
         autonomous_chronicle: db.autonomous_chronicle || [],

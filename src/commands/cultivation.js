@@ -28,6 +28,7 @@ import {
   ensureStoryDb,
   evaluateMortalLifespan,
   getPlayerAge,
+  syncWorldStoryOnTimeAdvance,
 } from "../story_db.js";
 import { advanceTime, KE_PER_DAY, KE_PER_MONTH, KE_PER_YEAR, START_TOTAL_KE } from "../time.js";
 
@@ -226,6 +227,11 @@ export function handleRest({ save, worldData, config, rng, activeSlot }) {
   }
 
   const lang = save.meta.lang === "en" ? "en" : "zh";
+  const storySync = syncWorldStoryOnTimeAdvance(save, { rng, lang });
+  if (storySync.progressed.length > 0) {
+    data.world_events = storySync.progressed;
+  }
+
   const lifeRes = evaluateMortalLifespan(save, { rng, lang });
   let worldEnding = null;
   if (lifeRes.died) {
@@ -240,13 +246,24 @@ export function handleRest({ save, worldData, config, rng, activeSlot }) {
       age_at_death: lifeRes.age,
       detail: worldEnding.summary,
     });
+  } else if (storySync.world_ending) {
+    worldEnding = storySync.world_ending;
+    data.game_ended = true;
+    data.world_ending = worldEnding;
+    events.push({
+      type: EVENT_TYPES.DEMO_CLEARED,
+      world_ending: true,
+      ending_id: worldEnding.id,
+      ending_name: worldEnding.name,
+      detail: worldEnding.summary,
+    });
   }
 
   player.turn_count = (player.turn_count ?? 0) + 1;
   persistSave(
     activeSlot,
     save,
-    worldEnding ? ["meta", "player", "world", "story_db"] : ["meta", "player", "world"]
+    worldEnding || storySync.changed ? ["meta", "player", "world", "story_db"] : ["meta", "player", "world"]
   );
 
   return buildSuccessEnvelope({
@@ -264,7 +281,7 @@ export function handleRest({ save, worldData, config, rng, activeSlot }) {
   });
 }
 
-export function handleExert({ args, flags = {}, save, worldData, config, activeSlot }) {
+export function handleExert({ args, flags = {}, save, worldData, config, rng, activeSlot }) {
   if (save.world.active_combat) {
     throw new SoftError(
       ERROR_CODES.IN_COMBAT,
@@ -365,6 +382,16 @@ export function handleExert({ args, flags = {}, save, worldData, config, activeS
     }
 
     const timeRes = advanceTime(save.world, player, 1, { inCombat: false, worldData });
+    const storySync = syncWorldStoryOnTimeAdvance(save, { rng, lang });
+    if (storySync.progressed.length > 0) {
+      data.world_events = storySync.progressed;
+    }
+    let worldEnding = null;
+    if (storySync.world_ending) {
+      worldEnding = storySync.world_ending;
+      data.game_ended = true;
+      data.world_ending = worldEnding;
+    }
     if (sub !== "tianyan") {
       const revealedNpcs = revealImmortalToRoomNpcs(save, player.room_id);
       if (revealedNpcs.length > 0) {
@@ -372,16 +399,31 @@ export function handleExert({ args, flags = {}, save, worldData, config, activeS
       }
     }
     player.turn_count = (player.turn_count ?? 0) + 1;
-    persistSave(activeSlot, save, ["meta", "player", "world"]);
+    persistSave(
+      activeSlot,
+      save,
+      storySync.changed || worldEnding ? ["meta", "player", "world", "story_db"] : ["meta", "player", "world"]
+    );
+
+    const exertEvents = [...timeRes.events];
+    if (worldEnding) {
+      exertEvents.push({
+        type: EVENT_TYPES.DEMO_CLEARED,
+        world_ending: true,
+        ending_id: worldEnding.id,
+        ending_name: worldEnding.name,
+        detail: worldEnding.summary,
+      });
+    }
 
     return buildSuccessEnvelope({
       activeSlot,
       lang,
       hud: buildHud(save, worldData),
       context: buildContext(save, worldData),
-      events: timeRes.events,
+      events: exertEvents,
       data,
-      gmHint: maybeGmHint(player, config, { lang }),
+      gmHint: maybeGmHint(player, config, { force: Boolean(worldEnding), lang, ended: Boolean(worldEnding) }),
     });
   }
 
@@ -414,17 +456,40 @@ export function handleExert({ args, flags = {}, save, worldData, config, activeS
   player.stats.hp = Math.min(player.stats.hp_max, player.stats.hp + 35);
 
   const timeRes = advanceTime(save.world, player, 1, { inCombat: false, worldData });
+  const storySync = syncWorldStoryOnTimeAdvance(save, { rng, lang });
+  let worldEnding = null;
+  const recoverEvents = [...timeRes.events];
+  if (storySync.world_ending) {
+    worldEnding = storySync.world_ending;
+    recoverEvents.push({
+      type: EVENT_TYPES.DEMO_CLEARED,
+      world_ending: true,
+      ending_id: worldEnding.id,
+      ending_name: worldEnding.name,
+      detail: worldEnding.summary,
+    });
+  }
   player.turn_count = (player.turn_count ?? 0) + 1;
-  persistSave(activeSlot, save, ["meta", "player", "world"]);
+  persistSave(
+    activeSlot,
+    save,
+    storySync.changed || worldEnding ? ["meta", "player", "world", "story_db"] : ["meta", "player", "world"]
+  );
 
   return buildSuccessEnvelope({
     activeSlot,
     lang,
     hud: buildHud(save, worldData),
     context: buildContext(save, worldData),
-    events: timeRes.events,
-    data: { action: "recover", neili_cost: 15, hp_gained: player.stats.hp - beforeHp },
-    gmHint: maybeGmHint(player, config, { lang }),
+    events: recoverEvents,
+    data: {
+      action: "recover",
+      neili_cost: 15,
+      hp_gained: player.stats.hp - beforeHp,
+      ...(storySync.progressed.length > 0 ? { world_events: storySync.progressed } : {}),
+      ...(worldEnding ? { game_ended: true, world_ending: worldEnding } : {}),
+    },
+    gmHint: maybeGmHint(player, config, { force: Boolean(worldEnding), lang, ended: Boolean(worldEnding) }),
   });
 }
 
@@ -1008,7 +1073,14 @@ export function handleTrain({ args, flags, save, worldData, config, rng, activeS
     };
   }
 
+  let storyChanged = false;
   if (!isSeclusion) {
+    const storySync = syncWorldStoryOnTimeAdvance(save, { rng, lang });
+    storyChanged = storySync.changed;
+    if (storySync.progressed.length > 0) {
+      data.world_events = storySync.progressed;
+    }
+
     const lifeRes = evaluateMortalLifespan(save, { rng, lang });
     if (lifeRes.died) {
       worldEnding = lifeRes.world_ending;
@@ -1022,6 +1094,17 @@ export function handleTrain({ args, flags, save, worldData, config, rng, activeS
         age_at_death: lifeRes.age,
         detail: worldEnding.summary,
       });
+    } else if (storySync.world_ending) {
+      worldEnding = storySync.world_ending;
+      data.game_ended = true;
+      data.world_ending = worldEnding;
+      events.push({
+        type: EVENT_TYPES.DEMO_CLEARED,
+        world_ending: true,
+        ending_id: worldEnding.id,
+        ending_name: worldEnding.name,
+        detail: worldEnding.summary,
+      });
     }
   }
 
@@ -1029,7 +1112,7 @@ export function handleTrain({ args, flags, save, worldData, config, rng, activeS
   persistSave(
     activeSlot,
     save,
-    isSeclusion || worldEnding ? ["meta", "player", "world", "memories", "story_db"] : ["meta", "player", "world"]
+    isSeclusion || worldEnding || storyChanged ? ["meta", "player", "world", "memories", "story_db"] : ["meta", "player", "world"]
   );
 
   return buildSuccessEnvelope({

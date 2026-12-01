@@ -16,6 +16,7 @@ import {
   SHUSHAN_PILLS,
 } from "../shushan.js";
 import { persistSave } from "../storage.js";
+import { syncWorldStoryOnTimeAdvance } from "../story_db.js";
 import { advanceTime } from "../time.js";
 
 function findRoomMerchants(save, worldData) {
@@ -94,9 +95,15 @@ export function handleUse({ args, flags, save, worldData, config, rng, activeSlo
     const events = [];
     const timeRes = advanceTime(save.world, player, 1, { inCombat: false, worldData });
     events.push(...timeRes.events);
+    const storySync = syncWorldStoryOnTimeAdvance(save, { rng, lang });
     player.turn_count = (player.turn_count ?? 0) + 1;
-    persistSave(activeSlot, save, ["meta", "player", "world"]);
-    const refillData = { used: itemId, action: "refill", charges: 3 };
+    persistSave(activeSlot, save, storySync.changed ? ["meta", "player", "world", "story_db"] : ["meta", "player", "world"]);
+    const refillData = {
+      used: itemId,
+      action: "refill",
+      charges: 3,
+      ...(storySync.progressed.length > 0 ? { world_events: storySync.progressed } : {}),
+    };
     const hasFetchQuest = (save.world.quests?.active || []).some((q) => q.id === "fetch_water");
     if (player.room_id === "well" && hasFetchQuest && !hasInvItem(player, "water_bucket")) {
       refillData.quest_reminder =
@@ -401,9 +408,21 @@ export function handleUse({ args, flags, save, worldData, config, rng, activeSlo
     const timeRes = advanceTime(save.world, player, 1, { inCombat: false, worldData });
     events.push(...timeRes.events);
   }
+  let storyChanged = false;
+  if (!inCombat) {
+    const storySync = syncWorldStoryOnTimeAdvance(save, { rng, lang });
+    storyChanged = storySync.changed;
+    if (storySync.progressed.length > 0) {
+      data.world_events = storySync.progressed;
+    }
+  }
 
   player.turn_count = (player.turn_count ?? 0) + 1;
-  persistSave(activeSlot, save, ["meta", "player", "world", "memories"]);
+  persistSave(
+    activeSlot,
+    save,
+    storyChanged ? ["meta", "player", "world", "memories", "story_db"] : ["meta", "player", "world", "memories"]
+  );
 
   return buildSuccessEnvelope({
     activeSlot,
@@ -416,7 +435,7 @@ export function handleUse({ args, flags, save, worldData, config, rng, activeSlo
   });
 }
 
-export function handleTake({ args, save, worldData, config, activeSlot }) {
+export function handleTake({ args, save, worldData, config, rng, activeSlot }) {
   if (save.world.active_combat) {
     throw new SoftError(
       ERROR_CODES.IN_COMBAT,
@@ -486,8 +505,9 @@ export function handleTake({ args, save, worldData, config, activeSlot }) {
     events.push(...timeRes.events);
   }
 
+  const storySync = syncWorldStoryOnTimeAdvance(save, { rng, lang });
   player.turn_count = (player.turn_count ?? 0) + 1;
-  persistSave(activeSlot, save, ["meta", "player", "world"]);
+  persistSave(activeSlot, save, storySync.changed ? ["meta", "player", "world", "story_db"] : ["meta", "player", "world"]);
 
   return buildSuccessEnvelope({
     activeSlot,
@@ -495,12 +515,15 @@ export function handleTake({ args, save, worldData, config, activeSlot }) {
     hud: buildHud(save, worldData),
     context: buildContext(save, worldData),
     events,
-    data: { taken: itemId },
+    data: {
+      taken: itemId,
+      ...(storySync.progressed.length > 0 ? { world_events: storySync.progressed } : {}),
+    },
     gmHint: maybeGmHint(player, config, { lang }),
   });
 }
 
-export function handleTrade({ args, save, worldData, config, activeSlot }) {
+export function handleTrade({ args, save, worldData, config, rng, activeSlot }) {
   if (save.world.active_combat) {
     throw new SoftError(
       ERROR_CODES.IN_COMBAT,
@@ -662,8 +685,12 @@ export function handleTrade({ args, save, worldData, config, activeSlot }) {
 
   const timeRes = advanceTime(save.world, player, 1, { inCombat: false, worldData });
   events.push(...timeRes.events);
+  const storySync = syncWorldStoryOnTimeAdvance(save, { rng, lang });
+  if (storySync.progressed.length > 0) {
+    data.world_events = storySync.progressed;
+  }
   player.turn_count = (player.turn_count ?? 0) + 1;
-  persistSave(activeSlot, save, ["meta", "player", "world"]);
+  persistSave(activeSlot, save, storySync.changed ? ["meta", "player", "world", "story_db"] : ["meta", "player", "world"]);
 
   return buildSuccessEnvelope({
     activeSlot,

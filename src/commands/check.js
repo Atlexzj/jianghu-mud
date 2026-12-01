@@ -11,6 +11,7 @@ import {
   revealImmortalToRoomNpcs,
 } from "../shushan.js";
 import { persistSave } from "../storage.js";
+import { syncWorldStoryOnTimeAdvance } from "../story_db.js";
 import { advanceTime } from "../time.js";
 
 const DIFF_DC = Object.freeze({ easy: 10, normal: 14, hard: 18 });
@@ -298,9 +299,16 @@ export function handleCheck({ flags, save, worldData, config, rng, activeSlot })
 
   const timeRes = advanceTime(save.world, player, 1, { inCombat, worldData });
   events.push(...timeRes.events);
+  const storySync = !inCombat
+    ? syncWorldStoryOnTimeAdvance(save, { rng, lang })
+    : { progressed: [], world_ending: null, changed: false };
 
   player.turn_count = (player.turn_count ?? 0) + 1;
-  persistSave(activeSlot, save, ["meta", "player", "world", "memories"]);
+  persistSave(
+    activeSlot,
+    save,
+    storySync.changed ? ["meta", "player", "world", "memories", "story_db"] : ["meta", "player", "world", "memories"]
+  );
 
   return buildSuccessEnvelope({
     activeSlot,
@@ -319,6 +327,7 @@ export function handleCheck({ flags, save, worldData, config, rng, activeSlot })
           }
         : {}),
       ...(revealedNpcs.length > 0 ? { revealed_npcs: revealedNpcs } : {}),
+      ...(storySync.progressed.length > 0 ? { world_events: storySync.progressed } : {}),
       skill: flags.skill,
       diff,
       outcome,

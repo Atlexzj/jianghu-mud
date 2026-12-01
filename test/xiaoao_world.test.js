@@ -97,8 +97,10 @@ test("Xiaoao Jianghu world: Qingshui exit gate, 4 travel modes (walk/carriage/ho
     assert.equal(horseRes.data.silver_spent, 0);
     assert.equal(horseRes.data.ke_elapsed * 2, carriageRes.data.ke_elapsed);
 
-    // 5. Hengyang IF branch: save Liu Zhengfeng & Qu Yang by defeating Fei Bin
-    runCli(["go", "north"], tmpDir); // hengyang -> liu_manor
+    // 5. Hengyang IF branch: advance 3 months to canon Golden Basin start (Day 90, M6 D1), then save Liu Zhengfeng & Qu Yang by defeating Fei Bin
+    runCli(["go", "fly", "home"], tmpDir);
+    assert.equal(runCli(["train", "meditate", "--months", "3"], tmpDir).ok, true);
+    runCli(["go", "fly", "liu_manor"], tmpDir);
     const acceptBasin = runCli(["talk", "liu_zhengfeng", "quest", "golden_basin"], tmpDir);
     assert.equal(acceptBasin.ok, true);
     assert.ok(acceptBasin.data.quest.if_branches.if_save);
@@ -177,6 +179,10 @@ test("Xiaoao Jianghu IF ripple audit: bixie_manual pickup, Plum Manor dungeon ga
     // Clear Qingshui gate
     runCli(["go", "fly", "temple"], tmpDir);
     runCli(["fight", "bandit_boss", "--mode", "kill", "--stance", "aggro", "--action", "yujian"], tmpDir);
+
+    // Advance 3 months so Yu Canghai arrives at Fuzhou (Day 60) and Fei Bin arrives at Liu Manor (Day 90)
+    runCli(["go", "fly", "home"], tmpDir);
+    assert.equal(runCli(["train", "meditate", "--months", "3"], tmpDir).ok, true);
 
     // 1. bixie_manual is attainable at xiangyang_lane
     runCli(["go", "fly", "xiangyang_lane"], tmpDir);
@@ -470,18 +476,19 @@ test("Full-world all-region NPC smoke (Five Mountains, Shaolin, Plum Manor, Blac
     world.flags.palace_unlocked = true;
     fs.writeFileSync(worldPath, JSON.stringify(world, null, 2));
 
-    // Verify all major Xiaoao regions & their key NPCs are reachable and interactive
+    // Verify all major Xiaoao regions & their Day-1 pre-canon NPCs are reachable and interactive
     const regionChecks = [
-      ["fuzhou", ["lin_zhennan", "lin_pingzhi", "yu_canghai"]],
+      ["fuzhou", ["lin_zhennan", "lin_pingzhi"]],
       ["xiangyang_lane", []],
       ["hengyang", ["linghu_chong", "yilin", "tian_boguang"]],
-      ["liu_manor", ["liu_zhengfeng", "qu_yang", "fei_bin"]],
+      ["liu_manor", ["liu_zhengfeng", "qu_yang"]],
       ["huashan", ["yue_buqun"]],
       ["siguo_cliff", ["feng_qingyang"]],
       ["luoyang", ["ren_yingying"]],
       ["shaolin", ["fangzheng"]],
       ["meizhuang", ["huangzhonggong", "ren_woxing"]],
-      ["songshan", ["zuo_lengchan"]],
+      ["songshan", ["zuo_lengchan", "fei_bin"]],
+      ["qingcheng", ["yu_canghai"]],
       ["heimuya", ["xiang_wentian", "dongfang_bubai"]],
       ["palace", ["huang_shang"]],
     ];
@@ -544,7 +551,9 @@ test("Zero-dependency relational Story Graph DB, 19 NPC original-novel personas,
     const created = runCli(["save", "new", "sg1", "--name", "浪客", "--lang", "zh"], tmpDir);
     assert.equal(created.ok, true);
     assert.ok(created.context.story_graph, "context.story_graph should be exposed every turn");
-    assert.equal(created.context.story_graph.brewing_nodes.length, 2, "fuwei_crisis and golden_basin start brewing");
+    assert.equal(created.context.story_graph.brewing_nodes.length, 0, "all nodes start dormant during 2-month pre-canon calm");
+    assert.equal(created.context.story_graph.world_phase, "pre_canon_calm");
+    assert.equal(created.context.story_graph.days_until_canon, 60);
 
     // 1. Verify all 19 major story NPCs have original-novel persona profiles queryable via story query --npc
     const majorNpcs = [
@@ -1566,4 +1575,113 @@ test("Mortal lifespan: monthly random mortality past 70 and guaranteed death at 
   assert.equal(res100.age, 100);
   assert.equal(res100.world_ending.id, "mortal_lifespan_end");
   assert.equal(saveB.world.flags.game_ended, true);
+});
+
+test("Two-month pre-canon calm period: peaceful Fuzhou & Hengyang on Day 1..59, canon start at Day 60 & Day 90, and preemptive intervention", () => {
+  const tmpDir = fs.mkdtempSync(path.join(os.tmpdir(), "llmd-precanon-"));
+  try {
+    const created = runCli(["save", "new", "pc1", "--name", "楚长生", "--sect", "蜀山峨嵋", "--lang", "zh"], tmpDir);
+    assert.equal(created.ok, true);
+    assert.equal(created.context.story_graph.world_phase, "pre_canon_calm");
+    assert.equal(created.context.story_graph.days_until_canon, 60);
+    assert.ok(created.context.story_graph.phase_note.includes("60"));
+
+    // Clear Qingshui exit gate on Day 1
+    runCli(["go", "fly", "temple"], tmpDir);
+    runCli(["fight", "bandit_boss", "--mode", "kill", "--stance", "aggro", "--action", "yujian"], tmpDir);
+
+    // Day 1-59: Xiao'er shares peaceful ambient rumors, not massacre crisis
+    runCli(["go", "fly", "inn"], tmpDir);
+    const talkXiaoer = runCli(["talk", "xiaoer"], tmpDir);
+    assert.equal(talkXiaoer.ok, true);
+    assert.ok(talkXiaoer.data.known_rumors.some((r) => r.includes("福威镖局声威正盛")));
+
+    // Fuzhou is peaceful & thriving; Yu Canghai is NOT in Fuzhou yet; fuwei_crisis quest is blocked while dormant
+    const fz = runCli(["go", "fly", "fuzhou"], tmpDir);
+    assert.equal(fz.ok, true);
+    const lookFz = runCli(["look"], tmpDir);
+    assert.ok(lookFz.data.desc.includes("兴旺安稳气象"));
+    assert.ok(lookFz.data.env_hints.includes("整装镖车"));
+    assert.ok(!lookFz.data.npcs.some((n) => n.id === "yu_canghai"));
+    const blockedFuweiQuest = runCli(["talk", "lin_zhennan", "quest", "fuwei_crisis"], tmpDir);
+    assert.equal(blockedFuweiQuest.ok, false);
+    assert.equal(blockedFuweiQuest.error.code, "QUEST_NOT_ACTIVE");
+
+    // Yu Canghai is still at Mount Qingcheng; Fei Bin is still at Mount Song
+    const qc = runCli(["go", "fly", "qingcheng"], tmpDir);
+    assert.ok(qc.context.npcs.some((n) => n.id === "yu_canghai"));
+    const ss = runCli(["go", "fly", "songshan"], tmpDir);
+    assert.ok(ss.context.npcs.some((n) => n.id === "fei_bin"));
+
+    // Liu Manor is peaceful before Day 90; golden_basin quest is blocked while dormant
+    const lm = runCli(["go", "fly", "liu_manor"], tmpDir);
+    assert.ok(!lm.context.npcs.some((n) => n.id === "fei_bin"));
+    const lookLm = runCli(["look"], tmpDir);
+    assert.ok(lookLm.data.desc.includes("雅士清幽气象"));
+    const blockedBasinQuest = runCli(["talk", "liu_zhengfeng", "quest", "golden_basin"], tmpDir);
+    assert.equal(blockedBasinQuest.ok, false);
+    assert.equal(blockedBasinQuest.error.code, "QUEST_NOT_ACTIVE");
+
+    // Advance 59 days -> still in pre-canon calm (1 day remaining)
+    runCli(["go", "fly", "home"], tmpDir);
+    const med59 = runCli(["train", "meditate", "--days", "59"], tmpDir);
+    assert.equal(med59.ok, true);
+    assert.equal(med59.context.story_graph.world_phase, "pre_canon_calm");
+    assert.equal(med59.context.story_graph.days_until_canon, 1);
+
+    // Crossing Day 60 via ordinary rest (6 * 16 ke = 96 ke = 1 day) automatically triggers canon start for Fuzhou
+    runCli(["go", "fly", "inn"], tmpDir);
+    let day60Res = null;
+    for (let i = 0; i < 6; i += 1) {
+      day60Res = runCli(["rest"], tmpDir);
+      assert.equal(day60Res.ok, true);
+    }
+    assert.equal(day60Res.context.story_graph.world_phase, "canon_unfolding");
+    assert.equal(day60Res.context.story_graph.days_until_canon, 0);
+    assert.ok(day60Res.data.world_events.some((e) => e.milestone === "m_canon_fuwei"));
+
+    // At Day 60: Fuzhou switches to crisis desc & Yu Canghai has arrived; golden_basin is STILL dormant
+    runCli(["go", "fly", "fuzhou"], tmpDir);
+    const lookFzCrisis = runCli(["look"], tmpDir);
+    assert.ok(lookFzCrisis.data.desc.includes("青城派弟子暗中窥伺"));
+    assert.ok(lookFzCrisis.data.env_hints.includes("青城暗哨"));
+    assert.ok(lookFzCrisis.context.npcs.some((n) => n.id === "yu_canghai"));
+    const fuweiQuestOk = runCli(["talk", "lin_zhennan", "quest", "fuwei_crisis"], tmpDir);
+    assert.equal(fuweiQuestOk.ok, true);
+    runCli(["go", "fly", "liu_manor"], tmpDir);
+    assert.equal(runCli(["talk", "liu_zhengfeng", "quest", "golden_basin"], tmpDir).ok, false);
+
+    // Advance 30 days to Day 90 -> Fei Bin relocates from Songshan to Liu Manor and golden_basin unlocks
+    runCli(["go", "fly", "home"], tmpDir);
+    const med30 = runCli(["train", "meditate", "--days", "30"], tmpDir);
+    assert.equal(med30.ok, true);
+    assert.ok(med30.data.world_events.some((e) => e.milestone === "m_canon_golden_basin"));
+
+    runCli(["go", "fly", "liu_manor"], tmpDir);
+    const lookLmCrisis = runCli(["look"], tmpDir);
+    assert.ok(lookLmCrisis.data.desc.includes("金盆与清泉"));
+    assert.ok(lookLmCrisis.context.npcs.some((n) => n.id === "fei_bin"));
+    const basinQuestOk = runCli(["talk", "liu_zhengfeng", "quest", "golden_basin"], tmpDir);
+    assert.equal(basinQuestOk.ok, true);
+
+    // Preemptive intervention branch: slaying Yu Canghai at Qingcheng BEFORE Day 60 spares Fuzhou forever
+    runCli(["save", "new", "pc2", "--name", "楚长生", "--sect", "蜀山峨嵋", "--lang", "zh"], tmpDir);
+    runCli(["go", "fly", "temple"], tmpDir);
+    runCli(["fight", "bandit_boss", "--mode", "kill", "--stance", "aggro", "--action", "yujian"], tmpDir);
+    runCli(["go", "fly", "qingcheng"], tmpDir);
+    for (let i = 0; i < 4; i += 1) {
+      const f = runCli(["fight", "yu_canghai", "--mode", "kill", "--stance", "aggro", "--action", "yujian"], tmpDir);
+      if (f.data.outcome === "kill_win") break;
+    }
+    const qAfterPreempt = runCli(["story", "query", "--node", "fuwei_crisis"], tmpDir);
+    assert.equal(qAfterPreempt.data.nodes[0].status, "resolved");
+    assert.equal(qAfterPreempt.data.nodes[0].current_outcome, "fuwei_saved");
+
+    runCli(["go", "fly", "home"], tmpDir);
+    runCli(["train", "meditate", "--days", "190"], tmpDir);
+    const qAfterWait = runCli(["story", "query", "--node", "fuwei_crisis"], tmpDir);
+    assert.equal(qAfterWait.data.nodes[0].current_outcome, "fuwei_saved");
+  } finally {
+    fs.rmSync(tmpDir, { recursive: true, force: true });
+  }
 });

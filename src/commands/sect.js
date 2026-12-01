@@ -1,5 +1,5 @@
 import { buildSuccessEnvelope } from "../envelope.js";
-import { ERROR_CODES, SoftError } from "../errors.js";
+import { ERROR_CODES, EVENT_TYPES, SoftError } from "../errors.js";
 import { addMemoryEntry } from "../memories.js";
 import { buildContext, buildHud, maybeGmHint } from "../presenter.js";
 import {
@@ -14,6 +14,7 @@ import {
 } from "../sects.js";
 import { isShushanImmortal } from "../shushan.js";
 import { persistSave } from "../storage.js";
+import { syncWorldStoryOnTimeAdvance } from "../story_db.js";
 import { advanceTime, KE_PER_DAY } from "../time.js";
 
 function addSectMemory(save, target, text, { pin = true, config, lang }) {
@@ -483,9 +484,30 @@ export function handleSect({ args, save, worldData, config, rng, activeSlot }) {
     );
   }
 
+  let worldEnding = null;
   if (mutated) {
+    const storySync = syncWorldStoryOnTimeAdvance(save, { rng, lang });
+    if (storySync.progressed.length > 0) {
+      data.world_events = storySync.progressed;
+    }
+    if (storySync.world_ending) {
+      worldEnding = storySync.world_ending;
+      data.game_ended = true;
+      data.world_ending = worldEnding;
+      events.push({
+        type: EVENT_TYPES.DEMO_CLEARED,
+        world_ending: true,
+        ending_id: worldEnding.id,
+        ending_name: worldEnding.name,
+        detail: worldEnding.summary,
+      });
+    }
     save.player.turn_count = (save.player.turn_count ?? 0) + 1;
-    persistSave(activeSlot, save, ["meta", "player", "world", "memories"]);
+    persistSave(
+      activeSlot,
+      save,
+      storySync.changed || worldEnding ? ["meta", "player", "world", "memories", "story_db"] : ["meta", "player", "world", "memories"]
+    );
   }
 
   return buildSuccessEnvelope({
@@ -495,6 +517,6 @@ export function handleSect({ args, save, worldData, config, rng, activeSlot }) {
     context: buildContext(save, worldData),
     events,
     data,
-    gmHint: maybeGmHint(save.player, config, { lang }),
+    gmHint: maybeGmHint(save.player, config, { force: Boolean(worldEnding), lang, ended: Boolean(worldEnding) }),
   });
 }

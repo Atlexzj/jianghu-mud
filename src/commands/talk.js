@@ -14,7 +14,7 @@ import {
   SHUSHAN_PILLS,
 } from "../shushan.js";
 import { persistSave } from "../storage.js";
-import { ensureStoryDb } from "../story_db.js";
+import { ensureStoryDb, syncWorldStoryOnTimeAdvance } from "../story_db.js";
 import { advanceTime } from "../time.js";
 
 function findCompletableQuestsAtNpc(save, npcId, worldData) {
@@ -130,6 +130,34 @@ function handleQuestTalk({ save, npcId, questFilter, worldData, rng, lang }) {
       `Daily limit (${targetTpl.daily_limit}) reached for quest '${targetTpl.id}'.`,
       "Try again after Zi Q1 tomorrow."
     );
+  }
+
+  if (targetTpl.id === "fuwei_crisis" || targetTpl.id === "golden_basin") {
+    const db = ensureStoryDb(save);
+    const node = db.nodes?.[targetTpl.id];
+    if (node?.status === "dormant") {
+      const startTime =
+        targetTpl.id === "fuwei_crisis"
+          ? (lang === "en" ? "Year 1, Month 5, Day 1 (Day 60)" : "庆历元年五月初一（开局第60日）")
+          : (lang === "en" ? "Year 1, Month 6, Day 1 (Day 90)" : "庆历元年六月初一（开局第90日）");
+      throw new SoftError(
+        ERROR_CODES.QUEST_NOT_ACTIVE,
+        lang === "en"
+          ? `The '${targetTpl.name.en}' arc has not begun yet (starts around ${startTime}).`
+          : `「${targetTpl.name.zh}」风波尚未起势（预计于${startTime}前后开启），眼下四方尚算安稳。`,
+        lang === "en"
+          ? "Use the calm window to explore cities, train martial arts, or join a sect."
+          : "不妨趁此缓冲期逛城、练功、拜师或结交江湖人物。"
+      );
+    }
+    if (node?.status === "resolved") {
+      throw new SoftError(
+        ERROR_CODES.QUEST_NOT_ACTIVE,
+        lang === "en"
+          ? `The '${targetTpl.name.en}' arc has already concluded.`
+          : `「${targetTpl.name.zh}」风波已经落幕，无法再接取此任务。`
+      );
+    }
   }
 
   const activeEntry = { id: targetTpl.id };
@@ -722,8 +750,31 @@ export function handleTalk({ args, flags = {}, save, worldData, config, rng, act
 
   const timeRes = advanceTime(save.world, save.player, 1, { inCombat: false, worldData });
   events.push(...timeRes.events);
+  const storySync = syncWorldStoryOnTimeAdvance(save, { rng, lang });
+  if (storySync.progressed.length > 0 && data && typeof data === "object") {
+    data.world_events = storySync.progressed;
+  }
+  let worldEnding = null;
+  if (storySync.world_ending) {
+    worldEnding = storySync.world_ending;
+    if (data && typeof data === "object") {
+      data.game_ended = true;
+      data.world_ending = worldEnding;
+    }
+    events.push({
+      type: EVENT_TYPES.DEMO_CLEARED,
+      world_ending: true,
+      ending_id: worldEnding.id,
+      ending_name: worldEnding.name,
+      detail: worldEnding.summary,
+    });
+  }
   save.player.turn_count = (save.player.turn_count ?? 0) + 1;
-  persistSave(activeSlot, save, ["meta", "player", "world", "memories"]);
+  persistSave(
+    activeSlot,
+    save,
+    storySync.changed || worldEnding ? ["meta", "player", "world", "memories", "story_db"] : ["meta", "player", "world", "memories"]
+  );
 
   return buildSuccessEnvelope({
     activeSlot,
@@ -732,6 +783,6 @@ export function handleTalk({ args, flags = {}, save, worldData, config, rng, act
     context: buildContext(save, worldData),
     events,
     data,
-    gmHint: maybeGmHint(save.player, config, { lang }),
+    gmHint: maybeGmHint(save.player, config, { force: Boolean(worldEnding), lang, ended: Boolean(worldEnding) }),
   });
 }

@@ -252,8 +252,8 @@
       "fuzhou_tea"
     ],
     "voice": {
-      "zh": "圆融老练却忧心忡忡，明知青城派来者不善，仍苦苦支撑福威镖局体面",
-      "en": "Worldly escort chief anxious over Qingcheng's looming threat to his family."
+      "zh": "圆融老练、待客周全，执掌福威镖局南北镖路，平日广结善缘；唯遇青城派找茬生变时方显焦灼护犊",
+      "en": "Worldly, courteous chief of thriving Fuwei Escort Agency; cordial in peaceful days, fiercely protective if Qingcheng threatens his family."
     },
     "rewards": null,
     "respawn_shichen": null,
@@ -304,7 +304,7 @@
       "zh": "余沧海",
       "en": "Yu Canghai"
     },
-    "room_id": "fuzhou",
+    "room_id": "qingcheng",
     "allowed_modes": [
       "kill"
     ],
@@ -545,7 +545,7 @@
       "zh": "费彬",
       "en": "Fei Bin"
     },
-    "room_id": "liu_manor",
+    "room_id": "songshan",
     "allowed_modes": [
       "kill"
     ],

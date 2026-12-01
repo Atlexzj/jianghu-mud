@@ -108,8 +108,8 @@
     "can_train": false,
     "can_refill": false,
     "desc": {
-      "zh": "清水镇正中的开阔广场，青石板被行人磨得发亮，中央古槐树下商旅云集，近日正议论着福州辟邪剑法与衡山刘正风金盆洗手之事。",
-      "en": "The central square of Qingshui Town. Travelers beneath the ancient locust tree whisper of the Bixie Sword Manual in Fuzhou and Liu Zhengfeng's retirement ceremony in Hengyang."
+      "zh": "清水镇正中的开阔广场，青石板被行人磨得发亮，中央古槐树下商旅云集，南来北往的脚夫与行商正歇脚闲聊着各处风物市井。",
+      "en": "The central square of Qingshui Town. Travelers and merchants rest beneath the ancient locust tree, trading tales of regional sights and spring commerce."
     },
     "env_hints": {
       "zh": [
@@ -429,10 +429,27 @@
     "can_train": true,
     "can_refill": true,
     "desc": {
-      "zh": "福州城内威名远播的福威镖局，朱漆大门挂着金色镖旗。近日青城派弟子暗中窥伺，江湖上关于林家《辟邪剑法》的流言正愈演愈烈。",
-      "en": "The famed Fuwei Escort Agency in Fuzhou. Qingcheng disciples lurk outside as rumors of the Lin family's Bixie Swordplay sweep the Jianghu."
+      "zh": "福州城内威名远播的福威镖局，朱漆大门敞开，金色镖旗迎风招展。院中镖师趟子手往来穿梭、整装起镖，一派兴旺安稳气象。",
+      "en": "The famed Fuwei Escort Agency in Fuzhou. Vermilion gates stand open under gilded escort banners as guards load wagons in prosperous calm."
     },
     "env_hints": {
+      "zh": [
+        "金字镖旗",
+        "演武石坪",
+        "整装镖车"
+      ],
+      "en": [
+        "gilded escort banner",
+        "courtyard stones",
+        "loaded escort wagons"
+      ]
+    },
+    "crisis_node": "fuwei_crisis",
+    "crisis_desc": {
+      "zh": "福州城内威名远播的福威镖局，朱漆大门半掩，金色镖旗在沉沉暮色中猎猎作响。街角已有青城派弟子暗中窥伺，江湖上关于林家《辟邪剑法》的流言正愈演愈烈。",
+      "en": "The famed Fuwei Escort Agency in Fuzhou, gates half-shut under gathering tension. Qingcheng disciples lurk outside as rumors of the Lin family's Bixie Swordplay sweep the Jianghu."
+    },
+    "crisis_env_hints": {
       "zh": [
         "金字镖旗",
         "演武石坪",
@@ -474,8 +491,8 @@
     "can_train": true,
     "can_refill": false,
     "desc": {
-      "zh": "林家祖传的幽静老宅，荒草半掩青砖，佛堂梁上暗藏林远图留下的秘密线索，正是江湖群雄争夺的漩涡源头。",
-      "en": "The quiet ancestral house of the Lin family on Xiangyang Lane. Dust-covered rafters conceal Lin Yuantu's hidden secret."
+      "zh": "林家祖传的幽静老宅，荒草半掩青砖，佛堂梁上落满岁月尘埃，仿佛静静封存着林远图早年留下的往事旧秘。",
+      "en": "The quiet ancestral house of the Lin family on Xiangyang Lane. Dust-covered rafters silently guard old secrets left behind by Lin Yuantu."
     },
     "env_hints": {
       "zh": [
@@ -518,10 +535,27 @@
     "can_train": true,
     "can_refill": true,
     "desc": {
+      "zh": "衡阳城内最负盛名的酒楼，临近湘江渡口。楼内宾客满座、酒香四溢，二楼偶有江湖客独酌论剑，湘江帆影往来如织。",
+      "en": "Hengyang's famed riverside tavern near the Xiang River wharf, bustling with travelers, local diners, and wandering swordsmen drinking over river views."
+    },
+    "env_hints": {
+      "zh": [
+        "二楼酒桌",
+        "湘江渡口",
+        "临江酒旗"
+      ],
+      "en": [
+        "upstairs wine tables",
+        "Xiang River wharf",
+        "riverside tavern pennant"
+      ]
+    },
+    "crisis_node": "golden_basin",
+    "crisis_desc": {
       "zh": "衡阳城内最负盛名的酒楼，临近湘江渡口。各派群豪为观礼刘正风金盆洗手大会齐聚于此，二楼隐隐传来酒令与拔刀声。",
       "en": "Hengyang's famed tavern near the Xiang River wharf, packed with martial artists arriving for Liu Zhengfeng's retirement ceremony."
     },
-    "env_hints": {
+    "crisis_env_hints": {
       "zh": [
         "二楼酒桌",
         "湘江渡口",
@@ -563,10 +597,27 @@
     "can_train": false,
     "can_refill": false,
     "desc": {
+      "zh": "衡山派刘正风府邸正厅，窗明几净，茶烟袅袅。案上陈列着古琴玉箫与曲谱茶盏，刘正风正静心品茗论音，一派雅士清幽气象。",
+      "en": "The serene main hall of Liu Zhengfeng's manor, filled with gentle tea aroma, guqin scores, and bamboo flutes in peaceful hospitality."
+    },
+    "env_hints": {
+      "zh": [
+        "古琴玉箫",
+        "雅致茶案",
+        "清幽回廊"
+      ],
+      "en": [
+        "guqin and jade flute",
+        "refined tea table",
+        "tranquil veranda"
+      ]
+    },
+    "crisis_node": "golden_basin",
+    "crisis_desc": {
       "zh": "衡山派刘正风府邸正厅，案上已摆好金盆与清泉，红绸高悬。嵩山派手持五岳盟主令旗虎视眈眈，一场血雨腥风一触即发。",
       "en": "The grand hall of Liu Zhengfeng's manor, where the golden basin sits ready while Songshan enforcers glare with the Five Mountains Alliance banner."
     },
-    "env_hints": {
+    "crisis_env_hints": {
       "zh": [
         "金盆清泉",
         "五岳令旗",

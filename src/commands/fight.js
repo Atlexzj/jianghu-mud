@@ -17,7 +17,7 @@ import { addMemoryEntry } from "../memories.js";
 import { buildContext, buildHud, maybeGmHint } from "../presenter.js";
 import { isShushanImmortal, revealImmortalToRoomNpcs, SHUSHAN_SPELLS } from "../shushan.js";
 import { persistSave } from "../storage.js";
-import { advanceStoryNode, finalizeWorldEnding, triggerKuihuaFounderEmergence } from "../story_db.js";
+import { advanceStoryNode, ensureStoryDb, finalizeWorldEnding, triggerKuihuaFounderEmergence } from "../story_db.js";
 import { advanceTime, KE_PER_SHICHEN } from "../time.js";
 
 const VALID_ACTIONS = new Set(["attack", "perform", "exert", "yujian", "flying_sword", "dao", "spell", "flee"]);
@@ -83,21 +83,45 @@ function handleVictory({ save, npcState, npcTpl, combat, worldData, config, lang
     });
   } else if (npcTpl.id === "yu_canghai") {
     save.world.flags.fuwei_saved = true;
+    const atFuzhou = save.player.room_id === "fuzhou";
     const note = lang === "en"
-      ? "Slew Yu Canghai in Fuzhou, saving Fuwei Escort Agency from annihilation (IF branch)."
-      : "于福州截杀青城派余沧海，力保福威镖局免遭灭门之劫！";
+      ? atFuzhou
+        ? "Slew Yu Canghai in Fuzhou, saving Fuwei Escort Agency from annihilation (IF branch)."
+        : "Preemptively slew Yu Canghai before his raid, sparing Fuwei Escort Agency from annihilation (IF branch)."
+      : atFuzhou
+        ? "于福州截杀青城派余沧海，力保福威镖局免遭灭门之劫！"
+        : "抢在青城派南下生变前击杀余沧海，从源头保住福州福威镖局免遭灭门之劫！";
     addMemoryEntry(save, "player", note, { pin: false, config, lang });
     addMemoryEntry(save, "room:fuzhou", note, { pin: false, config, lang });
+    if (ensureStoryDb(save).nodes.fuwei_crisis?.status !== "resolved") {
+      advanceStoryNode(
+        save,
+        { nodeId: "fuwei_crisis", status: "resolved", outcome: "fuwei_saved", summary: note, tags: ["combat"] },
+        lang
+      );
+    }
   } else if (npcTpl.id === "fei_bin") {
     save.world.flags.liu_qu_saved = true;
     if (!hasInvItem(save.player, "xiaoao_score")) {
       addInvItem(save.player, "xiaoao_score", 1, { undroppable: true });
     }
+    const atLiuManor = save.player.room_id === "liu_manor";
     const note = lang === "en"
-      ? "Defeated Songshan's Fei Bin at Liu Manor, saving Liu Zhengfeng and Qu Yang (IF branch)."
-      : "于衡阳刘府击杀大嵩阳手费彬，保下刘正风与曲洋并获赠《笑傲江湖》曲谱！";
+      ? atLiuManor
+        ? "Defeated Songshan's Fei Bin at Liu Manor, saving Liu Zhengfeng and Qu Yang (IF branch)."
+        : "Preemptively defeated Songshan's Fei Bin before the Golden Basin ambush, sparing Liu Zhengfeng and Qu Yang (IF branch)."
+      : atLiuManor
+        ? "于衡阳刘府击杀大嵩阳手费彬，保下刘正风与曲洋并获赠《笑傲江湖》曲谱！"
+        : "抢在金盆洗手生变前击杀大嵩阳手费彬，预先保下刘正风与曲洋并获《笑傲江湖》曲谱！";
     addMemoryEntry(save, "player", note, { pin: false, config, lang });
     addMemoryEntry(save, "room:liu_manor", note, { pin: false, config, lang });
+    if (ensureStoryDb(save).nodes.golden_basin?.status !== "resolved") {
+      advanceStoryNode(
+        save,
+        { nodeId: "golden_basin", status: "resolved", outcome: "liu_qu_saved", summary: note, tags: ["combat"] },
+        lang
+      );
+    }
   } else if (npcTpl.id === "yue_buqun") {
     save.world.flags.yue_exposed = true;
     const note = lang === "en"

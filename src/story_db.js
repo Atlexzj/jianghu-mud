@@ -59,14 +59,16 @@ export const WORLD_ENDINGS = Object.freeze({
   },
 });
 
-export const AUTONOMOUS_MILESTONE_DAYS = Object.freeze([180, 360, 720, 1080, 1440, 2160, 3600, 7200, 10800]);
+export const CANON_START_DAY = 60;
+export const GOLDEN_BASIN_START_DAY = 90;
+export const AUTONOMOUS_MILESTONE_DAYS = Object.freeze([60, 90, 180, 360, 720, 1080, 1440, 2160, 3600, 7200, 10800]);
 
 export const STORY_NODE_TEMPLATES = Object.freeze([
   {
     id: "fuwei_crisis",
     name: { zh: "福威镖局风波", en: "Fuwei Escort Crisis" },
     region: "fuzhou",
-    initial_status: "brewing",
+    initial_status: "dormant",
     possible_outcomes: [
       "canon_massacre",
       "fuwei_saved",
@@ -74,16 +76,13 @@ export const STORY_NODE_TEMPLATES = Object.freeze([
       "bixie_destroyed",
     ],
     edges: ["huashan_schism", "songshan_merger", "palace_finale"],
-    initial_rumor: {
-      zh: "江湖盛传福州福威镖局藏有《辟邪剑谱》，青城派余沧海已率众南下。",
-      en: "Rumors say Fuwei Escort in Fuzhou hides the Bixie Sword Manual; Yu Canghai marches south.",
-    },
+    initial_rumor: null,
   },
   {
     id: "golden_basin",
     name: { zh: "衡阳金盆洗手", en: "Hengyang Golden Basin Retirement" },
     region: "hengyang",
-    initial_status: "brewing",
+    initial_status: "dormant",
     possible_outcomes: [
       "canon_tragedy",
       "liu_qu_saved",
@@ -91,10 +90,7 @@ export const STORY_NODE_TEMPLATES = Object.freeze([
       "xiaoao_melody_spread",
     ],
     edges: ["luoyang_melody", "songshan_merger", "palace_finale"],
-    initial_rumor: {
-      zh: "衡山派刘正风广发英雄帖筹备金盆洗手，嵩山派却暗派费彬南下发难。",
-      en: "Liu Zhengfeng prepares his Golden Basin retirement in Hengyang while Mount Song dispatches Fei Bin.",
-    },
+    initial_rumor: null,
   },
   {
     id: "huashan_schism",
@@ -214,6 +210,19 @@ const OUTCOME_TO_WORLD_FLAGS = Object.freeze({
   huang_shang_defeated: ["huang_shang_defeated", "game_cleared"],
 });
 
+const INITIAL_AMBIENT_RUMORS = Object.freeze([
+  {
+    id: "rumor_init_peace_fuzhou",
+    zh: "今春东南海路商贸兴旺，福州福威镖局声威正盛；唯有消息灵通者偶提四川青城派近年颇显沉寂。",
+    en: "Spring trade flourishes across the southeast; Fuwei Escort Agency prospers in Fuzhou while Sichuan's Qingcheng Sect stays unusually quiet.",
+  },
+  {
+    id: "rumor_init_peace_jianghu",
+    zh: "五岳剑派与少林、武当表面相安无事，衡山刘正风平日唯好音律诗酒，四方豪客各自游历江湖。",
+    en: "An uneasy peace holds across the Five Mountains, Shaolin, and Wudang; in Hengyang, Liu Zhengfeng passes quiet days with music and tea.",
+  },
+]);
+
 export function createInitialStoryDb(lang = "zh") {
   const nodes = {};
   const rumors = [];
@@ -238,6 +247,15 @@ export function createInitialStoryDb(lang = "zh") {
         pinned: false,
       });
     }
+  }
+  for (const r of INITIAL_AMBIENT_RUMORS) {
+    rumors.push({
+      id: r.id,
+      node_id: null,
+      time: "庆历元年 三月初一",
+      text: r[lang] ?? r.zh,
+      pinned: false,
+    });
   }
   return {
     version: 1,
@@ -362,6 +380,22 @@ export function advanceStoryNode(save, { nodeId, status, outcome, rumor, summary
     save.world.flags[fl] = true;
   }
 
+  // Sync NPC placements when canon crisis arcs begin brewing
+  const relocatedNpcs = [];
+  if (nodeId === "fuwei_crisis" && status === "brewing") {
+    const yu = save.world?.npcs?.yu_canghai;
+    if (yu && yu.alive && !yu.is_companion && !save.world?.flags?.fuwei_saved && yu.room_id === "qingcheng") {
+      yu.room_id = "fuzhou";
+      relocatedNpcs.push({ npc_id: "yu_canghai", from: "qingcheng", to: "fuzhou" });
+    }
+  } else if (nodeId === "golden_basin" && status === "brewing") {
+    const fei = save.world?.npcs?.fei_bin;
+    if (fei && fei.alive && !fei.is_companion && !save.world?.flags?.liu_qu_saved && fei.room_id === "songshan") {
+      fei.room_id = "liu_manor";
+      relocatedNpcs.push({ npc_id: "fei_bin", from: "songshan", to: "liu_manor" });
+    }
+  }
+
   // Record relational choice entry if summary or outcome provided
   let choiceEntry = null;
   if (summary || outcome) {
@@ -394,6 +428,7 @@ export function advanceStoryNode(save, { nodeId, status, outcome, rumor, summary
     node,
     choice: choiceEntry,
     synced_flags: mappedFlags,
+    ...(relocatedNpcs.length > 0 ? { relocated_npcs: relocatedNpcs } : {}),
     connected_nodes: (node.edges || []).map((eid) => ({
       id: eid,
       status: db.nodes[eid]?.status ?? "dormant",
@@ -423,6 +458,35 @@ export function recordStoryChoice(save, { nodeId = null, summary, tags = [], rum
   return { choice: entry, rumor: rumorEntry };
 }
 
+export function getWorldPhaseInfo(save, lang = "zh") {
+  const db = ensureStoryDb(save);
+  const { elapsedDays } = getElapsedDaysAndYears(save);
+  const daysUntilCanon = Math.max(0, CANON_START_DAY - elapsedDays);
+  const allDormant = Object.values(db.nodes || {}).every((n) => n.status === "dormant");
+  const gameEnded = Boolean(save.world?.flags?.game_ended || db.world_ending);
+  const worldPhase = gameEnded
+    ? "world_ended"
+    : elapsedDays < CANON_START_DAY && allDormant
+      ? "pre_canon_calm"
+      : "canon_unfolding";
+
+  let phaseNote = null;
+  if (worldPhase === "pre_canon_calm") {
+    phaseNote =
+      lang === "en"
+        ? `Pre-canon calm period (${daysUntilCanon} days until Year 1 M5 D1): Fuzhou's Fuwei Escort is thriving (Yu Canghai is still at Qingcheng) and Hengyang's Liu Manor is peaceful (Fei Bin is still at Songshan). Focus on exploration, training, sects, and world immersion—do NOT stage the massacre eve prematurely.`
+        : `原著剧情前缓冲期（距庆历元年五月初一尚余 ${daysUntilCanon} 日）：福州福威镖局目前安稳兴旺（余沧海尚在青城），衡阳刘府清静如常（费彬尚在嵩山）。此时适合逛城、练级、拜师与了解江湖，切勿提前演绎灭门前夜或金盆洗手惨变。`;
+  }
+
+  return {
+    elapsed_days: elapsedDays,
+    canon_start_day: CANON_START_DAY,
+    days_until_canon: daysUntilCanon,
+    world_phase: worldPhase,
+    ...(phaseNote ? { phase_note: phaseNote } : {}),
+  };
+}
+
 export function buildStoryGraphSummary(save, lang = "zh") {
   const db = ensureStoryDb(save);
   const allNodes = Object.values(db.nodes);
@@ -433,8 +497,10 @@ export function buildStoryGraphSummary(save, lang = "zh") {
     .filter((n) => n.status === "resolved")
     .map((n) => ({ id: n.id, name: n.name[lang] ?? n.name.zh, outcome: n.current_outcome }));
   const recentRumors = db.rumors.slice(-4).map((r) => `[${r.time}] ${r.text}`);
+  const phaseInfo = getWorldPhaseInfo(save, lang);
   return {
     game_ended: Boolean(save.world?.flags?.game_ended),
+    ...phaseInfo,
     world_trajectory: db.world_trajectory ?? null,
     world_ending: db.world_ending ?? null,
     autonomous_chronicle_count: (db.autonomous_chronicle || []).length,
@@ -550,10 +616,54 @@ export function advanceAutonomousWorld(save, { rng = null, lang = "zh" } = {}) {
     if (!db.processed_milestones.includes(id)) db.processed_milestones.push(id);
   };
 
+  // Day 60 (2 months, Year 1 M5 D1): Canon starts — Yu Canghai marches south to Fuzhou
+  if (elapsedDays >= CANON_START_DAY && !isDone("m_canon_fuwei")) {
+    markDone("m_canon_fuwei");
+    if (db.nodes.fuwei_crisis?.status === "dormant" && !fl.fuwei_saved && save.world?.npcs?.yu_canghai?.alive !== false) {
+      const text =
+        lang === "en"
+          ? "Two months pass (M5 D1): Rumors of Fuwei Escort's Bixie Sword Manual erupt across the Jianghu; Qingcheng's Yu Canghai marches south into Fuzhou!"
+          : "开局满两月（庆历元年五月初一），《辟邪剑谱》流言骤然传遍江湖，青城派余沧海率众南下逼近福州福威镖局！";
+      advanceStoryNode(
+        save,
+        { nodeId: "fuwei_crisis", status: "brewing", rumor: text, summary: text, tags: ["autonomous", "canon_start"] },
+        lang
+      );
+      progressed.push(
+        recordAutonomousMilestone(save, db, { milestoneId: "m_canon_fuwei", nodeId: "fuwei_crisis", dayThreshold: CANON_START_DAY, text, lang })
+      );
+    }
+  }
+
+  // Day 90 (3 months, Year 1 M6 D1): Golden Basin preparations begin — Fei Bin marches south to Hengyang
+  if (elapsedDays >= GOLDEN_BASIN_START_DAY && !isDone("m_canon_golden_basin")) {
+    markDone("m_canon_golden_basin");
+    if (db.nodes.golden_basin?.status === "dormant" && !fl.liu_qu_saved && save.world?.npcs?.fei_bin?.alive !== false) {
+      const text =
+        lang === "en"
+          ? "Three months pass (M6 D1): Liu Zhengfeng sends out invitations for his Golden Basin retirement in Hengyang while Mount Song dispatches Fei Bin south!"
+          : "三月既过（庆历元年六月初一），衡山派刘正风广发英雄帖筹备金盆洗手，嵩山派却暗派大嵩阳手费彬南下衡阳发难！";
+      advanceStoryNode(
+        save,
+        { nodeId: "golden_basin", status: "brewing", rumor: text, summary: text, tags: ["autonomous", "canon_start"] },
+        lang
+      );
+      progressed.push(
+        recordAutonomousMilestone(save, db, {
+          milestoneId: "m_canon_golden_basin",
+          nodeId: "golden_basin",
+          dayThreshold: GOLDEN_BASIN_START_DAY,
+          text,
+          lang,
+        })
+      );
+    }
+  }
+
   // Day 180 (0.5 year): Fuwei Escort Crisis
   if (elapsedDays >= 180 && !isDone("m_fuwei")) {
     markDone("m_fuwei");
-    if (db.nodes.fuwei_crisis?.status !== "resolved") {
+    if (db.nodes.fuwei_crisis?.status !== "resolved" && !fl.fuwei_saved) {
       const text =
         lang === "en"
           ? "Half a year passes: Yu Canghai raids Fuwei Escort Agency in Fuzhou; the Lin family falls as the Bixie Swordplay rumor engulfs the Jianghu."
@@ -570,7 +680,7 @@ export function advanceAutonomousWorld(save, { rng = null, lang = "zh" } = {}) {
   // Day 360 (1 year): Hengyang Golden Basin
   if (elapsedDays >= 360 && !isDone("m_golden_basin")) {
     markDone("m_golden_basin");
-    if (db.nodes.golden_basin?.status !== "resolved") {
+    if (db.nodes.golden_basin?.status !== "resolved" && !fl.liu_qu_saved) {
       const text =
         lang === "en"
           ? "Year 1 concludes: Songshan enforcers storm Liu Zhengfeng's Golden Basin ceremony in Hengyang; Liu and Qu Yang perish together after playing Xiaoao Jianghu."
@@ -781,6 +891,28 @@ export function advanceAutonomousWorld(save, { rng = null, lang = "zh" } = {}) {
   }
 
   return { progressed, world_ending: null, halted: false };
+}
+
+export function syncWorldStoryOnTimeAdvance(save, { rng = null, lang = "zh" } = {}) {
+  const db = ensureStoryDb(save);
+  if (save.world?.flags?.game_ended || db.world_ending) {
+    return { progressed: [], world_ending: db.world_ending ?? null, changed: false };
+  }
+  const { elapsedDays } = getElapsedDaysAndYears(save);
+  if (elapsedDays < CANON_START_DAY) {
+    return { progressed: [], world_ending: null, changed: false };
+  }
+  const beforeCount = db.processed_milestones.length;
+  const res = advanceAutonomousWorld(save, { rng, lang });
+  const changed =
+    res.progressed.length > 0 ||
+    Boolean(res.world_ending) ||
+    db.processed_milestones.length !== beforeCount;
+  return {
+    progressed: res.progressed,
+    world_ending: res.world_ending,
+    changed,
+  };
 }
 
 export function getPlayerAge(save) {
