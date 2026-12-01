@@ -1,0 +1,861 @@
+[
+  {
+    "id": "iron_sword",
+    "name": {
+      "zh": "精铁长剑",
+      "en": "Refined Iron Sword"
+    },
+    "type": "weapon",
+    "weapon_type": "sword",
+    "atk": 12,
+    "price": 10,
+    "sell_price": 5,
+    "shop_npc": "master_lin",
+    "undroppable": false,
+    "is_quest_item": false,
+    "effects": {
+      "atk": 12
+    },
+    "desc": {
+      "zh": "百炼精铁所铸长剑，锋刃利落，攻击力 +12，施展青云剑法的必备兵刃。",
+      "en": "A finely forged iron sword (+12 ATK), required to perform Azure Cloud Swordplay."
+    },
+    "tier": 1
+  },
+  {
+    "id": "jinchuang_yao",
+    "name": {
+      "zh": "金创药",
+      "en": "Jinchuang Healing Powder"
+    },
+    "type": "consumable",
+    "price": 5,
+    "sell_price": 2,
+    "shop_npc": "shopkeeper",
+    "undroppable": false,
+    "is_quest_item": false,
+    "usable_in_combat": true,
+    "effects": {
+      "hp": 60
+    },
+    "desc": {
+      "zh": "江湖常备外伤灵药，立即恢复 60 点气血；战中服用须防对手趁隙抢攻。",
+      "en": "Trusted Jianghu trauma powder that restores 60 HP immediately; watch for counterattacks in combat."
+    }
+  },
+  {
+    "id": "ration",
+    "name": {
+      "zh": "干粮",
+      "en": "Travel Rations"
+    },
+    "type": "consumable",
+    "price": 2,
+    "sell_price": 1,
+    "shop_npc": "xiaoer",
+    "undroppable": false,
+    "is_quest_item": false,
+    "usable_in_combat": false,
+    "effects": {
+      "food": 40,
+      "jingli": 20
+    },
+    "desc": {
+      "zh": "油纸包好的耐饥饼干，可恢复 40 点饱食度与 20 点精力。",
+      "en": "Oiled-paper wrapped trail biscuits restoring 40 Food and 20 Jingli."
+    }
+  },
+  {
+    "id": "hemp_rope",
+    "name": {
+      "zh": "麻绳",
+      "en": "Hemp Rope"
+    },
+    "type": "tool",
+    "price": null,
+    "sell_price": null,
+    "shop_npc": null,
+    "undroppable": true,
+    "is_quest_item": false,
+    "usable_in_combat": false,
+    "effects": {},
+    "desc": {
+      "zh": "一盘结实耐用的粗麻绳，可用于攀爬横梁、设绊马索等江湖智取。",
+      "en": "A sturdy coil of hemp rope useful for scaling beams, setting tripwires, and tactical maneuvers."
+    }
+  },
+  {
+    "id": "water_flask",
+    "name": {
+      "zh": "水壶",
+      "en": "Water Flask"
+    },
+    "type": "flask",
+    "price": null,
+    "sell_price": null,
+    "shop_npc": null,
+    "undroppable": true,
+    "is_quest_item": false,
+    "usable_in_combat": false,
+    "max_charges": 3,
+    "effects": {
+      "food": 7,
+      "food_cap": 21,
+      "jingli": 5
+    },
+    "desc": {
+      "zh": "随身携带的皮囊水壶（容量 3 口）。饮水可恢复 5 点精力，并在饱食度低于 21 时略微充饥；可在客栈或古井免费灌满。",
+      "en": "A leather water flask (3 charges). Restores 5 Jingli per sip and up to 7 Food when Food < 21; refill free at the Inn or Well."
+    }
+  },
+  {
+    "id": "sewing_kit",
+    "name": {
+      "zh": "针线包",
+      "en": "Sewing Kit"
+    },
+    "type": "quest",
+    "price": null,
+    "sell_price": null,
+    "shop_npc": null,
+    "undroppable": true,
+    "is_quest_item": true,
+    "usable_in_combat": false,
+    "effects": {},
+    "desc": {
+      "zh": "张阿婆遗落的碎花布针线包，里面整齐插着几根绣花针。",
+      "en": "Granny Zhang's floral-cloth sewing kit with neatly tucked embroidery needles."
+    }
+  },
+  {
+    "id": "herb_parcel",
+    "name": {
+      "zh": "草药包",
+      "en": "Herb Parcel"
+    },
+    "type": "quest",
+    "price": null,
+    "sell_price": null,
+    "shop_npc": null,
+    "undroppable": true,
+    "is_quest_item": true,
+    "usable_in_combat": false,
+    "effects": {},
+    "desc": {
+      "zh": "回春药铺包扎严实的油纸草药包，散发着淡淡药香。",
+      "en": "A tightly wrapped apothecary herb parcel from Huichun Apothecary."
+    }
+  },
+  {
+    "id": "water_bucket",
+    "name": {
+      "zh": "井水桶",
+      "en": "Bucket of Well Water"
+    },
+    "type": "quest",
+    "price": null,
+    "sell_price": null,
+    "shop_npc": null,
+    "undroppable": true,
+    "is_quest_item": true,
+    "usable_in_combat": false,
+    "effects": {},
+    "desc": {
+      "zh": "盛满清冽井水的沉重木桶，须小心提回悦来客栈。",
+      "en": "A heavy wooden bucket brimming with cool well water for Yuelai Inn."
+    }
+  },
+  {
+    "id": "swift_horse",
+    "name": {
+      "zh": "千里骏马",
+      "en": "Swift Steed"
+    },
+    "type": "mount",
+    "price": 30,
+    "sell_price": 15,
+    "shop_npc": "postmaster",
+    "undroppable": false,
+    "is_quest_item": false,
+    "usable_in_combat": false,
+    "effects": {
+      "travel_speed": 0.5
+    },
+    "desc": {
+      "zh": "良驹一匹，持有后跨城赶路可用 go travel <地名> --by horse，耗时减半且免收车马费。",
+      "en": "A swift horse that unlocks 'go travel <dest> --by horse', halving travel time with no fare."
+    }
+  },
+  {
+    "id": "qinggang_sword",
+    "name": {
+      "zh": "青冥宝剑",
+      "en": "Azure Abyss Sword"
+    },
+    "type": "weapon",
+    "weapon_type": "sword",
+    "atk": 21,
+    "price": 65,
+    "sell_price": 32,
+    "shop_npc": "yue_buqun",
+    "undroppable": false,
+    "is_quest_item": false,
+    "usable_in_combat": false,
+    "effects": {
+      "atk": 21
+    },
+    "desc": {
+      "zh": "百炼玄铁铸就的上品名剑，攻击力 +20，可施展华山剑法、青云剑法与独孤九剑。",
+      "en": "A masterwork blade (+20 ATK) suited for Azure Cloud, Mount Hua, and Dugu Nine Swords."
+    },
+    "tier": 3
+  },
+  {
+    "id": "heiyu_duanxu",
+    "name": {
+      "zh": "九花玉露丸",
+      "en": "Jade Dew Elixir"
+    },
+    "type": "consumable",
+    "price": 20,
+    "sell_price": 10,
+    "shop_npc": "ren_yingying",
+    "undroppable": false,
+    "is_quest_item": false,
+    "usable_in_combat": true,
+    "effects": {
+      "hp": 160
+    },
+    "desc": {
+      "zh": "圣姑珍藏的灵药，战内外皆可服用，立即恢复 160 点气血。",
+      "en": "A precious elixir restoring 160 HP immediately, usable in or out of combat."
+    }
+  },
+  {
+    "id": "xiaoao_score",
+    "name": {
+      "zh": "《笑傲江湖》曲谱",
+      "en": "Xiaoao Jianghu Score"
+    },
+    "type": "quest",
+    "price": null,
+    "sell_price": null,
+    "shop_npc": null,
+    "undroppable": true,
+    "is_quest_item": true,
+    "usable_in_combat": false,
+    "effects": {},
+    "desc": {
+      "zh": "刘正风与曲洋合著的琴箫绝响曲谱，记载着跨越正魔之争的知音遗愿。",
+      "en": "The joint zither-and-flute score composed by Liu Zhengfeng and Qu Yang."
+    }
+  },
+  {
+    "id": "bixie_manual",
+    "name": {
+      "zh": "《辟邪剑谱》袈裟抄本",
+      "en": "Bixie Sword Manual (Cassock Copy)"
+    },
+    "type": "quest",
+    "price": null,
+    "sell_price": null,
+    "shop_npc": null,
+    "undroppable": true,
+    "is_quest_item": true,
+    "usable_in_combat": false,
+    "effects": {},
+    "desc": {
+      "zh": "林家向阳巷老宅寻得的袈裟抄本，字里行间隐隐指向《葵花宝典》与深宫大内秘辛。",
+      "en": "The cassock copy from Xiangyang Lane, hinting at the Sunflower Manual and an imperial palace secret."
+    }
+  },
+  {
+    "id": "palace_token",
+    "name": {
+      "zh": "紫禁大内密令",
+      "en": "Imperial Inner Sanctum Token"
+    },
+    "type": "quest",
+    "price": null,
+    "sell_price": null,
+    "shop_npc": null,
+    "undroppable": true,
+    "is_quest_item": true,
+    "usable_in_combat": false,
+    "effects": {},
+    "desc": {
+      "zh": "自黑木崖追查出的玄金密令，背面刻着前朝大太监“黄裳”二字，凭此可直入皇城深宫大内。",
+      "en": "A dark-gold palace token uncovered at Black Wood Cliff bearing the name 'Huang Shang', granting entry to the Imperial Inner Sanctum."
+    }
+  },
+  {
+    "id": "steel_sword",
+    "name": {
+      "zh": "百炼钢剑",
+      "en": "Tempered Steel Sword"
+    },
+    "type": "weapon",
+    "weapon_type": "sword",
+    "tier": 2,
+    "atk": 15,
+    "price": 22,
+    "sell_price": 11,
+    "shop_npc": "postmaster",
+    "undroppable": false,
+    "is_quest_item": false,
+    "usable_in_combat": false,
+    "effects": {
+      "atk": 15
+    },
+    "desc": {
+      "zh": "精钢百炼而成的厚背长剑，攻击力 +15，远胜寻常铁剑。",
+      "en": "A finely tempered steel sword (+15 ATK)."
+    }
+  },
+  {
+    "id": "qingfeng_sword",
+    "name": {
+      "zh": "青锋剑",
+      "en": "Qingfeng (Green-Edge) Sword"
+    },
+    "type": "weapon",
+    "weapon_type": "sword",
+    "tier": 2,
+    "atk": 18,
+    "price": 38,
+    "sell_price": 19,
+    "shop_npc": "lin_zhennan",
+    "undroppable": false,
+    "is_quest_item": false,
+    "usable_in_combat": false,
+    "effects": {
+      "atk": 18
+    },
+    "desc": {
+      "zh": "剑身泛青、吹毛断发的上等名剑，攻击力 +18，仅福州福威镖局林震南处有售。",
+      "en": "A razor-sharp green-edged sword (+18 ATK) sold by Lin Zhennan in Fuzhou."
+    }
+  },
+  {
+    "id": "zixia_ancient_sword",
+    "name": {
+      "zh": "华山紫霞古剑",
+      "en": "Mount Hua Violet-Mist Sword"
+    },
+    "type": "weapon",
+    "weapon_type": "sword",
+    "tier": 3,
+    "atk": 23,
+    "price": 88,
+    "sell_price": 44,
+    "shop_npc": "yue_buqun",
+    "undroppable": false,
+    "is_quest_item": false,
+    "usable_in_combat": false,
+    "effects": {
+      "atk": 23
+    },
+    "desc": {
+      "zh": "华山派历代珍藏古剑，剑气凝而不散，攻击力 +23，仅华山岳不群掌管。",
+      "en": "An heirloom Mount Hua blade (+23 ATK) held exclusively by Yue Buqun."
+    }
+  },
+  {
+    "id": "longquan_sword",
+    "name": {
+      "zh": "龙泉宝剑",
+      "en": "Longquan Dragon-Spring Sword"
+    },
+    "type": "weapon",
+    "weapon_type": "sword",
+    "tier": 4,
+    "atk": 26,
+    "price": 140,
+    "sell_price": 70,
+    "shop_npc": "liu_zhengfeng",
+    "undroppable": false,
+    "is_quest_item": false,
+    "usable_in_combat": false,
+    "effects": {
+      "atk": 26
+    },
+    "desc": {
+      "zh": "名震天下的龙泉古剑，寒光如水，攻击力 +26，仅衡阳刘府刘正风珍藏。",
+      "en": "A legendary Longquan sword (+26 ATK) exclusively held by Liu Zhengfeng."
+    }
+  },
+  {
+    "id": "qixian_guqin_sword",
+    "name": {
+      "zh": "七弦琴剑",
+      "en": "Seven-String Guqin Sword"
+    },
+    "type": "weapon",
+    "weapon_type": "sword",
+    "tier": 4,
+    "atk": 27,
+    "price": 165,
+    "sell_price": 82,
+    "shop_npc": "huangzhonggong",
+    "undroppable": false,
+    "is_quest_item": false,
+    "usable_in_combat": false,
+    "effects": {
+      "atk": 27
+    },
+    "desc": {
+      "zh": "暗藏于瑶琴之中的奇门宝剑，挥动间自带清越琴音，攻击力 +27，仅西湖梅庄黄钟公拥有。",
+      "en": "A concealed zither-sword (+27 ATK) exclusive to Huangzhonggong at Plum Manor."
+    }
+  },
+  {
+    "id": "zhenwu_sword",
+    "name": {
+      "zh": "真武剑",
+      "en": "Zhenwu (True Martial) Sword"
+    },
+    "type": "weapon",
+    "weapon_type": "sword",
+    "tier": 4,
+    "atk": 29,
+    "price": 210,
+    "sell_price": 105,
+    "shop_npc": "fangzheng",
+    "undroppable": false,
+    "is_quest_item": false,
+    "usable_in_combat": false,
+    "effects": {
+      "atk": 29
+    },
+    "desc": {
+      "zh": "武当镇山神兵真武剑（正道大会暂存少林），浩然正气凛冽，攻击力 +29，武当冲虚道长与少林方证大师处可得。",
+      "en": "The hallowed Zhenwu Sword (+29 ATK), available from Wudang's Chongxu or Abbot Fangzheng."
+    }
+  },
+  {
+    "id": "xuantie_broken_sword",
+    "name": {
+      "zh": "孤崖玄铁古剑",
+      "en": "Repentance Cliff Heavy Iron Sword"
+    },
+    "type": "weapon",
+    "weapon_type": "sword",
+    "tier": 5,
+    "atk": 33,
+    "price": 320,
+    "sell_price": 160,
+    "shop_npc": "feng_qingyang",
+    "undroppable": false,
+    "is_quest_item": false,
+    "usable_in_combat": false,
+    "effects": {
+      "atk": 33
+    },
+    "desc": {
+      "zh": "重剑无锋、大巧不工的玄铁古剑，独孤求败一脉遗风，攻击力 +33，仅华山思过崖风清扬处有缘可得。",
+      "en": "A peerless heavy-iron blade (+33 ATK) kept exclusively by Feng Qingyang on Repentance Cliff."
+    }
+  },
+  {
+    "id": "iron_saber",
+    "name": {
+      "zh": "寻常钢刀",
+      "en": "Standard Steel Saber"
+    },
+    "type": "weapon",
+    "weapon_type": "saber",
+    "tier": 1,
+    "atk": 13,
+    "price": 12,
+    "sell_price": 6,
+    "shop_npc": "postmaster",
+    "undroppable": false,
+    "is_quest_item": false,
+    "usable_in_combat": false,
+    "effects": {
+      "atk": 13
+    },
+    "desc": {
+      "zh": "江湖客常用的厚背钢刀，攻击力 +13。",
+      "en": "A sturdy standard steel saber (+13 ATK)."
+    }
+  },
+  {
+    "id": "liuye_saber",
+    "name": {
+      "zh": "柳叶快刀",
+      "en": "Willow-Leaf Fast Saber"
+    },
+    "type": "weapon",
+    "weapon_type": "saber",
+    "tier": 2,
+    "atk": 17,
+    "price": 32,
+    "sell_price": 16,
+    "shop_npc": "lin_zhennan",
+    "undroppable": false,
+    "is_quest_item": false,
+    "usable_in_combat": false,
+    "effects": {
+      "atk": 17
+    },
+    "desc": {
+      "zh": "刀身轻薄如柳叶的快刀，出刀迅捷，攻击力 +17，福州福威镖局有售。",
+      "en": "A nimble willow-leaf saber (+17 ATK) from Fuwei Escort Agency."
+    }
+  },
+  {
+    "id": "wanli_fast_saber",
+    "name": {
+      "zh": "万里独行快刀",
+      "en": "Lone-Traveler Gale Saber"
+    },
+    "type": "weapon",
+    "weapon_type": "saber",
+    "tier": 3,
+    "atk": 23,
+    "price": 95,
+    "sell_price": 47,
+    "shop_npc": "tian_boguang",
+    "undroppable": false,
+    "is_quest_item": false,
+    "usable_in_combat": false,
+    "effects": {
+      "atk": 23
+    },
+    "desc": {
+      "zh": "田伯光贴身佩刀，轻灵凌厉、最配狂风快刀，攻击力 +23，仅衡阳回雁楼田伯光独有。",
+      "en": "Tian Boguang's signature fast saber (+23 ATK), exclusively available from him."
+    }
+  },
+  {
+    "id": "jindao_wang_saber",
+    "name": {
+      "zh": "洛阳金背大砍刀",
+      "en": "Luoyang Golden-Backed Saber"
+    },
+    "type": "weapon",
+    "weapon_type": "saber",
+    "tier": 4,
+    "atk": 28,
+    "price": 180,
+    "sell_price": 90,
+    "shop_npc": "ren_yingying",
+    "undroppable": false,
+    "is_quest_item": false,
+    "usable_in_combat": false,
+    "effects": {
+      "atk": 28
+    },
+    "desc": {
+      "zh": "洛阳金刀门绝品金背厚刀，霸气沉重，攻击力 +28，仅洛阳绿竹巷任盈盈处有藏。",
+      "en": "Masterwork golden-backed saber of Luoyang (+28 ATK), exclusively available via Ren Yingying."
+    }
+  },
+  {
+    "id": "qingcheng_pine_dagger",
+    "name": {
+      "zh": "青城松纹匕",
+      "en": "Qingcheng Pine-Pattern Dagger"
+    },
+    "type": "weapon",
+    "weapon_type": "hidden",
+    "tier": 2,
+    "atk": 16,
+    "price": 28,
+    "sell_price": 14,
+    "shop_npc": "lin_pingzhi",
+    "undroppable": false,
+    "is_quest_item": false,
+    "usable_in_combat": false,
+    "effects": {
+      "atk": 16
+    },
+    "desc": {
+      "zh": "短小精悍的松纹匕首，近身诡谲难防，攻击力 +16，福州林平之处可得。",
+      "en": "A compact Qingcheng-style dagger (+16 ATK) from Lin Pingzhi."
+    }
+  },
+  {
+    "id": "sunmoon_black_whip",
+    "name": {
+      "zh": "日月玄铁软鞭",
+      "en": "Sun Moon Black-Iron Whip"
+    },
+    "type": "weapon",
+    "weapon_type": "exotic",
+    "tier": 3,
+    "atk": 22,
+    "price": 85,
+    "sell_price": 42,
+    "shop_npc": "xiang_wentian",
+    "undroppable": false,
+    "is_quest_item": false,
+    "usable_in_combat": false,
+    "effects": {
+      "atk": 22
+    },
+    "desc": {
+      "zh": "日月神教精制玄铁九节软鞭，刚柔并济，攻击力 +22，仅黑木崖向问天处有售。",
+      "en": "Black-iron sectional whip (+22 ATK) exclusive to Xiang Wentian."
+    }
+  },
+  {
+    "id": "meizhuang_iron_brush",
+    "name": {
+      "zh": "玄铁判官笔",
+      "en": "Black-Iron Judge's Brush"
+    },
+    "type": "weapon",
+    "weapon_type": "exotic",
+    "tier": 3,
+    "atk": 23,
+    "price": 90,
+    "sell_price": 45,
+    "shop_npc": "huangzhonggong",
+    "undroppable": false,
+    "is_quest_item": false,
+    "usable_in_combat": false,
+    "effects": {
+      "atk": 23
+    },
+    "desc": {
+      "zh": "梅庄秃笔翁同款玄铁判官笔，点穴破招凌厉异常，攻击力 +23，仅西湖梅庄黄钟公处有售。",
+      "en": "Plum Manor black-iron judge's brush (+23 ATK) exclusive to Huangzhonggong."
+    }
+  },
+  {
+    "id": "shaolin_zen_staff",
+    "name": {
+      "zh": "少林降魔禅杖",
+      "en": "Shaolin Demon-Subduing Staff"
+    },
+    "type": "weapon",
+    "weapon_type": "polearm",
+    "tier": 3,
+    "atk": 24,
+    "price": 110,
+    "sell_price": 55,
+    "shop_npc": "fangzheng",
+    "undroppable": false,
+    "is_quest_item": false,
+    "usable_in_combat": false,
+    "effects": {
+      "atk": 24
+    },
+    "desc": {
+      "zh": "少林寺精铜铸就的降魔禅杖，势大力沉，攻击力 +24，仅少林方证大师处可得。",
+      "en": "Heavy bronze Shaolin Zen Staff (+24 ATK) exclusive to Abbot Fangzheng."
+    }
+  },
+  {
+    "id": "kuihua_golden_needle",
+    "name": {
+      "zh": "葵花绣花金针",
+      "en": "Sunflower Golden Embroidery Needle"
+    },
+    "type": "weapon",
+    "weapon_type": "hidden",
+    "tier": 5,
+    "atk": 34,
+    "price": 360,
+    "sell_price": 180,
+    "shop_npc": "xiang_wentian",
+    "undroppable": false,
+    "is_quest_item": false,
+    "usable_in_combat": false,
+    "effects": {
+      "atk": 34
+    },
+    "desc": {
+      "zh": "细如牛毛、疾若闪电的绝世金针，攻击力 +34，仅黑木崖向问天秘藏（亦于击败东方不败后可得）。",
+      "en": "Peerless golden embroidery needle (+34 ATK), exclusive to Black Wood Cliff."
+    }
+  },
+  {
+    "id": "shaoxing_wine",
+    "name": {
+      "zh": "绍兴女儿红",
+      "en": "Shaoxing Aged Wine"
+    },
+    "type": "consumable",
+    "tier": 1,
+    "price": 6,
+    "sell_price": 3,
+    "shop_npc": "xiaoer",
+    "undroppable": false,
+    "is_quest_item": false,
+    "usable_in_combat": false,
+    "effects": {
+      "food": 15,
+      "jingli": 25
+    },
+    "desc": {
+      "zh": "醇香陈酿女儿红，饮之回 25 精力与 15 饱食，令狐冲最爱。",
+      "en": "Fragrant aged wine restoring 25 Jingli and 15 Food."
+    }
+  },
+  {
+    "id": "fuzhou_tea",
+    "name": {
+      "zh": "武夷大红袍",
+      "en": "Wuyi Rock Tea"
+    },
+    "type": "consumable",
+    "tier": 2,
+    "price": 8,
+    "sell_price": 4,
+    "shop_npc": "lin_zhennan",
+    "undroppable": false,
+    "is_quest_item": false,
+    "usable_in_combat": false,
+    "effects": {
+      "food": 10,
+      "jingli": 35
+    },
+    "desc": {
+      "zh": "福建名茶武夷岩茶，清心提神，恢复 35 精力与 10 饱食。",
+      "en": "Choice Fujian rock tea restoring 35 Jingli and 10 Food."
+    }
+  },
+  {
+    "id": "xixing_elixir",
+    "name": {
+      "zh": "日月回元散",
+      "en": "Sun Moon Qi-Restoring Powder"
+    },
+    "type": "consumable",
+    "tier": 3,
+    "price": 28,
+    "sell_price": 14,
+    "shop_npc": "ren_yingying",
+    "undroppable": false,
+    "is_quest_item": false,
+    "usable_in_combat": true,
+    "effects": {
+      "hp": 120,
+      "neili": 60
+    },
+    "desc": {
+      "zh": "日月神教秘制药散，战内外皆可用，恢复 120 气血与 60 内力。",
+      "en": "Sun Moon Cult elixir restoring 120 HP and 60 Neili, usable in combat."
+    }
+  },
+  {
+    "id": "baicao_dan",
+    "name": {
+      "zh": "少林大还丹",
+      "en": "Shaolin Great Restoration Pill"
+    },
+    "type": "consumable",
+    "tier": 4,
+    "price": 45,
+    "sell_price": 22,
+    "shop_npc": "fangzheng",
+    "undroppable": false,
+    "is_quest_item": false,
+    "usable_in_combat": true,
+    "effects": {
+      "hp": 300,
+      "neili": 80
+    },
+    "desc": {
+      "zh": "少林寺镇寺灵丹，起死回生之效，战内外皆可用，立即恢复 300 气血与 80 内力。",
+      "en": "Shaolin's legendary pill restoring 300 HP and 80 Neili, usable in combat."
+    }
+  },
+  {
+    "id": "green_bamboo_staff",
+    "name": {
+      "zh": "翠玉打狗竹棒",
+      "en": "Jade-Green Dog-Beating Staff"
+    },
+    "type": "weapon",
+    "weapon_type": "polearm",
+    "tier": 4,
+    "atk": 27,
+    "price": 160,
+    "sell_price": 80,
+    "shop_npc": "xie_feng",
+    "undroppable": false,
+    "is_quest_item": false,
+    "usable_in_combat": false,
+    "effects": {
+      "atk": 27
+    },
+    "desc": {
+      "zh": "丐帮代代传承的翠竹长棒仿制精铁竹杖，坚韧胜钢，攻击力 +27，仅君山丐帮解风帮主处可得。",
+      "en": "A resilient jade-green bamboo staff (+27 ATK) exclusive to Beggar Sect Chief Xie Feng."
+    }
+  },
+  {
+    "id": "scorpion_whip",
+    "name": {
+      "zh": "毒蝎尾鞭",
+      "en": "Venom Scorpion-Tail Whip"
+    },
+    "type": "weapon",
+    "weapon_type": "exotic",
+    "tier": 3,
+    "atk": 24,
+    "price": 105,
+    "sell_price": 52,
+    "shop_npc": "lan_fenghuang",
+    "undroppable": false,
+    "is_quest_item": false,
+    "usable_in_combat": false,
+    "effects": {
+      "atk": 24
+    },
+    "desc": {
+      "zh": "源自《碧血剑》何铁手一脉的五毒教奇门长鞭，倒刺暗藏机括，攻击力 +24，五仙教蓝凤凰处有售。",
+      "en": "Barbed Five-Venom exotic whip (+24 ATK) crafted in the lineage of He Tieshou, sold by Lan Fenghuang."
+    }
+  },
+  {
+    "id": "wubao_wine",
+    "name": {
+      "zh": "五宝花蜜酒",
+      "en": "Five-Treasure Flower Wine"
+    },
+    "type": "consumable",
+    "tier": 3,
+    "price": 32,
+    "sell_price": 16,
+    "shop_npc": "lan_fenghuang",
+    "undroppable": false,
+    "is_quest_item": false,
+    "usable_in_combat": true,
+    "effects": {
+      "hp": 140,
+      "neili": 70,
+      "jingli": 30
+    },
+    "desc": {
+      "zh": "苗疆五仙教以五圣毒虫配百花秘酿的大补奇酒，战内外皆可用，恢复 140 气血、70 内力与 30 精力。",
+      "en": "Miao Five-Immortal restorative elixir brewed from the Five Sacred Creatures and blossoms (+140 HP, +70 Neili, +30 Jingli)."
+    }
+  },
+  {
+    "id": "tianxiang_gel",
+    "name": {
+      "zh": "天香断续胶",
+      "en": "Heavenly Fragrance Mending Gel"
+    },
+    "type": "consumable",
+    "tier": 3,
+    "price": 30,
+    "sell_price": 15,
+    "shop_npc": "dingxian",
+    "undroppable": false,
+    "is_quest_item": false,
+    "usable_in_combat": true,
+    "effects": {
+      "hp": 200
+    },
+    "desc": {
+      "zh": "北岳恒山派秘制外伤圣药，专治重创断骨，战内外皆可用，立即恢复 200 气血。",
+      "en": "Mount Heng Nunnery's famed trauma salve restoring 200 HP, usable in or out of combat."
+    }
+  }
+]

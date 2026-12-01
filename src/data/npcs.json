@@ -1,0 +1,1773 @@
+[
+  {
+    "id": "granny_zhang",
+    "name": {
+      "zh": "张阿婆",
+      "en": "Granny Zhang"
+    },
+    "room_id": "alley",
+    "allowed_modes": [],
+    "effective_level": 0,
+    "hp_max": 50,
+    "neili_max": 0,
+    "weapon_atk": 0,
+    "default_jiali": 0,
+    "jiali_reserve_neili": 0,
+    "merchant_items": [],
+    "affinity_perk": {
+      "threshold": 10,
+      "type": "daily_gift",
+      "item_id": "ration",
+      "qty": 1
+    },
+    "voice": {
+      "zh": "慈祥唠叨、操心邻里冷暖，总怕年轻人饿着肚子闯江湖",
+      "en": "Warm, talkative, and motherly; frets over neighbors and worries young wanderers go hungry"
+    },
+    "rewards": null,
+    "respawn_shichen": null,
+    "rumor_scope": "local_only"
+  },
+  {
+    "id": "xiaoer",
+    "name": {
+      "zh": "店小二",
+      "en": "Inn Waiter (Xiao'er)"
+    },
+    "room_id": "inn",
+    "allowed_modes": [],
+    "effective_level": 0,
+    "hp_max": 60,
+    "neili_max": 0,
+    "weapon_atk": 0,
+    "default_jiali": 0,
+    "jiali_reserve_neili": 0,
+    "merchant_items": [
+      "ration",
+      "shaoxing_wine"
+    ],
+    "affinity_perk": {
+      "threshold": 10,
+      "type": "temple_intel",
+      "flag": "temple_intel_known",
+      "dc_bonus": -2
+    },
+    "voice": {
+      "zh": "市井圆滑、眼观六路、消息灵通，逢人三分笑",
+      "en": "Street-smart, observant, and well-informed; greets every guest with a practiced smile"
+    },
+    "rewards": null,
+    "respawn_shichen": null,
+    "rumor_scope": "jianghu_rumor"
+  },
+  {
+    "id": "shopkeeper",
+    "name": {
+      "zh": "药铺掌柜",
+      "en": "Apothecary Keeper"
+    },
+    "room_id": "pharmacy",
+    "allowed_modes": [],
+    "effective_level": 0,
+    "hp_max": 70,
+    "neili_max": 0,
+    "weapon_atk": 0,
+    "default_jiali": 0,
+    "jiali_reserve_neili": 0,
+    "merchant_items": [
+      "jinchuang_yao"
+    ],
+    "affinity_perk": {
+      "threshold": 10,
+      "type": "discount",
+      "rate": 0.8
+    },
+    "voice": {
+      "zh": "精明稳重、言辞讲究医理药性，最看重信誉与熟客",
+      "en": "Shrewd, composed, and well-spoken on medicine; values trust and loyal regulars"
+    },
+    "rewards": null,
+    "respawn_shichen": null,
+    "rumor_scope": "local_only"
+  },
+  {
+    "id": "master_lin",
+    "name": {
+      "zh": "林教头",
+      "en": "Instructor Lin"
+    },
+    "room_id": "dojo",
+    "allowed_modes": [
+      "spar"
+    ],
+    "effective_level": 25,
+    "hp_max": 260,
+    "neili_max": 150,
+    "weapon_atk": 4,
+    "default_jiali": 5,
+    "jiali_reserve_neili": 0,
+    "merchant_items": [
+      "iron_sword"
+    ],
+    "teaches_skills": [
+      "tuna_force",
+      "qingyun_sword",
+      "caoshangfei_dodge"
+    ],
+    "daily_spar_rewards": {
+      "exp": 25,
+      "potential": 35
+    },
+    "voice": {
+      "zh": "严厉沉稳、惜字如金，重武德而轻虚言",
+      "en": "Stern, steady, and sparing with words; prizes martial discipline over empty talk"
+    },
+    "rewards": null,
+    "respawn_shichen": null,
+    "rumor_scope": "jianghu_rumor",
+    "is_dojo_master": true
+  },
+  {
+    "id": "thug",
+    "name": {
+      "zh": "泼皮无赖",
+      "en": "Street Ruffian"
+    },
+    "room_id": "road",
+    "allowed_modes": [
+      "spar",
+      "kill"
+    ],
+    "effective_level": 8,
+    "hp_max": 90,
+    "neili_max": 0,
+    "weapon_atk": 0,
+    "default_jiali": 0,
+    "jiali_reserve_neili": 0,
+    "merchant_items": [],
+    "beg_mercy_hp_ratio": 0.1,
+    "voice": {
+      "zh": "嚣张跋扈却色厉内荏，见势不妙便抱头求饶",
+      "en": "Blustering and arrogant to the weak, yet quick to grovel and beg for mercy when beaten"
+    },
+    "rewards": {
+      "exp": 40,
+      "potential": 50,
+      "silver": 5
+    },
+    "respawn_shichen": 2,
+    "rumor_scope": "local_only"
+  },
+  {
+    "id": "bandit_boss",
+    "name": {
+      "zh": "独眼刀客",
+      "en": "One-Eyed Saber Bandit"
+    },
+    "room_id": "temple",
+    "allowed_modes": [
+      "kill"
+    ],
+    "effective_level": 22,
+    "hp_max": 240,
+    "neili_max": 120,
+    "weapon_atk": 10,
+    "default_jiali": 10,
+    "jiali_reserve_neili": 25,
+    "merchant_items": [],
+    "boss_skills": {
+      "cleave": {
+        "hp_ratio_below": 0.5,
+        "neili_cost": 25,
+        "dmg_multiplier": 1.5,
+        "max_uses": 1
+      },
+      "recover": {
+        "hp_ratio_below": 0.35,
+        "chance": 0.5,
+        "neili_cost": 20,
+        "heal_hp": 35,
+        "max_uses": 1
+      }
+    },
+    "voice": {
+      "zh": "粗鄙暴躁、江湖草莽气，吃暗亏必破口大骂，识破偷袭则冷笑嘲讽",
+      "en": "Coarse, hot-tempered outlaw; curses furiously when ambushed and sneers when spotting a failed sneak"
+    },
+    "rewards": {
+      "exp": 100,
+      "potential": 80,
+      "silver": 50
+    },
+    "respawn_shichen": null,
+    "rumor_scope": "local_only"
+  },
+  {
+    "id": "postmaster",
+    "name": {
+      "zh": "驿站马夫",
+      "en": "Post Station Master"
+    },
+    "room_id": "road",
+    "allowed_modes": [],
+    "effective_level": 0,
+    "hp_max": 60,
+    "neili_max": 0,
+    "weapon_atk": 0,
+    "default_jiali": 0,
+    "jiali_reserve_neili": 0,
+    "merchant_items": [
+      "swift_horse",
+      "steel_sword",
+      "iron_saber",
+      "ration"
+    ],
+    "voice": {
+      "zh": "精明豪爽、走南闯北，专营车马驿路与良驹，最清楚各地官道水路行情",
+      "en": "Shrewd, well-traveled post master who sells swift horses and knows every road and river route."
+    },
+    "rewards": null,
+    "respawn_shichen": null,
+    "rumor_scope": "jianghu_rumor"
+  },
+  {
+    "id": "lin_zhennan",
+    "name": {
+      "zh": "林震南",
+      "en": "Lin Zhennan"
+    },
+    "room_id": "fuzhou",
+    "allowed_modes": [
+      "spar"
+    ],
+    "effective_level": 16,
+    "hp_max": 170,
+    "neili_max": 70,
+    "weapon_atk": 9,
+    "default_jiali": 4,
+    "jiali_reserve_neili": 0,
+    "merchant_items": [
+      "qingfeng_sword",
+      "liuye_saber",
+      "fuzhou_tea"
+    ],
+    "voice": {
+      "zh": "圆融老练却忧心忡忡，明知青城派来者不善，仍苦苦支撑福威镖局体面",
+      "en": "Worldly escort chief anxious over Qingcheng's looming threat to his family."
+    },
+    "rewards": null,
+    "respawn_shichen": null,
+    "persona": {
+      "obsession": "守住福威镖局百年基业与林家血脉，不惜花钱消灾",
+      "bottom_line": "绝不主动违背先祖林远图“不可翻看辟邪剑谱”的遗训",
+      "speech_style": "商贾老江湖，客套周全，遇险时焦灼护犊",
+      "key_ties": "子林平之；死敌余沧海；暗中觊觎者岳不群"
+    },
+    "rumor_scope": "jianghu_rumor"
+  },
+  {
+    "id": "lin_pingzhi",
+    "name": {
+      "zh": "林平之",
+      "en": "Lin Pingzhi"
+    },
+    "room_id": "fuzhou",
+    "allowed_modes": [
+      "spar"
+    ],
+    "effective_level": 10,
+    "hp_max": 110,
+    "neili_max": 30,
+    "weapon_atk": 6,
+    "default_jiali": 2,
+    "jiali_reserve_neili": 0,
+    "merchant_items": [
+      "qingcheng_pine_dagger"
+    ],
+    "voice": {
+      "zh": "锦衣少侠、意气风发又带着几分骄矜，尚未历尽家破人亡之惨变",
+      "en": "Proud young scion of Fuwei Escort Agency, full of youthful bravado before tragedy strikes."
+    },
+    "rewards": null,
+    "respawn_shichen": null,
+    "persona": {
+      "obsession": "前期少年侠气护家，灭门后则偏执复仇、不惜一切代价变强",
+      "bottom_line": "家破人亡前尚存善良，家破后对欺骗者绝不留情",
+      "speech_style": "初出茅庐的贵公子腔，历劫后阴鸷冷峭",
+      "key_ties": "父林震南；师岳不群；仇敌余沧海与木高峰"
+    },
+    "rumor_scope": "jianghu_rumor"
+  },
+  {
+    "id": "yu_canghai",
+    "name": {
+      "zh": "余沧海",
+      "en": "Yu Canghai"
+    },
+    "room_id": "fuzhou",
+    "allowed_modes": [
+      "kill"
+    ],
+    "effective_level": 30,
+    "hp_max": 340,
+    "neili_max": 200,
+    "weapon_atk": 14,
+    "default_jiali": 12,
+    "jiali_reserve_neili": 30,
+    "merchant_items": [],
+    "voice": {
+      "zh": "身矮心狠、阴鸷狡诈，口称替子报仇，实则垂涎林家《辟邪剑谱》",
+      "en": "Diminutive yet ruthless Qingcheng Sect Master coveting the Bixie Sword Manual."
+    },
+    "rewards": {
+      "exp": 160,
+      "potential": 140,
+      "silver": 60
+    },
+    "respawn_shichen": null,
+    "persona": {
+      "obsession": "雪耻先师长青子之败，夺取《辟邪剑谱》称雄西南",
+      "bottom_line": "为达目的不择手段，善借“报仇”之名行灭门之实",
+      "speech_style": "矮小阴狠，口带川味江湖黑话，喜怒无常",
+      "key_ties": "青城派掌门；觊觎福威镖局"
+    },
+    "rumor_scope": "jianghu_rumor",
+    "sect_id": "qingcheng",
+    "teaches_skills": [
+      "songfeng_sword",
+      "cui_xin_zhang"
+    ],
+    "secret_skills": [
+      "songfeng_sword",
+      "cui_xin_zhang"
+    ]
+  },
+  {
+    "id": "linghu_chong",
+    "name": {
+      "zh": "令狐冲",
+      "en": "Linghu Chong"
+    },
+    "room_id": "hengyang",
+    "allowed_modes": [
+      "spar"
+    ],
+    "effective_level": 22,
+    "hp_max": 240,
+    "neili_max": 120,
+    "weapon_atk": 12,
+    "default_jiali": 6,
+    "jiali_reserve_neili": 0,
+    "merchant_items": [
+      "shaoxing_wine"
+    ],
+    "teaches_skills": [
+      "huashan_sword"
+    ],
+    "voice": {
+      "zh": "嗜酒不羁、重情重义、言辞诙谐，哪怕身陷险境也不改浪子本色",
+      "en": "Wine-loving, free-spirited senior disciple of Mount Hua who prizes loyalty above rules."
+    },
+    "rewards": null,
+    "respawn_shichen": null,
+    "persona": {
+      "obsession": "重情重义、嗜酒如命，向往不受礼教与门派束缚的逍遥江湖",
+      "bottom_line": "宁可背负骂名也绝不背叛师门恩情与知己朋友",
+      "speech_style": "洒脱诙谐、带几分浪子痞气，生死关头极重义气",
+      "key_ties": "师岳不群、太师叔风清扬；红颜任盈盈；挚友仪琳与田伯光"
+    },
+    "rumor_scope": "jianghu_rumor",
+    "sect_id": "huashan",
+    "secret_skills": [
+      "huashan_sword",
+      "dugu_nine_swords"
+    ]
+  },
+  {
+    "id": "yilin",
+    "name": {
+      "zh": "仪琳",
+      "en": "Yilin"
+    },
+    "room_id": "hengyang",
+    "allowed_modes": [],
+    "effective_level": 0,
+    "hp_max": 70,
+    "neili_max": 30,
+    "weapon_atk": 0,
+    "default_jiali": 0,
+    "jiali_reserve_neili": 0,
+    "merchant_items": [],
+    "voice": {
+      "zh": "天真善良、怯生生却心怀慈悲，口中常念阿弥陀佛与令狐大哥的恩情",
+      "en": "Pure-hearted young Hengshan nun, timid yet deeply compassionate."
+    },
+    "rewards": null,
+    "respawn_shichen": null,
+    "teaches_skills": [
+      "hengshan_wanfa_sword"
+    ],
+    "persona": {
+      "obsession": "慈悲济世，暗中仰慕令狐冲却恪守佛门戒律",
+      "bottom_line": "绝不妄语，不忍见任何无辜之人受苦",
+      "speech_style": "纯真怯生生，语气温柔诚恳",
+      "key_ties": "恒山派弟子；仰慕令狐冲；惧怕田伯光"
+    },
+    "rumor_scope": "jianghu_rumor",
+    "sect_id": "beiyue_hengshan",
+    "secret_skills": [
+      "hengshan_wanfa_sword"
+    ]
+  },
+  {
+    "id": "tian_boguang",
+    "name": {
+      "zh": "田伯光",
+      "en": "Tian Boguang"
+    },
+    "room_id": "hengyang",
+    "allowed_modes": [
+      "spar",
+      "kill"
+    ],
+    "effective_level": 29,
+    "hp_max": 320,
+    "neili_max": 180,
+    "weapon_atk": 16,
+    "default_jiali": 12,
+    "jiali_reserve_neili": 20,
+    "merchant_items": [
+      "wanli_fast_saber"
+    ],
+    "voice": {
+      "zh": "轻佻狂傲、快刀如风，虽是采花大盗却颇讲江湖信诺",
+      "en": "Cocky 'Lone Traveler of Ten Thousand Miles' with blindingly fast saber strokes."
+    },
+    "rewards": {
+      "exp": 140,
+      "potential": 120,
+      "silver": 45
+    },
+    "respawn_shichen": null,
+    "teaches_skills": [
+      "kuangfeng_saber",
+      "tianxing_dodge"
+    ],
+    "persona": {
+      "obsession": "纵情酒色与刀法比拼，唯独佩服真正敢拼命的豪杰",
+      "bottom_line": "打赌认输绝不赖账，恩怨分明不耍阴毒暗算",
+      "speech_style": "轻佻自负、语带调侃，谈及快刀与赌约时极讲信用",
+      "key_ties": "与令狐冲亦敌亦友；忌惮不戒和尚"
+    },
+    "rumor_scope": "jianghu_rumor",
+    "secret_skills": [
+      "kuangfeng_saber",
+      "tianxing_dodge"
+    ]
+  },
+  {
+    "id": "liu_zhengfeng",
+    "name": {
+      "zh": "刘正风",
+      "en": "Liu Zhengfeng"
+    },
+    "room_id": "liu_manor",
+    "allowed_modes": [
+      "spar"
+    ],
+    "effective_level": 33,
+    "hp_max": 360,
+    "neili_max": 230,
+    "weapon_atk": 14,
+    "default_jiali": 12,
+    "jiali_reserve_neili": 0,
+    "merchant_items": [
+      "longquan_sword"
+    ],
+    "voice": {
+      "zh": "儒雅谦和、痴迷音律，愿弃武林名位只求与知音曲洋共谱《笑傲江湖》",
+      "en": "Refined Hengshan elder wishing to retire from Jianghu strife for music and friendship."
+    },
+    "rewards": null,
+    "respawn_shichen": null,
+    "teaches_skills": [
+      "hengshan_wushen_sword",
+      "taxue_dodge"
+    ],
+    "persona": {
+      "obsession": "厌倦正邪门户之见，只想退隐江湖与曲洋合奏《笑傲江湖》",
+      "bottom_line": "宁死不杀知音曲洋，哪怕满门受胁亦不肯背信",
+      "speech_style": "儒雅温润、心怀音律雅意，悲愤时宁折不弯",
+      "key_ties": "衡山派名宿；生死知音曲洋；逼迫者费彬与左冷禅"
+    },
+    "rumor_scope": "jianghu_rumor",
+    "sect_id": "hengshan",
+    "secret_skills": [
+      "hengshan_wushen_sword",
+      "taxue_dodge"
+    ]
+  },
+  {
+    "id": "qu_yang",
+    "name": {
+      "zh": "曲洋",
+      "en": "Qu Yang"
+    },
+    "room_id": "liu_manor",
+    "allowed_modes": [
+      "spar"
+    ],
+    "effective_level": 36,
+    "hp_max": 410,
+    "neili_max": 270,
+    "weapon_atk": 14,
+    "default_jiali": 15,
+    "jiali_reserve_neili": 0,
+    "merchant_items": [],
+    "voice": {
+      "zh": "清癯孤傲、视正魔门户如无物，唯重知音与七弦古琴",
+      "en": "Proud Sun Moon Cult elder who cares nothing for sect feuds, only for music and his friend Liu Zhengfeng."
+    },
+    "rewards": null,
+    "respawn_shichen": null,
+    "persona": {
+      "obsession": "痴迷古琴音律，视刘正风为平生唯一知音",
+      "bottom_line": "纵为魔教长老，对正道知音绝无二心",
+      "speech_style": "苍老孤傲，谈琴时眉飞色舞，对正邪偏见嗤之以鼻",
+      "key_ties": "日月神教长老；孙女曲非烟；知音刘正风"
+    },
+    "rumor_scope": "jianghu_rumor",
+    "sect_id": "sunmoon"
+  },
+  {
+    "id": "fei_bin",
+    "name": {
+      "zh": "费彬",
+      "en": "Fei Bin"
+    },
+    "room_id": "liu_manor",
+    "allowed_modes": [
+      "kill"
+    ],
+    "effective_level": 35,
+    "hp_max": 400,
+    "neili_max": 260,
+    "weapon_atk": 15,
+    "default_jiali": 15,
+    "jiali_reserve_neili": 30,
+    "merchant_items": [],
+    "voice": {
+      "zh": "趾高气扬、冷酷霸道，动辄以五岳盟主令旗相压，人称大嵩阳手",
+      "en": "Arrogant Songshan enforcer wielding the 'Great Songyang Palm' under Zuo Lengchan's banner."
+    },
+    "rewards": {
+      "exp": 190,
+      "potential": 160,
+      "silver": 70
+    },
+    "respawn_shichen": null,
+    "persona": {
+      "obsession": "执行左冷禅的五岳并派铁腕指令，借正邪大义压服异己",
+      "bottom_line": "唯嵩山掌门马首是瞻，不惜屠戮同道以立威",
+      "speech_style": "霸道凌厉、动辄以五岳盟主大旗压人",
+      "key_ties": "嵩山十三太保之一；效忠左冷禅"
+    },
+    "rumor_scope": "jianghu_rumor",
+    "sect_id": "songshan",
+    "teaches_skills": [
+      "songshan_sword",
+      "dasongyang_palm"
+    ],
+    "secret_skills": [
+      "songshan_sword",
+      "dasongyang_palm"
+    ]
+  },
+  {
+    "id": "yue_buqun",
+    "name": {
+      "zh": "岳不群",
+      "en": "Yue Buqun"
+    },
+    "room_id": "huashan",
+    "allowed_modes": [
+      "spar",
+      "kill"
+    ],
+    "effective_level": 40,
+    "hp_max": 470,
+    "neili_max": 340,
+    "weapon_atk": 16,
+    "default_jiali": 18,
+    "jiali_reserve_neili": 40,
+    "merchant_items": [
+      "qinggang_sword",
+      "zixia_ancient_sword"
+    ],
+    "teaches_skills": [
+      "huashan_sword",
+      "zixia_force"
+    ],
+    "voice": {
+      "zh": "温文尔雅、满口仁义礼法，实则城府极深、暗谋《辟邪剑谱》与五岳盟主之位",
+      "en": "Outwardly courteous 'Gentleman Sword' hiding deep calculation and ambition."
+    },
+    "rewards": {
+      "exp": 240,
+      "potential": 200,
+      "silver": 90
+    },
+    "respawn_shichen": null,
+    "persona": {
+      "obsession": "维持“君子剑”完美声誉的同时，不择手段重振华山、夺取五岳霸权",
+      "bottom_line": "一切皆可牺牲，包括徒弟、女儿与自身，只要不被当众撕破伪装",
+      "speech_style": "温文尔雅、满口仁义礼法，实则步步算计、滴水不漏",
+      "key_ties": "华山掌门；徒令狐冲、林平之；暗敌左冷禅"
+    },
+    "rumor_scope": "insider_secret",
+    "sect_id": "huashan",
+    "secret_skills": [
+      "zixia_force",
+      "huashan_sword"
+    ]
+  },
+  {
+    "id": "feng_qingyang",
+    "name": {
+      "zh": "风清扬",
+      "en": "Feng Qingyang"
+    },
+    "room_id": "siguo_cliff",
+    "allowed_modes": [
+      "spar"
+    ],
+    "effective_level": 53,
+    "hp_max": 720,
+    "neili_max": 560,
+    "weapon_atk": 22,
+    "default_jiali": 24,
+    "jiali_reserve_neili": 0,
+    "merchant_items": [
+      "xuantie_broken_sword"
+    ],
+    "teaches_skills": [
+      "taishan_shiba_sword",
+      "taxue_dodge",
+      "dugu_nine_swords"
+    ],
+    "voice": {
+      "zh": "白须飘飘、超然物外，痛恨拘泥死招，见有缘人便以无招胜有招点拨剑理",
+      "en": "Transcendent sword hermit of Repentance Cliff who despises rigid forms and teaches Dugu Nine Swords."
+    },
+    "rewards": null,
+    "respawn_shichen": null,
+    "persona": {
+      "obsession": "看破剑气宗门户之争，唯望“无招胜有招”的剑道真意后继有人",
+      "bottom_line": "厌恶拘泥死板的伪君子，不介入世俗权争",
+      "speech_style": "超然孤寂、言简意赅，点拨剑意时如当头棒喝",
+      "key_ties": "华山剑宗前辈；赏识令狐冲"
+    },
+    "rumor_scope": "insider_secret",
+    "sect_id": "huashan",
+    "secret_skills": [
+      "dugu_nine_swords",
+      "taishan_shiba_sword",
+      "taxue_dodge"
+    ]
+  },
+  {
+    "id": "ren_yingying",
+    "name": {
+      "zh": "任盈盈",
+      "en": "Ren Yingying"
+    },
+    "room_id": "luoyang",
+    "allowed_modes": [
+      "spar"
+    ],
+    "effective_level": 28,
+    "hp_max": 300,
+    "neili_max": 180,
+    "weapon_atk": 12,
+    "default_jiali": 10,
+    "jiali_reserve_neili": 0,
+    "merchant_items": [
+      "heiyu_duanxu",
+      "xixing_elixir",
+      "jindao_wang_saber",
+      "ration"
+    ],
+    "voice": {
+      "zh": "外冷内热、聪慧果决，面对江湖群豪威严如圣姑，遇知心人又流露女儿娇羞",
+      "en": "Poised, sharp-witted Saintess of the Sun Moon Cult who commands vast respect across the Jianghu."
+    },
+    "rewards": null,
+    "respawn_shichen": null,
+    "persona": {
+      "obsession": "救出被囚的父亲任我行，并与心上人退隐江湖弹琴听曲",
+      "bottom_line": "外冷内柔、恩怨分明；对欺辱心上人或背信弃义者手段酷烈",
+      "speech_style": "清冷矜持、自带圣姑威仪，动情时含蓄羞怯",
+      "key_ties": "父任我行；日月神教圣姑；深爱令狐冲；敬重绿竹翁"
+    },
+    "rumor_scope": "jianghu_rumor",
+    "sect_id": "sunmoon",
+    "teaches_skills": [
+      "heifeng_blade",
+      "tianmo_dodge"
+    ],
+    "secret_skills": [
+      "tianmo_dodge",
+      "heifeng_blade"
+    ]
+  },
+  {
+    "id": "fangzheng",
+    "name": {
+      "zh": "方证大师",
+      "en": "Abbot Fangzheng"
+    },
+    "room_id": "shaolin",
+    "allowed_modes": [
+      "spar"
+    ],
+    "effective_level": 50,
+    "hp_max": 680,
+    "neili_max": 540,
+    "weapon_atk": 18,
+    "default_jiali": 24,
+    "jiali_reserve_neili": 0,
+    "merchant_items": [
+      "zhenwu_sword",
+      "shaolin_zen_staff",
+      "baicao_dan"
+    ],
+    "teaches_skills": [
+      "shaolin_damo_sword",
+      "qianshou_rulai_palm",
+      "yijin_force"
+    ],
+    "voice": {
+      "zh": "慈悲深沉、洞悉百年武林秘辛，愿以易筋经渡厄并道出《葵花宝典》大内源流",
+      "en": "Wise, compassionate Abbot of Shaolin who knows the imperial origin of the Sunflower Manual."
+    },
+    "rewards": null,
+    "respawn_shichen": null,
+    "persona": {
+      "obsession": "护持武林和平、化解正邪血劫，暗中追查《葵花宝典》百年祸源",
+      "bottom_line": "慈悲为怀但不迂腐，宁可破例传功也不愿见武林大乱",
+      "speech_style": "平和宽厚、佛理通透，洞悉人心却点到为止",
+      "key_ties": "少林方丈；盟友冲虚道长；洞察大内葵花秘辛"
+    },
+    "rumor_scope": "insider_secret",
+    "sect_id": "shaolin",
+    "secret_skills": [
+      "yijin_force",
+      "qianshou_rulai_palm",
+      "yiwei_dujiang_dodge"
+    ]
+  },
+  {
+    "id": "huangzhonggong",
+    "name": {
+      "zh": "黄钟公",
+      "en": "Huangzhonggong"
+    },
+    "room_id": "meizhuang",
+    "allowed_modes": [
+      "spar",
+      "kill"
+    ],
+    "effective_level": 37,
+    "hp_max": 420,
+    "neili_max": 290,
+    "weapon_atk": 15,
+    "default_jiali": 16,
+    "jiali_reserve_neili": 30,
+    "merchant_items": [
+      "qixian_guqin_sword",
+      "meizhuang_iron_brush"
+    ],
+    "teaches_skills": [
+      "qixian_sword"
+    ],
+    "voice": {
+      "zh": "清雅痴琴、风骨犹存，以七弦无形剑守护西湖梅庄地牢秘密",
+      "en": "Eldest of the Four Friends of Plum Manor, guarding West Lake's secret with Seven-String Invisible Sword."
+    },
+    "rewards": {
+      "exp": 220,
+      "potential": 180,
+      "silver": 80
+    },
+    "respawn_shichen": null,
+    "persona": {
+      "obsession": "痴迷琴艺与隐居雅趣，实则无奈看守梅庄地牢中的任我行",
+      "bottom_line": "忌惮东方不败淫威与三尸脑神丹，不到万不得已不愿拼命",
+      "speech_style": "清雅忧郁、文人名士风范，对高妙音律毫无抵抗力",
+      "key_ties": "江南四友之首；看守任我行；受制于东方不败"
+    },
+    "rumor_scope": "jianghu_rumor",
+    "secret_skills": [
+      "qixian_sword"
+    ]
+  },
+  {
+    "id": "ren_woxing",
+    "name": {
+      "zh": "任我行",
+      "en": "Ren Woxing"
+    },
+    "room_id": "meizhuang",
+    "allowed_modes": [
+      "spar",
+      "kill"
+    ],
+    "effective_level": 48,
+    "hp_max": 640,
+    "neili_max": 480,
+    "weapon_atk": 20,
+    "default_jiali": 24,
+    "jiali_reserve_neili": 40,
+    "merchant_items": [],
+    "teaches_skills": [
+      "xixing_force",
+      "tianmo_dodge"
+    ],
+    "voice": {
+      "zh": "豪迈霸道、枭雄本色，笑声如雷，一心重夺黑木崖并一统江湖",
+      "en": "Imperious, thunderous former leader of the Sun Moon Cult, master of the Star-Absorbing Art."
+    },
+    "rewards": {
+      "exp": 300,
+      "potential": 260,
+      "silver": 120
+    },
+    "respawn_shichen": null,
+    "persona": {
+      "obsession": "重夺日月神教教主之位、报复东方不败，进而一统江湖称霸武林",
+      "bottom_line": "极度自负多疑，顺我者昌逆我者亡，容不下任何威胁权威之人",
+      "speech_style": "霸气张狂、声若洪钟，笑傲群雄又暗藏帝王心术",
+      "key_ties": "女任盈盈；心腹向问天；死敌东方不败"
+    },
+    "rumor_scope": "insider_secret",
+    "sect_id": "sunmoon",
+    "secret_skills": [
+      "xixing_force",
+      "tianmo_dodge"
+    ]
+  },
+  {
+    "id": "zuo_lengchan",
+    "name": {
+      "zh": "左冷禅",
+      "en": "Zuo Lengchan"
+    },
+    "room_id": "songshan",
+    "allowed_modes": [
+      "kill"
+    ],
+    "effective_level": 46,
+    "hp_max": 580,
+    "neili_max": 440,
+    "weapon_atk": 19,
+    "default_jiali": 22,
+    "jiali_reserve_neili": 40,
+    "merchant_items": [],
+    "voice": {
+      "zh": "威严阴冷、野心勃勃，欲借五岳并派称霸中原武林，寒冰真气逼人",
+      "en": "Cold, ambitious Chief of the Songshan Sect wielding Frost Qi to forcibly merge the Five Mountains."
+    },
+    "rewards": {
+      "exp": 280,
+      "potential": 240,
+      "silver": 110
+    },
+    "respawn_shichen": null,
+    "persona": {
+      "obsession": "吞并五岳剑派合五为一，再灭少林武当与魔教，成为武林至尊",
+      "bottom_line": "铁血枭雄，为达霸业可派人卧底、灭门、暗算，绝不手软",
+      "speech_style": "深沉威严、惜字如金，自带压迫感",
+      "key_ties": "嵩山掌门兼五岳盟主；死敌岳不群与任我行"
+    },
+    "rumor_scope": "insider_secret",
+    "sect_id": "songshan",
+    "teaches_skills": [
+      "songshan_sword",
+      "hanbing_force",
+      "dasongyang_palm"
+    ],
+    "secret_skills": [
+      "hanbing_force",
+      "dasongyang_palm",
+      "songshan_sword"
+    ]
+  },
+  {
+    "id": "xiang_wentian",
+    "name": {
+      "zh": "向问天",
+      "en": "Xiang Wentian"
+    },
+    "room_id": "heimuya",
+    "allowed_modes": [
+      "spar"
+    ],
+    "effective_level": 42,
+    "hp_max": 500,
+    "neili_max": 360,
+    "weapon_atk": 17,
+    "default_jiali": 18,
+    "jiali_reserve_neili": 0,
+    "merchant_items": [
+      "sunmoon_black_whip",
+      "kuihua_golden_needle"
+    ],
+    "voice": {
+      "zh": "豪爽磊落、智勇双全，人称天王老子，暗中布局反攻黑木崖",
+      "en": "Bold, resourceful Right Envoy of the Sun Moon Cult plotting to topple Dongfang Bubai."
+    },
+    "rewards": null,
+    "respawn_shichen": null,
+    "teaches_skills": [
+      "tianmo_dodge",
+      "heifeng_blade"
+    ],
+    "persona": {
+      "obsession": "忠心营救老教主任我行，匡正日月神教",
+      "bottom_line": "豪迈仗义、智谋过人，重诺守信，不屑小人行径",
+      "speech_style": "豪爽大气、纵酒狂歌，关键时刻心思缜密",
+      "key_ties": "日月神教光明左使；忠于任我行；结交令狐冲"
+    },
+    "rumor_scope": "jianghu_rumor",
+    "sect_id": "sunmoon",
+    "secret_skills": [
+      "tianmo_dodge",
+      "heifeng_blade"
+    ]
+  },
+  {
+    "id": "dongfang_bubai",
+    "name": {
+      "zh": "东方不败",
+      "en": "Dongfang Bubai"
+    },
+    "room_id": "heimuya",
+    "allowed_modes": [
+      "kill"
+    ],
+    "effective_level": 60,
+    "hp_max": 950,
+    "neili_max": 700,
+    "weapon_atk": 26,
+    "default_jiali": 30,
+    "jiali_reserve_neili": 60,
+    "merchant_items": [],
+    "boss_skills": {
+      "cleave": {
+        "hp_ratio_below": 0.55,
+        "neili_cost": 30,
+        "dmg_multiplier": 1.65,
+        "max_uses": 1
+      },
+      "recover": {
+        "hp_ratio_below": 0.35,
+        "chance": 0.6,
+        "neili_cost": 25,
+        "heal_hp": 110,
+        "max_uses": 1
+      }
+    },
+    "voice": {
+      "zh": "红衣似火、声线奇诡，一根绣花针快若鬼魅，败亡之际道出《葵花宝典》幕后深宫主使黄裳的惊天真相",
+      "en": "Crimson-robed master of Black Wood Cliff whose embroidery needle strikes like lightning; in defeat reveals the true palace puppeteer, Huang Shang."
+    },
+    "rewards": {
+      "exp": 450,
+      "potential": 400,
+      "silver": 200
+    },
+    "respawn_shichen": null,
+    "persona": {
+      "obsession": "修成《葵花宝典》天下无敌后厌倦权谋，唯独深爱杨莲亭、渴求寻常女儿情意",
+      "bottom_line": "平日不问教务，但若有人伤及杨莲亭或逼上黑木崖，必以鬼魅绣花针血洗天下",
+      "speech_style": "娇柔诡谲又傲视苍生，谈及杨莲亭时温柔痴绝，出手时冷酷如鬼魅",
+      "key_ties": "日月神教教主；挚爱杨莲亭；死敌任我行；武学渊源直指皇城黄裳"
+    },
+    "rumor_scope": "insider_secret",
+    "sect_id": "sunmoon",
+    "teaches_skills": [
+      "kuihua_force",
+      "kuihua_needle",
+      "kuihua_dodge"
+    ],
+    "secret_skills": [
+      "kuihua_force",
+      "kuihua_needle",
+      "kuihua_dodge"
+    ]
+  },
+  {
+    "id": "huang_shang",
+    "name": {
+      "zh": "黄裳",
+      "en": "Huang Shang (Grand Eunuch)"
+    },
+    "room_id": "palace",
+    "allowed_modes": [
+      "kill"
+    ],
+    "effective_level": 68,
+    "hp_max": 1500,
+    "neili_max": 999,
+    "weapon_atk": 32,
+    "default_jiali": 36,
+    "jiali_reserve_neili": 80,
+    "merchant_items": [],
+    "boss_skills": {
+      "cleave": {
+        "hp_ratio_below": 0.6,
+        "neili_cost": 40,
+        "dmg_multiplier": 1.8,
+        "max_uses": 2
+      },
+      "recover": {
+        "hp_ratio_below": 0.4,
+        "chance": 0.75,
+        "neili_cost": 35,
+        "heal_hp": 180,
+        "max_uses": 2
+      }
+    },
+    "voice": {
+      "zh": "枯瘦如玉、眸含数百年沧桑，声如金石轻鸣；自称《葵花宝典》创世之祖，视正魔江湖皆为深宫掌中棋子的人间半仙",
+      "en": "Centuries-old demi-immortal grand eunuch and founder of the Sunflower Manual, speaking with eerie serenity as the unseen puppeteer of the entire Jianghu."
+    },
+    "rewards": {
+      "exp": 1000,
+      "potential": 1000,
+      "silver": 500
+    },
+    "respawn_shichen": null,
+    "persona": {
+      "obsession": "以数百年半仙寿元藏身皇城深宫，视整个江湖为掌中棋盘，借《葵花宝典》收割武林气运",
+      "bottom_line": "东方不败败亡则棋局失衡，必亲自出世镇压变数",
+      "speech_style": "苍古阴柔、居高临下，仿佛俯瞰百年蝼蚁的世外半仙",
+      "key_ties": "《葵花宝典》创始人；深宫大太监；幕后操盘正邪百年之争"
+    },
+    "rumor_scope": "insider_secret"
+  },
+  {
+    "id": "master_chen",
+    "name": {
+      "zh": "陈教头",
+      "en": "Instructor Chen"
+    },
+    "room_id": "fuzhou_dojo",
+    "is_dojo_master": true,
+    "allowed_modes": [
+      "spar"
+    ],
+    "effective_level": 28,
+    "hp_max": 280,
+    "neili_max": 160,
+    "weapon_atk": 5,
+    "default_jiali": 5,
+    "jiali_reserve_neili": 0,
+    "merchant_items": [],
+    "teaches_skills": [
+      "nanquan_force",
+      "fuzhou_saber",
+      "bagua_steps"
+    ],
+    "daily_spar_rewards": {
+      "exp": 25,
+      "potential": 35
+    },
+    "voice": {
+      "zh": "豪爽干练、口音带闽南韵味，讲究下盘稳实与短兵实战",
+      "en": "Hearty and practical with a Minnan accent; stresses solid stance and short-blade combat"
+    },
+    "rewards": null,
+    "respawn_shichen": null,
+    "rumor_scope": "jianghu_rumor"
+  },
+  {
+    "id": "master_zhou",
+    "name": {
+      "zh": "周教头",
+      "en": "Instructor Zhou"
+    },
+    "room_id": "hengyang_dojo",
+    "is_dojo_master": true,
+    "allowed_modes": [
+      "spar"
+    ],
+    "effective_level": 28,
+    "hp_max": 280,
+    "neili_max": 160,
+    "weapon_atk": 5,
+    "default_jiali": 5,
+    "jiali_reserve_neili": 0,
+    "merchant_items": [],
+    "teaches_skills": [
+      "yangsheng_force",
+      "liuyun_sword",
+      "yanzifei_dodge"
+    ],
+    "daily_spar_rewards": {
+      "exp": 25,
+      "potential": 35
+    },
+    "voice": {
+      "zh": "温厚重义、剑理通透，乐于提携后进",
+      "en": "Warm, righteous, and well-versed in foundational sword principles"
+    },
+    "rewards": null,
+    "respawn_shichen": null,
+    "rumor_scope": "jianghu_rumor"
+  },
+  {
+    "id": "master_wang",
+    "name": {
+      "zh": "王教头",
+      "en": "Instructor Wang"
+    },
+    "room_id": "luoyang_dojo",
+    "is_dojo_master": true,
+    "allowed_modes": [
+      "spar"
+    ],
+    "effective_level": 30,
+    "hp_max": 300,
+    "neili_max": 180,
+    "weapon_atk": 6,
+    "default_jiali": 6,
+    "jiali_reserve_neili": 0,
+    "merchant_items": [],
+    "teaches_skills": [
+      "heluo_force",
+      "jindao_saber",
+      "tashui_dodge"
+    ],
+    "daily_spar_rewards": {
+      "exp": 28,
+      "potential": 38
+    },
+    "voice": {
+      "zh": "中州大汉、声若洪钟，推崇大开大合的金刀硬功",
+      "en": "Booming Central Plains veteran who prizes bold, straightforward blade work"
+    },
+    "rewards": null,
+    "respawn_shichen": null,
+    "rumor_scope": "jianghu_rumor"
+  },
+  {
+    "id": "steward_huashan",
+    "name": {
+      "zh": "陆大有（华山外门管事）",
+      "en": "Lu Dayou (Mount Hua Outer Steward)"
+    },
+    "room_id": "huashan",
+    "sect_id": "huashan",
+    "is_sect_steward": true,
+    "allowed_modes": [
+      "spar"
+    ],
+    "effective_level": 30,
+    "hp_max": 290,
+    "neili_max": 180,
+    "weapon_atk": 5,
+    "default_jiali": 5,
+    "jiali_reserve_neili": 0,
+    "merchant_items": [],
+    "teaches_skills": [],
+    "daily_spar_rewards": {
+      "exp": 25,
+      "potential": 30
+    },
+    "voice": {
+      "zh": "热心机灵、敬重师门，负责考校外门弟子入门与派发杂务",
+      "en": "Warm and diligent; oversees Mount Hua outer-disciple admissions, chores, and foundational coaching"
+    },
+    "rewards": null,
+    "respawn_shichen": null,
+    "rumor_scope": "jianghu_rumor"
+  },
+  {
+    "id": "steward_hengshan",
+    "name": {
+      "zh": "米为义（衡山外门管事）",
+      "en": "Mi Weiyi (Mount Heng Outer Steward)"
+    },
+    "room_id": "liu_manor",
+    "sect_id": "hengshan",
+    "is_sect_steward": true,
+    "allowed_modes": [
+      "spar"
+    ],
+    "effective_level": 28,
+    "hp_max": 270,
+    "neili_max": 170,
+    "weapon_atk": 5,
+    "default_jiali": 5,
+    "jiali_reserve_neili": 0,
+    "merchant_items": [],
+    "teaches_skills": [],
+    "daily_spar_rewards": {
+      "exp": 24,
+      "potential": 30
+    },
+    "voice": {
+      "zh": "恭谨知礼、忠于刘师父，打理衡山外门入门、杂务与基础传艺",
+      "en": "Courteous and loyal to Liu Zhengfeng; manages Mount Heng outer admissions and duties"
+    },
+    "rewards": null,
+    "respawn_shichen": null,
+    "rumor_scope": "jianghu_rumor"
+  },
+  {
+    "id": "steward_songshan",
+    "name": {
+      "zh": "狄修（嵩山外门管事）",
+      "en": "Di Xiu (Mount Song Outer Steward)"
+    },
+    "room_id": "songshan",
+    "sect_id": "songshan",
+    "is_sect_steward": true,
+    "allowed_modes": [
+      "spar"
+    ],
+    "effective_level": 34,
+    "hp_max": 330,
+    "neili_max": 210,
+    "weapon_atk": 6,
+    "default_jiali": 6,
+    "jiali_reserve_neili": 0,
+    "merchant_items": [],
+    "teaches_skills": [],
+    "daily_spar_rewards": {
+      "exp": 28,
+      "potential": 34
+    },
+    "voice": {
+      "zh": "严峻干练、讲究军令般门规，执掌嵩山外门考核与贡献记档",
+      "en": "Strict and disciplined; enforces Mount Song outer admissions, duties, and contribution ledgers"
+    },
+    "rewards": null,
+    "respawn_shichen": null,
+    "rumor_scope": "jianghu_rumor"
+  },
+  {
+    "id": "steward_shaolin",
+    "name": {
+      "zh": "清善执事僧（少林外门管事）",
+      "en": "Monk Qingshan (Shaolin Outer Steward)"
+    },
+    "room_id": "shaolin",
+    "sect_id": "shaolin",
+    "is_sect_steward": true,
+    "allowed_modes": [
+      "spar"
+    ],
+    "effective_level": 34,
+    "hp_max": 340,
+    "neili_max": 220,
+    "weapon_atk": 6,
+    "default_jiali": 6,
+    "jiali_reserve_neili": 0,
+    "merchant_items": [],
+    "teaches_skills": [],
+    "daily_spar_rewards": {
+      "exp": 28,
+      "potential": 34
+    },
+    "voice": {
+      "zh": "慈和庄重、戒律严明，负责俗家外门弟子考校、杂役与武艺指点",
+      "en": "Serene yet strict; oversees Shaolin lay-outer admissions, chores, and coaching"
+    },
+    "rewards": null,
+    "respawn_shichen": null,
+    "rumor_scope": "jianghu_rumor"
+  },
+  {
+    "id": "steward_sunmoon",
+    "name": {
+      "zh": "桑三娘（神教外门管事）",
+      "en": "Sang Sanniang (Sun Moon Outer Steward)"
+    },
+    "room_id": "heimuya",
+    "sect_id": "sunmoon",
+    "is_sect_steward": true,
+    "allowed_modes": [
+      "spar"
+    ],
+    "effective_level": 36,
+    "hp_max": 350,
+    "neili_max": 230,
+    "weapon_atk": 7,
+    "default_jiali": 7,
+    "jiali_reserve_neili": 0,
+    "merchant_items": [],
+    "teaches_skills": [],
+    "daily_spar_rewards": {
+      "exp": 30,
+      "potential": 36
+    },
+    "voice": {
+      "zh": "干脆凌厉、赏罚分明，总揽黑木崖外门纳新、差事与贡献兑武",
+      "en": "Sharp and decisive; oversees Black Wood Cliff outer recruitment, assignments, and contribution rewards"
+    },
+    "rewards": null,
+    "respawn_shichen": null,
+    "rumor_scope": "jianghu_rumor"
+  },
+  {
+    "id": "fangsheng",
+    "name": {
+      "zh": "方生大师",
+      "en": "Master Fangsheng"
+    },
+    "room_id": "shaolin",
+    "sect_id": "shaolin",
+    "allowed_modes": [
+      "spar"
+    ],
+    "effective_level": 45,
+    "hp_max": 560,
+    "neili_max": 420,
+    "weapon_atk": 17,
+    "default_jiali": 20,
+    "jiali_reserve_neili": 0,
+    "merchant_items": [],
+    "teaches_skills": [
+      "shaolin_damo_sword",
+      "yiwei_dujiang_dodge",
+      "qianshou_rulai_palm"
+    ],
+    "secret_skills": [
+      "yiwei_dujiang_dodge",
+      "qianshou_rulai_palm"
+    ],
+    "voice": {
+      "zh": "庄重慈和、佛武双修，任达摩院首座兼护法高僧，常代方证大师行走江湖、周旋正邪",
+      "en": "Dignified Shaolin Dharma Hall elder and Abbot Fangzheng's senior brother, bridging Shaolin with the wider Jianghu."
+    },
+    "rewards": null,
+    "respawn_shichen": null,
+    "persona": {
+      "obsession": "辅佐方证师兄护持少林千年清誉，以慈悲与罗汉堂、达摩院武功化解血劫",
+      "bottom_line": "恪守戒律院清规，绝不以强凌弱，对真性情义士亦不拘泥门户",
+      "speech_style": "温厚沉稳、常宣佛号，言谈间尽显千年古刹首座风范",
+      "key_ties": "少林方证大师师弟；达摩院首座；赏识令狐冲"
+    },
+    "rumor_scope": "insider_secret"
+  },
+  {
+    "id": "chongxu",
+    "name": {
+      "zh": "冲虚道长",
+      "en": "Abbot Chongxu"
+    },
+    "room_id": "wudang",
+    "sect_id": "wudang",
+    "allowed_modes": [
+      "spar"
+    ],
+    "effective_level": 50,
+    "hp_max": 680,
+    "neili_max": 540,
+    "weapon_atk": 20,
+    "default_jiali": 24,
+    "jiali_reserve_neili": 0,
+    "merchant_items": [
+      "zhenwu_sword"
+    ],
+    "teaches_skills": [
+      "wudang_rouyun_sword",
+      "tiyunzong_dodge",
+      "taiji_sword",
+      "taiji_force"
+    ],
+    "secret_skills": [
+      "taiji_sword",
+      "taiji_force",
+      "tiyunzong_dodge"
+    ],
+    "voice": {
+      "zh": "道骨仙风、谦逊深沉，一手太极剑法圆转如意，与少林方证大师共为天下正道砥柱",
+      "en": "Humble yet profound Wudang Sect Leader, master of Taiji Swordplay and pillar of orthodoxy alongside Fangzheng."
+    },
+    "rewards": null,
+    "respawn_shichen": null,
+    "persona": {
+      "obsession": "传承张三丰与武当七侠以柔克刚的道门风骨，联合少林遏制五岳并派与魔教之乱",
+      "bottom_line": "谦退洁身、深谋远虑，败于独孤九剑亦欣然佩服，绝不以门派私利害人",
+      "speech_style": "冲淡平和、暗藏机锋，常以道家太极之理点化后辈",
+      "key_ties": "武当掌门；生死盟友方证大师；器重令狐冲"
+    },
+    "rumor_scope": "insider_secret"
+  },
+  {
+    "id": "steward_wudang",
+    "name": {
+      "zh": "清虚道长（武当外门管事）",
+      "en": "Taoist Qingxu (Wudang Outer Steward)"
+    },
+    "room_id": "wudang",
+    "sect_id": "wudang",
+    "is_sect_steward": true,
+    "allowed_modes": [
+      "spar"
+    ],
+    "effective_level": 32,
+    "hp_max": 320,
+    "neili_max": 210,
+    "weapon_atk": 6,
+    "default_jiali": 6,
+    "jiali_reserve_neili": 0,
+    "merchant_items": [],
+    "teaches_skills": [],
+    "daily_spar_rewards": {
+      "exp": 28,
+      "potential": 34
+    },
+    "voice": {
+      "zh": "道袍整洁、温文有礼，负责紫霄宫外门考校、早课杂务与柔云剑法传授",
+      "en": "Composed Taoist steward overseeing Zixiao Palace outer admissions, morning duties, and basic sword coaching."
+    },
+    "rewards": null,
+    "respawn_shichen": null,
+    "rumor_scope": "jianghu_rumor"
+  },
+  {
+    "id": "xie_feng",
+    "name": {
+      "zh": "解风",
+      "en": "Chief Xie Feng"
+    },
+    "room_id": "junshan",
+    "sect_id": "gaibang",
+    "allowed_modes": [
+      "spar"
+    ],
+    "effective_level": 44,
+    "hp_max": 540,
+    "neili_max": 390,
+    "weapon_atk": 18,
+    "default_jiali": 19,
+    "jiali_reserve_neili": 0,
+    "merchant_items": [
+      "green_bamboo_staff"
+    ],
+    "teaches_skills": [
+      "lianhua_zhang",
+      "huntian_force",
+      "dagou_stick"
+    ],
+    "secret_skills": [
+      "dagou_stick",
+      "xianglong_remnant",
+      "huntian_force"
+    ],
+    "voice": {
+      "zh": "精明豪迈、识尽天下风波，手持翠竹棒坐镇洞庭君山，维系净衣污衣两派与百年大帮体面",
+      "en": "Shrewd, seasoned Beggar Sect Chief presiding at Junshan over Clean-Clothes and Dirty-Clothes elders."
+    },
+    "rewards": null,
+    "respawn_shichen": null,
+    "persona": {
+      "obsession": "延续洪七公、黄蓉一脉以来天下第一大帮的侠义与眼线网，调和净衣污衣两派",
+      "bottom_line": "行事审时度势、极护帮众兄弟，不与朝廷及无信枭雄同流合污",
+      "speech_style": "老辣豪爽、消息灵通，出口便是江湖行话与掌故",
+      "key_ties": "丐帮帮主；敬重少林武当正道；管辖诸袋长老"
+    },
+    "rumor_scope": "insider_secret"
+  },
+  {
+    "id": "steward_gaibang",
+    "name": {
+      "zh": "陈九袋（丐帮九袋外门长老）",
+      "en": "Elder Chen (Nine-Pouch Beggar Steward)"
+    },
+    "room_id": "junshan",
+    "sect_id": "gaibang",
+    "is_sect_steward": true,
+    "allowed_modes": [
+      "spar"
+    ],
+    "effective_level": 31,
+    "hp_max": 310,
+    "neili_max": 190,
+    "weapon_atk": 6,
+    "default_jiali": 6,
+    "jiali_reserve_neili": 0,
+    "merchant_items": [],
+    "teaches_skills": [],
+    "daily_spar_rewards": {
+      "exp": 26,
+      "potential": 32
+    },
+    "voice": {
+      "zh": "背挂九只布袋、嗓门洪亮，专司君山外门纳袋考校、济贫施粥与分舵传讯",
+      "en": "Loud-voiced nine-pouch elder overseeing outer induction, alms duties, and branch dispatches at Junshan."
+    },
+    "rewards": null,
+    "respawn_shichen": null,
+    "rumor_scope": "jianghu_rumor"
+  },
+  {
+    "id": "lan_fenghuang",
+    "name": {
+      "zh": "蓝凤凰",
+      "en": "Lan Fenghuang"
+    },
+    "room_id": "wuduling",
+    "sect_id": "wudu",
+    "allowed_modes": [
+      "spar"
+    ],
+    "effective_level": 38,
+    "hp_max": 440,
+    "neili_max": 310,
+    "weapon_atk": 16,
+    "default_jiali": 16,
+    "jiali_reserve_neili": 0,
+    "merchant_items": [
+      "scorpion_whip",
+      "wubao_wine"
+    ],
+    "teaches_skills": [
+      "wudu_whip",
+      "wuxian_force",
+      "hansha_sheying"
+    ],
+    "secret_skills": [
+      "hansha_sheying",
+      "wuxian_force"
+    ],
+    "voice": {
+      "zh": "银饰叮当、娇媚豪爽，一口苗疆柔语却敢为知己换血倾酿五宝花蜜酒",
+      "en": "Silver-adorned, spirited Miao leader of the Five-Immortal Sect, fierce with venom yet fiercely loyal to friends."
+    },
+    "rewards": null,
+    "respawn_shichen": null,
+    "persona": {
+      "obsession": "守护苗疆五仙教五圣传承与族人安稳，广酿五宝花蜜酒交好豪侠",
+      "bottom_line": "虽奉日月神教圣姑任盈盈之命，却重义气胜过教规，恩怨分明",
+      "speech_style": "娇俏豪爽、带苗疆口音，爱拿毒虫酒水打趣却极有分寸",
+      "key_ties": "五仙教主；敬重任盈盈与令狐冲；承《碧血剑》何铁手一脉"
+    },
+    "rumor_scope": "jianghu_rumor"
+  },
+  {
+    "id": "steward_wudu",
+    "name": {
+      "zh": "何护法（五仙外门管事）",
+      "en": "Protector He (Five-Immortal Outer Steward)"
+    },
+    "room_id": "wuduling",
+    "sect_id": "wudu",
+    "is_sect_steward": true,
+    "allowed_modes": [
+      "spar"
+    ],
+    "effective_level": 30,
+    "hp_max": 300,
+    "neili_max": 190,
+    "weapon_atk": 6,
+    "default_jiali": 6,
+    "jiali_reserve_neili": 0,
+    "merchant_items": [],
+    "teaches_skills": [],
+    "daily_spar_rewards": {
+      "exp": 26,
+      "potential": 32
+    },
+    "voice": {
+      "zh": "精干寡言、袖藏银蛊哨，掌管五仙教外门试炼、饲蛊药圃与奇门鞭法入门",
+      "en": "Taciturn Five-Immortal steward overseeing outer trials, venom-herb gardens, and basic whip training."
+    },
+    "rewards": null,
+    "respawn_shichen": null,
+    "rumor_scope": "jianghu_rumor"
+  },
+  {
+    "id": "dingxian",
+    "name": {
+      "zh": "定闲师太",
+      "en": "Abbess Dingxian"
+    },
+    "room_id": "beiyue_hengshan",
+    "sect_id": "beiyue_hengshan",
+    "allowed_modes": [
+      "spar"
+    ],
+    "effective_level": 41,
+    "hp_max": 485,
+    "neili_max": 350,
+    "weapon_atk": 16,
+    "default_jiali": 18,
+    "jiali_reserve_neili": 0,
+    "merchant_items": [
+      "tianxiang_gel"
+    ],
+    "teaches_skills": [
+      "hengshan_wanfa_sword",
+      "beiyue_force",
+      "hengshan_sword_array"
+    ],
+    "secret_skills": [
+      "hengshan_sword_array",
+      "beiyue_force"
+    ],
+    "voice": {
+      "zh": "慈悲端方、外柔内刚，宁折不弯坚守恒山白云庵清誉，抵制左冷禅强行并派",
+      "en": "Compassionate yet unyielding Abbess of Northern Hengshan, steadfastly opposing Zuo Lengchan's forced merger."
+    },
+    "rewards": null,
+    "respawn_shichen": null,
+    "persona": {
+      "obsession": "护全恒山派弟子安危与五岳同盟道义，绝不屈服于嵩山派淫威",
+      "bottom_line": "宁可舍身成仁，也绝不出卖门人或与奸邪同流",
+      "speech_style": "温婉沉静、佛理谨严，大义当前凛然不可犯",
+      "key_ties": "恒山三定之首；弟子仪琳；敬重令狐冲"
+    },
+    "rumor_scope": "insider_secret"
+  },
+  {
+    "id": "steward_beiyue",
+    "name": {
+      "zh": "仪和（恒山外门管事）",
+      "en": "Yihe (Hengshan Outer Steward)"
+    },
+    "room_id": "beiyue_hengshan",
+    "sect_id": "beiyue_hengshan",
+    "is_sect_steward": true,
+    "allowed_modes": [
+      "spar"
+    ],
+    "effective_level": 29,
+    "hp_max": 285,
+    "neili_max": 180,
+    "weapon_atk": 5,
+    "default_jiali": 5,
+    "jiali_reserve_neili": 0,
+    "merchant_items": [],
+    "teaches_skills": [],
+    "daily_spar_rewards": {
+      "exp": 25,
+      "potential": 30
+    },
+    "voice": {
+      "zh": "干练笃实、剑法绵密，打理见性峰外门俗家弟子入门、采药制胶与护庵巡山",
+      "en": "Dependable nun steward managing lay-outer admissions, herb gathering, and mountain patrols."
+    },
+    "rewards": null,
+    "respawn_shichen": null,
+    "rumor_scope": "jianghu_rumor"
+  },
+  {
+    "id": "tianmen",
+    "name": {
+      "zh": "天门道人",
+      "en": "Taoist Tianmen"
+    },
+    "room_id": "taishan",
+    "sect_id": "taishan",
+    "allowed_modes": [
+      "spar"
+    ],
+    "effective_level": 41,
+    "hp_max": 490,
+    "neili_max": 350,
+    "weapon_atk": 17,
+    "default_jiali": 19,
+    "jiali_reserve_neili": 0,
+    "merchant_items": [],
+    "teaches_skills": [
+      "taishan_sword",
+      "dai_zong_ru_he"
+    ],
+    "secret_skills": [
+      "dai_zong_ru_he",
+      "taishan_shiba_sword"
+    ],
+    "voice": {
+      "zh": "须发戟张、声如洪钟，性烈如火却忠直刚正，誓死守住泰山派百年香火",
+      "en": "Hot-tempered, fiercely upright Taoist Master of Mount Tai, defending his sect against Songshan's schemes."
+    },
+    "rewards": null,
+    "respawn_shichen": null,
+    "persona": {
+      "obsession": "维护泰山派正统道脉与掌门尊严，痛恨旁门左道与同室操戈",
+      "bottom_line": "性子虽躁但光明磊落，绝不低头屈服于阴谋诡计",
+      "speech_style": "刚直火爆、直言不讳，动辄拍案而起",
+      "key_ties": "泰山派掌门；五岳盟友定闲师太；警惕左冷禅"
+    },
+    "rumor_scope": "insider_secret"
+  },
+  {
+    "id": "steward_taishan",
+    "name": {
+      "zh": "迟百城（泰山外门管事）",
+      "en": "Chi Baicheng (Mount Tai Outer Steward)"
+    },
+    "room_id": "taishan",
+    "sect_id": "taishan",
+    "is_sect_steward": true,
+    "allowed_modes": [
+      "spar"
+    ],
+    "effective_level": 29,
+    "hp_max": 290,
+    "neili_max": 180,
+    "weapon_atk": 5,
+    "default_jiali": 5,
+    "jiali_reserve_neili": 0,
+    "merchant_items": [],
+    "teaches_skills": [],
+    "daily_spar_rewards": {
+      "exp": 25,
+      "potential": 30
+    },
+    "voice": {
+      "zh": "勤勉忠厚、熟谙泰山十八盘剑路，负责玉皇顶外门考校、石阶巡值与杂务记功",
+      "en": "Diligent disciple steward overseeing Mount Tai outer admissions, Eighteen-Bends patrols, and merits."
+    },
+    "rewards": null,
+    "respawn_shichen": null,
+    "rumor_scope": "jianghu_rumor"
+  },
+  {
+    "id": "steward_qingcheng",
+    "name": {
+      "zh": "侯人英（青城外门管事）",
+      "en": "Hou Renying (Qingcheng Outer Steward)"
+    },
+    "room_id": "qingcheng",
+    "sect_id": "qingcheng",
+    "is_sect_steward": true,
+    "allowed_modes": [
+      "spar"
+    ],
+    "effective_level": 28,
+    "hp_max": 280,
+    "neili_max": 175,
+    "weapon_atk": 5,
+    "default_jiali": 5,
+    "jiali_reserve_neili": 0,
+    "merchant_items": [],
+    "teaches_skills": [],
+    "daily_spar_rewards": {
+      "exp": 24,
+      "potential": 30
+    },
+    "voice": {
+      "zh": "心高气傲、自诩青城四秀之首，替余沧海打理松风观外门招新与杂役赏罚",
+      "en": "Proud leader of the 'Four Talents of Qingcheng', overseeing Pine-Wind Temple outer recruitment and duties."
+    },
+    "rewards": null,
+    "respawn_shichen": null,
+    "rumor_scope": "jianghu_rumor"
+  }
+]

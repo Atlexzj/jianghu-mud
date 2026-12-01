@@ -1,0 +1,737 @@
+import { buildSuccessEnvelope } from "../envelope.js";
+import { checkSkillRequirements, getAffinityTier } from "../formulas.js";
+import { ERROR_CODES, EVENT_TYPES, SoftError } from "../errors.js";
+import { addInvItem, findInvItem, hasInvItem, removeInvItem } from "../inventory.js";
+import { addMemoryEntry } from "../memories.js";
+import { buildContext, buildHud, maybeGmHint } from "../presenter.js";
+import { ensureSectData, isFormalSectHighNpc, SECT_SECRET_AFFINITY_MIN, SECTS } from "../sects.js";
+import {
+  applyPillToNpc,
+  decideNpcPillAction,
+  getShushanItemTemplate,
+  isShushanImmortal,
+  NPC_CHERISHED_RECIPIENTS,
+  SHUSHAN_PILLS,
+} from "../shushan.js";
+import { persistSave } from "../storage.js";
+import { ensureStoryDb } from "../story_db.js";
+import { advanceTime } from "../time.js";
+
+function findCompletableQuestsAtNpc(save, npcId, worldData) {
+  const active = save.world.quests?.active || [];
+  const matches = [];
+  for (const q of active) {
+    const tpl = worldData.questsById[q.id];
+    if (!tpl) continue;
+    if (q.id === "find_sewing_kit" && npcId === "granny_zhang" && hasInvItem(save.player, "sewing_kit")) {
+      matches.push({ active: q, tpl });
+    } else if (q.id === "deliver_herbs" && npcId === q.recipient && hasInvItem(save.player, "herb_parcel")) {
+      matches.push({ active: q, tpl });
+    } else if (q.id === "fetch_water" && npcId === "xiaoer" && hasInvItem(save.player, "water_bucket")) {
+      matches.push({ active: q, tpl });
+    } else if (tpl.type === "story_branch" && npcId === tpl.giver) {
+      const targetState = tpl.target_npc ? save.world.npcs?.[tpl.target_npc] : null;
+      const fl = save.world.flags || {};
+      const done =
+        (q.id === "fuwei_crisis" && (Boolean(fl.fuwei_saved) || hasInvItem(save.player, "bixie_manual"))) ||
+        (q.id === "golden_basin" && (Boolean(fl.liu_qu_saved) || Boolean(fl.sb_golden_basin_canon))) ||
+        (q.id === "siguo_sword" && Boolean(save.player.skills?.dugu_nine_swords || fl.yue_exposed)) ||
+        (q.id === "meizhuang_rescue" && (Boolean(fl.meizhuang_cleared) || Boolean(fl.sb_meizhuang_contain))) ||
+        (targetState && !targetState.alive) ||
+        (q.id === "palace_finale" && Boolean(fl.huang_shang_defeated));
+      if (done) {
+        matches.push({ active: q, tpl });
+      }
+    }
+  }
+  return matches;
+}
+
+function handleQuestTalk({ save, npcId, questFilter, worldData, rng, lang }) {
+  const events = [];
+  const completable = findCompletableQuestsAtNpc(save, npcId, worldData);
+  const filteredCompletable = questFilter
+    ? completable.filter((c) => c.tpl.id === questFilter)
+    : completable;
+
+  // Priority: complete a ready quest first
+  if (filteredCompletable.length > 0) {
+    const { active, tpl } = filteredCompletable[0];
+    const usedToday = save.world.quests.quests_daily_usage?.[tpl.id] ?? 0;
+    if (usedToday >= tpl.daily_limit) {
+      throw new SoftError(
+        ERROR_CODES.QUEST_LIMIT_REACHED,
+        `Daily limit (${tpl.daily_limit}) reached for quest '${tpl.id}'.`,
+        "Wait until Zi Q1 tomorrow to turn in more."
+      );
+    }
+
+    if (tpl.item_id) removeInvItem(save.player, tpl.item_id, 1);
+    const idx = save.world.quests.active.indexOf(active);
+    if (idx !== -1) save.world.quests.active.splice(idx, 1);
+
+    save.world.quests.quests_daily_usage[tpl.id] = usedToday + 1;
+    save.player.exp += tpl.rewards.exp;
+    save.player.potential += tpl.rewards.potential;
+    save.player.silver += tpl.rewards.silver;
+
+    if (save.world.npcs[tpl.giver]) {
+      save.world.npcs[tpl.giver].affinity += 2;
+    }
+    if (active.recipient && active.recipient !== tpl.giver && save.world.npcs[active.recipient]) {
+      save.world.npcs[active.recipient].affinity += 1;
+    }
+
+    events.push({
+      type: EVENT_TYPES.QUEST_COMPLETED,
+      quest_id: tpl.id,
+      quest_name: tpl.name[lang] ?? tpl.name.zh,
+      rewards: { ...tpl.rewards },
+    });
+
+    const remaining = findCompletableQuestsAtNpc(save, npcId, worldData).map((c) => c.tpl.id);
+    return {
+      events,
+      data: {
+        npc_id: npcId,
+        quest_action: "completed",
+        quest_id: tpl.id,
+        rewards: { ...tpl.rewards },
+        remaining_completable: remaining,
+      },
+    };
+  }
+
+  // Otherwise try to accept a quest offered by this NPC
+  const offered = worldData.quests.filter((q) => q.giver === npcId);
+  const targetTpl = questFilter ? offered.find((q) => q.id === questFilter) : offered[0];
+
+  if (!targetTpl) {
+    throw new SoftError(
+      ERROR_CODES.QUEST_NOT_ACTIVE,
+      `NPC '${npcId}' has no matching quest to accept or turn in.`,
+      "Check your active quests with: status"
+    );
+  }
+
+  const alreadyActive = (save.world.quests?.active || []).some((q) => q.id === targetTpl.id);
+  if (alreadyActive) {
+    throw new SoftError(
+      ERROR_CODES.QUEST_LIMIT_REACHED,
+      `Quest '${targetTpl.id}' is already active.`,
+      "Complete your current task before accepting it again."
+    );
+  }
+
+  const usedToday = save.world.quests?.quests_daily_usage?.[targetTpl.id] ?? 0;
+  if (usedToday >= targetTpl.daily_limit) {
+    throw new SoftError(
+      ERROR_CODES.QUEST_LIMIT_REACHED,
+      `Daily limit (${targetTpl.daily_limit}) reached for quest '${targetTpl.id}'.`,
+      "Try again after Zi Q1 tomorrow."
+    );
+  }
+
+  const activeEntry = { id: targetTpl.id };
+  if (targetTpl.id === "find_sewing_kit") {
+    const rooms = targetTpl.spawn_rooms;
+    const spawnRoom = rooms[rng.int(0, rooms.length - 1, "sewing_kit_room")];
+    if (!Array.isArray(save.world.ground_items[spawnRoom])) {
+      save.world.ground_items[spawnRoom] = [];
+    }
+    save.world.ground_items[spawnRoom].push(targetTpl.item_id);
+    activeEntry.spawn_room = spawnRoom;
+  } else if (targetTpl.id === "deliver_herbs") {
+    const recips = targetTpl.possible_recipients;
+    const recipient = recips[rng.int(0, recips.length - 1, "herb_recipient")];
+    activeEntry.recipient = recipient;
+    addInvItem(save.player, targetTpl.item_id, 1, { undroppable: true });
+  } else if (targetTpl.id === "fetch_water") {
+    activeEntry.action_room = targetTpl.action_room;
+  }
+
+  save.world.quests.active.push(activeEntry);
+  const questDetail = {
+    ...activeEntry,
+    name: targetTpl.name[lang] ?? targetTpl.name.zh,
+    item_id: targetTpl.item_id ?? null,
+    desc: targetTpl.desc?.[lang] ?? targetTpl.desc?.zh ?? "",
+    ...(targetTpl.if_branches ? { if_branches: targetTpl.if_branches } : {}),
+  };
+  if (targetTpl.id === "fetch_water") {
+    questDetail.action_hint = "take water_bucket";
+  }
+
+  events.push({
+    type: EVENT_TYPES.QUEST_ACCEPTED,
+    quest_id: targetTpl.id,
+    quest_name: targetTpl.name[lang] ?? targetTpl.name.zh,
+    item_id: targetTpl.item_id ?? null,
+    desc: targetTpl.desc?.[lang] ?? targetTpl.desc?.zh ?? "",
+    ...activeEntry,
+  });
+
+  return {
+    events,
+    data: {
+      npc_id: npcId,
+      quest_action: "accepted",
+      quest: questDetail,
+    },
+  };
+}
+
+export function handleTalk({ args, flags = {}, save, worldData, config, rng, activeSlot }) {
+  if (save.world.active_combat) {
+    throw new SoftError(
+      ERROR_CODES.IN_COMBAT,
+      "Cannot converse normally while in combat.",
+      "Finish or flee combat first."
+    );
+  }
+
+  const npcId = args[0];
+  if (!npcId) {
+    throw new SoftError(
+      ERROR_CODES.INVALID_ARGS,
+      "Missing npc_id for 'talk'.",
+      "Use: talk <npc_id> [quest [quest_id] | teach <skill_id> | give <item_id> | pill <consume|regift> <pill_id> [recipient_id]]"
+    );
+  }
+
+  const npcState = save.world.npcs?.[npcId];
+  const tpl = worldData.npcsById[npcId];
+  if (!npcState || !tpl || !npcState.alive || npcState.room_id !== save.player.room_id) {
+    throw new SoftError(
+      ERROR_CODES.ENTITY_NOT_FOUND,
+      `NPC '${npcId}' is not present here.`,
+      "Run: look"
+    );
+  }
+  if (npcId === "ren_woxing" && !save.world.flags?.meizhuang_cleared) {
+    throw new SoftError(
+      ERROR_CODES.ACTION_FORBIDDEN_IN_ROOM,
+      "Ren Woxing is imprisoned in the submerged dungeon beneath Plum Manor.",
+      "Defeat Huangzhonggong at Plum Manor (meizhuang) first to unlock the dungeon."
+    );
+  }
+
+  const lang = save.meta.lang === "en" ? "en" : "zh";
+  const events = [];
+  let data;
+
+  if (args[1] === "quest") {
+    const qRes = handleQuestTalk({
+      save,
+      npcId,
+      questFilter: args[2],
+      worldData,
+      rng,
+      lang,
+    });
+    events.push(...qRes.events);
+    data = qRes.data;
+  } else if (args[1] === "teach") {
+    const skillId = args[2];
+    if (!skillId) {
+      throw new SoftError(
+        ERROR_CODES.INVALID_ARGS,
+        "Missing skill_id for 'talk <npc_id> teach'.",
+        "Use: talk <npc_id> teach <skill_id>"
+      );
+    }
+    const skillTpl = worldData.skillsById?.[skillId];
+    if (!skillTpl) {
+      throw new SoftError(
+        ERROR_CODES.ENTITY_NOT_FOUND,
+        `Unknown mortal martial art '${skillId}'.`,
+        "Check your known skills with: status"
+      );
+    }
+    const owned = save.player.skills?.[skillId];
+    if (!owned || owned.level < 1) {
+      throw new SoftError(
+        ERROR_CODES.SKILL_REQUIREMENT_UNMET,
+        `You have not learned '${skillId}' yet and cannot teach it.`,
+        "Check your learned skills with: status"
+      );
+    }
+    if ((npcState.affinity ?? 0) <= -20) {
+      throw new SoftError(
+        ERROR_CODES.ACTION_FORBIDDEN_IN_ROOM,
+        `${tpl.name[lang] ?? tpl.name.zh} is hostile toward you and refuses instruction.`
+      );
+    }
+    if ((npcId === "bandit_boss" || npcId === "huang_shang") && (npcState.affinity ?? 0) < 15) {
+      throw new SoftError(
+        ERROR_CODES.ACTION_FORBIDDEN_IN_ROOM,
+        `${tpl.name[lang] ?? tpl.name.zh} will not accept martial instruction from an enemy.`
+      );
+    }
+    if (!Array.isArray(npcState.learned_skills)) npcState.learned_skills = [];
+    const alreadyKnown =
+      (tpl.teaches_skills || []).includes(skillId) ||
+      (tpl.secret_skills || []).includes(skillId) ||
+      npcState.learned_skills.includes(skillId);
+    if (alreadyKnown) {
+      throw new SoftError(
+        ERROR_CODES.INVALID_ARGS,
+        `${tpl.name[lang] ?? tpl.name.zh} already knows '${skillId}'.`
+      );
+    }
+
+    npcState.learned_skills.push(skillId);
+    const tier = skillTpl.tier ?? 1;
+    const effGain = [0, 1, 2, 3, 5, 7][tier] ?? 2;
+    npcState.taught_eff_bonus = Math.min(25, (npcState.taught_eff_bonus ?? 0) + effGain);
+    const affGain = [0, 6, 10, 15, 22, 30][tier] ?? 8;
+    npcState.affinity = (npcState.affinity ?? 0) + affGain;
+    if (tpl.sect_id && SECTS[tpl.sect_id]) {
+      ensureSectData(save);
+      const ripple = Math.trunc(affGain / 2);
+      if (ripple !== 0) {
+        save.world.sect_affinity[tpl.sect_id] = (save.world.sect_affinity[tpl.sect_id] ?? 0) + ripple;
+      }
+    }
+
+    const npcName = tpl.name[lang] ?? tpl.name.zh;
+    const skillName = skillTpl.name[lang] ?? skillTpl.name.zh;
+    const note =
+      lang === "en"
+        ? `Taught mortal martial art ${skillName} to ${npcName} (+${affGain} affinity).`
+        : `将凡间武艺「${skillName}」传授给${npcName}（好感 +${affGain}）。`;
+    addMemoryEntry(save, "player", note, { pin: false, config, lang });
+    addMemoryEntry(save, `npc:${npcId}`, note, { pin: false, config, lang });
+
+    data = {
+      npc_id: npcId,
+      npc_name: npcName,
+      action: "teach",
+      skill_id: skillId,
+      skill_name: skillName,
+      skill_tier: tier,
+      affinity_gained: affGain,
+      new_affinity: npcState.affinity,
+      npc_eff_bonus: npcState.taught_eff_bonus,
+      npc_learned_skills: [...npcState.learned_skills],
+    };
+  } else if (args[1] === "give") {
+    const itemId = args[2];
+    if (!itemId) {
+      throw new SoftError(
+        ERROR_CODES.INVALID_ARGS,
+        "Missing item_id for 'talk <npc_id> give'.",
+        "Use: talk <npc_id> give <item_id>"
+      );
+    }
+    const invItem = findInvItem(save.player, itemId);
+    if (!invItem) {
+      throw new SoftError(ERROR_CODES.ENTITY_NOT_FOUND, `Item '${itemId}' is not in your bag.`, "Run: bag");
+    }
+    const itemTpl = worldData.itemsById?.[itemId] ?? getShushanItemTemplate(itemId) ?? save.story_db?.custom_items?.[itemId];
+    if (itemTpl?.undroppable || invItem.undroppable || itemTpl?.is_quest_item) {
+      throw new SoftError(
+        ERROR_CODES.ITEM_UNDROPPABLE,
+        `Item '${itemId}' cannot be gifted.`
+      );
+    }
+    const choiceFlag = flags["npc-choice"];
+    if (choiceFlag !== undefined && choiceFlag !== "consume" && choiceFlag !== "keep") {
+      throw new SoftError(
+        ERROR_CODES.INVALID_ARGS,
+        `Invalid --npc-choice '${choiceFlag}'.`,
+        "Use: --npc-choice consume | keep"
+      );
+    }
+
+    removeInvItem(save.player, itemId, 1);
+    const npcName = tpl.name[lang] ?? tpl.name.zh;
+    const itemName = itemTpl ? (itemTpl.name?.[lang] ?? itemTpl.name?.zh ?? itemId) : itemId;
+    const pillTpl = SHUSHAN_PILLS[itemId];
+
+    if (pillTpl) {
+      const affGain = pillTpl.gift_affinity ?? 35;
+      npcState.affinity = (npcState.affinity ?? 0) + affGain;
+      if (tpl.sect_id && SECTS[tpl.sect_id]) {
+        ensureSectData(save);
+        const ripple = Math.trunc(affGain / 2);
+        if (ripple !== 0) {
+          save.world.sect_affinity[tpl.sect_id] = (save.world.sect_affinity[tpl.sect_id] ?? 0) + ripple;
+        }
+      }
+
+      let decisionObj;
+      if (choiceFlag === "consume") {
+        decisionObj = { decision: "consume", intended_recipient: null };
+      } else if (choiceFlag === "keep") {
+        const rawRecip = NPC_CHERISHED_RECIPIENTS[npcId] ?? null;
+        const aliveRecip = rawRecip && save.world.npcs?.[rawRecip]?.alive ? rawRecip : null;
+        decisionObj = { decision: "keep_treasure", intended_recipient: aliveRecip };
+      } else {
+        decisionObj = decideNpcPillAction(tpl, npcState, itemId, rng);
+        if (decisionObj.intended_recipient && !save.world.npcs?.[decisionObj.intended_recipient]?.alive) {
+          decisionObj.intended_recipient = null;
+        }
+      }
+
+      if (decisionObj.decision === "consume") {
+        const npcBuff = applyPillToNpc(tpl, npcState, itemId, rng);
+        const note =
+          lang === "en"
+            ? `Gifted ${itemName} to ${npcName} (+${affGain} affinity); ${npcName} consumed it immediately.`
+            : `赠予${npcName}「${itemName}」（好感 +${affGain}），${npcName}当即服下炼化。`;
+        addMemoryEntry(save, "player", note, { pin: false, config, lang });
+        addMemoryEntry(save, `npc:${npcId}`, note, { pin: false, config, lang });
+        data = {
+          npc_id: npcId,
+          npc_name: npcName,
+          action: "give",
+          item_id: itemId,
+          item_name: itemName,
+          is_shushan_pill: true,
+          affinity_gained: affGain,
+          new_affinity: npcState.affinity,
+          npc_decision: "consume",
+          npc_buff_result: npcBuff,
+        };
+      } else {
+        if (!Array.isArray(npcState.personal_treasures)) npcState.personal_treasures = [];
+        npcState.personal_treasures.push({
+          item_id: itemId,
+          item_name: itemName,
+          from: save.player.name,
+          intended_recipient: decisionObj.intended_recipient,
+        });
+        const recipName = decisionObj.intended_recipient
+          ? (worldData.npcsById?.[decisionObj.intended_recipient]?.name?.[lang] ?? decisionObj.intended_recipient)
+          : null;
+        const note =
+          lang === "en"
+            ? `Gifted ${itemName} to ${npcName} (+${affGain} affinity); ${npcName} treasured it${recipName ? ` intending to give it to ${recipName}` : ""}.`
+            : `赠予${npcName}「${itemName}」（好感 +${affGain}），${npcName}视若珍宝贴身收好${recipName ? `，意欲转赠${recipName}` : ""}。`;
+        addMemoryEntry(save, "player", note, { pin: false, config, lang });
+        addMemoryEntry(save, `npc:${npcId}`, note, { pin: false, config, lang });
+        data = {
+          npc_id: npcId,
+          npc_name: npcName,
+          action: "give",
+          item_id: itemId,
+          item_name: itemName,
+          is_shushan_pill: true,
+          affinity_gained: affGain,
+          new_affinity: npcState.affinity,
+          npc_decision: "keep_treasure",
+          intended_recipient: decisionObj.intended_recipient,
+          intended_recipient_name: recipName,
+          personal_treasures: [...npcState.personal_treasures],
+        };
+      }
+    } else {
+      const affGain = itemTpl?.type === "weapon" ? 10 : itemTpl?.type === "consumable" ? 6 : 4;
+      npcState.affinity = (npcState.affinity ?? 0) + affGain;
+      const note =
+        lang === "en"
+          ? `Gifted ${itemName} to ${npcName} (+${affGain} affinity).`
+          : `将「${itemName}」赠予${npcName}（好感 +${affGain}）。`;
+      addMemoryEntry(save, "player", note, { pin: false, config, lang });
+      addMemoryEntry(save, `npc:${npcId}`, note, { pin: false, config, lang });
+      data = {
+        npc_id: npcId,
+        npc_name: npcName,
+        action: "give",
+        item_id: itemId,
+        item_name: itemName,
+        is_shushan_pill: false,
+        affinity_gained: affGain,
+        new_affinity: npcState.affinity,
+      };
+    }
+  } else if (args[1] === "pill") {
+    const pillSub = args[2];
+    const pillId = args[3];
+    if ((pillSub !== "consume" && pillSub !== "regift") || !pillId) {
+      throw new SoftError(
+        ERROR_CODES.INVALID_ARGS,
+        "Invalid arguments for 'talk <npc_id> pill'.",
+        "Use: talk <npc_id> pill <consume|regift> <pill_id> [recipient_npc_id]"
+      );
+    }
+    const treasures = Array.isArray(npcState.personal_treasures) ? npcState.personal_treasures : [];
+    const tIdx = treasures.findIndex((t) => t.item_id === pillId);
+    if (tIdx === -1) {
+      throw new SoftError(
+        ERROR_CODES.ENTITY_NOT_FOUND,
+        `${tpl.name[lang] ?? tpl.name.zh} does not hold '${pillId}' in personal_treasures.`
+      );
+    }
+    const [treasureEntry] = treasures.splice(tIdx, 1);
+    const pillTpl = SHUSHAN_PILLS[pillId];
+    const pillName = pillTpl?.name?.[lang] ?? pillId;
+    const npcName = tpl.name[lang] ?? tpl.name.zh;
+
+    if (pillSub === "consume") {
+      const npcBuff = applyPillToNpc(tpl, npcState, pillId, rng);
+      const note =
+        lang === "en"
+          ? `${npcName} took out their treasured ${pillName} and consumed it.`
+          : `${npcName}取出贴身珍藏的「${pillName}」服下。`;
+      addMemoryEntry(save, `npc:${npcId}`, note, { pin: false, config, lang });
+      data = {
+        npc_id: npcId,
+        npc_name: npcName,
+        action: "npc_pill_consume",
+        pill_id: pillId,
+        pill_name: pillName,
+        npc_buff_result: npcBuff,
+        remaining_treasures: [...treasures],
+      };
+    } else {
+      const recipientId = args[4] || treasureEntry.intended_recipient;
+      if (!recipientId) {
+        treasures.splice(tIdx, 0, treasureEntry);
+        throw new SoftError(
+          ERROR_CODES.INVALID_ARGS,
+          "Missing recipient_npc_id for 'pill regift'.",
+          "Use: talk <npc_id> pill regift <pill_id> <recipient_npc_id>"
+        );
+      }
+      const recipState = save.world.npcs?.[recipientId];
+      const recipTpl = worldData.npcsById?.[recipientId];
+      if (!recipState || !recipTpl || !recipState.alive || recipientId === npcId) {
+        treasures.splice(tIdx, 0, treasureEntry);
+        throw new SoftError(
+          ERROR_CODES.ENTITY_NOT_FOUND,
+          `Valid living recipient NPC '${recipientId}' not found.`
+        );
+      }
+
+      const choiceFlag = flags["npc-choice"];
+      if (choiceFlag !== undefined && choiceFlag !== "consume" && choiceFlag !== "keep") {
+        treasures.splice(tIdx, 0, treasureEntry);
+        throw new SoftError(ERROR_CODES.INVALID_ARGS, `Invalid --npc-choice '${choiceFlag}'.`);
+      }
+      const recipDecision =
+        choiceFlag === "consume"
+          ? { decision: "consume", intended_recipient: null }
+          : choiceFlag === "keep"
+            ? { decision: "keep_treasure", intended_recipient: NPC_CHERISHED_RECIPIENTS[recipientId] ?? null }
+            : decideNpcPillAction(recipTpl, recipState, pillId, rng);
+
+      const recipName = recipTpl.name[lang] ?? recipTpl.name.zh;
+      let recipBuff = null;
+      if (recipDecision.decision === "consume") {
+        recipBuff = applyPillToNpc(recipTpl, recipState, pillId, rng);
+      } else {
+        if (!Array.isArray(recipState.personal_treasures)) recipState.personal_treasures = [];
+        recipState.personal_treasures.push({
+          item_id: pillId,
+          item_name: pillName,
+          from: npcName,
+          intended_recipient: recipDecision.intended_recipient,
+        });
+      }
+
+      const note =
+        lang === "en"
+          ? `${npcName} re-gifted treasured ${pillName} to ${recipName}.`
+          : `${npcName}将贴身珍藏的「${pillName}」转赠予${recipName}。`;
+      addMemoryEntry(save, `npc:${npcId}`, note, { pin: false, config, lang });
+      addMemoryEntry(save, `npc:${recipientId}`, note, { pin: false, config, lang });
+
+      data = {
+        npc_id: npcId,
+        npc_name: npcName,
+        action: "npc_pill_regift",
+        from_npc: npcId,
+        to_npc: recipientId,
+        to_npc_name: recipName,
+        pill_id: pillId,
+        pill_name: pillName,
+        recipient_decision: recipDecision.decision,
+        ...(recipBuff ? { recipient_buff_result: recipBuff } : {}),
+      };
+    }
+  } else {
+    const learnedSkills = [];
+    const lockedSkills = [];
+    const formalSectMaster = isFormalSectHighNpc(tpl);
+    if (Array.isArray(tpl.teaches_skills) && tpl.teaches_skills.length > 0) {
+      for (const skillId of tpl.teaches_skills) {
+        if (save.player.skills[skillId]) continue;
+        const sTpl = worldData.skillsById[skillId];
+        if (formalSectMaster && !npcState.inner_disciple) {
+          lockedSkills.push({
+            skill_id: skillId,
+            skill_name: sTpl?.name?.[lang] ?? skillId,
+            tier: sTpl?.tier ?? 2,
+            missing: ["requires inner disciple (sect apprentice <npc_id> at affinity >= 50)"],
+          });
+          continue;
+        }
+        const reqRes = checkSkillRequirements(save.player, sTpl, { innerDisciple: Boolean(npcState.inner_disciple), affinity: npcState.affinity ?? 0 });
+        if (!reqRes.met) {
+          lockedSkills.push({
+            skill_id: skillId,
+            skill_name: sTpl?.name?.[lang] ?? skillId,
+            tier: sTpl?.tier ?? 1,
+            missing: reqRes.missing,
+          });
+          continue;
+        }
+        save.player.skills[skillId] = { level: 1, progress: 0 };
+        learnedSkills.push(skillId);
+      }
+      if (learnedSkills.length > 0) {
+        const masterName = tpl.name[lang] ?? tpl.name.zh;
+        const skillNames = learnedSkills
+          .map((sid) => worldData.skillsById[sid]?.name?.[lang] ?? sid)
+          .join(lang === "en" ? ", " : "、");
+        const note =
+          lang === "en"
+            ? `Learned ${skillNames} from ${masterName}.`
+            : `得${masterName}指点，习得${skillNames}。`;
+        addMemoryEntry(save, "player", note, { pin: false, config, lang });
+        addMemoryEntry(save, `npc:${npcId}`, note, { pin: false, config, lang });
+      }
+    }
+
+    if (npcId === "granny_zhang" && npcState.affinity >= 10 && !npcState.daily_gift_done) {
+      npcState.daily_gift_done = true;
+      addInvItem(save.player, "ration", 1);
+      events.push({
+        type: EVENT_TYPES.AFFINITY_PERK,
+        perk: "daily_gift",
+        npc_id: npcId,
+        item_id: "ration",
+        qty: 1,
+        detail: "Granny Zhang slipped a warm pack of travel rations into your hands.",
+      });
+    }
+
+    if (npcId === "xiaoer" && npcState.affinity >= 10 && !save.world.flags.temple_intel_known) {
+      save.world.flags.temple_intel_known = true;
+      events.push({
+        type: EVENT_TYPES.AFFINITY_PERK,
+        perk: "temple_intel",
+        npc_id: npcId,
+        flag: "temple_intel_known",
+        detail: "Xiao'er whispered the Ruined Temple bandit's weakness (one-time DC -2 on tactical check).",
+      });
+    }
+
+    const fl = save.world.flags || {};
+    const ifImpacts = [];
+    if (npcId === "lin_zhennan" && fl.fuwei_saved && !fl.fuwei_gratitude_claimed) {
+      fl.fuwei_gratitude_claimed = true;
+      save.player.silver += 50;
+      npcState.affinity += 15;
+      ifImpacts.push("fuwei_saved: Lin Zhennan gifted 50 silver in gratitude for saving Fuwei Escort Agency.");
+    }
+    if (npcId === "ren_yingying" && fl.liu_qu_saved && !fl.yingying_gift_claimed) {
+      fl.yingying_gift_claimed = true;
+      npcState.affinity += 15;
+      addInvItem(save.player, "heiyu_duanxu", 1);
+      ifImpacts.push("liu_qu_saved: Ren Yingying deeply appreciates you saving Qu Yang & Liu Zhengfeng (+15 affinity, gifted 1 Jade Dew Elixir).");
+    }
+    if (npcId === "fangzheng" && fl.yue_exposed) {
+      fl.palace_clue_known = true;
+      ifImpacts.push("yue_exposed: Abbot Fangzheng confides that the Sunflower Manual originated with an immortal-like Grand Eunuch inside the Imperial Palace.");
+    }
+    if (npcId === "yue_buqun" && fl.fuwei_saved) {
+      ifImpacts.push("fuwei_saved: Yue Buqun's scheme to seize the Bixie Manual via Lin Pingzhi has been foiled.");
+    }
+    if (npcId === "zuo_lengchan" && fl.liu_qu_saved) {
+      ifImpacts.push("liu_qu_saved: Liu Zhengfeng survived; Songshan's intimidation of the Hengshan Sect failed.");
+    }
+
+    data = {
+      npc_id: npcId,
+      npc_name: tpl.name[lang] ?? tpl.name.zh,
+      voice: tpl.voice[lang] ?? tpl.voice.zh,
+      rumor_scope: tpl.rumor_scope ?? "local_only",
+      ...((tpl.rumor_scope ?? "local_only") === "local_only"
+        ? {
+            rumor_note:
+              lang === "en"
+                ? "This NPC is an ordinary townsperson who only knows local neighborhood affairs; do NOT have them share distant Jianghu faction rumors."
+                : "此 NPC 为市井小民/乡野人物，只知本地邻里琐事，不了解远方江湖大势与门派传闻；切勿借其口散布江湖传闻（江湖风声应交由店小二、驿丞或江湖豪客提供）。",
+          }
+        : {
+            known_rumors: (ensureStoryDb(save).rumors || []).slice(-3).map((r) => r.text),
+          }),
+      ...(tpl.persona ? { persona: tpl.persona } : {}),
+      affinity: npcState.affinity,
+      affinity_tier: getAffinityTier(npcState.affinity ?? 0)[lang],
+      relation: npcState.relation ?? getAffinityTier(npcState.affinity ?? 0).id,
+      is_companion: Boolean(npcState.is_companion),
+      inner_disciple: Boolean(npcState.inner_disciple),
+      ...(tpl.is_sect_steward && tpl.sect_id && SECTS[tpl.sect_id]
+        ? {
+            sect_steward_info: {
+              sect_id: tpl.sect_id,
+              sect_name: SECTS[tpl.sect_id].name[lang] ?? SECTS[tpl.sect_id].name.zh,
+              current_sect_affinity: (ensureSectData(save), save.world.sect_affinity[tpl.sect_id] ?? 0),
+              join_requirements: SECTS[tpl.sect_id].join_requirements,
+              low_skills: SECTS[tpl.sect_id].low_skills,
+              chores: SECTS[tpl.sect_id].chores.map((c) => c.id),
+              hint: "Use: sect info | sect join | sect chore [id] | sect coach | sect learn | sect leave",
+            },
+          }
+        : {}),
+      ...(Array.isArray(tpl.secret_skills) && tpl.secret_skills.length > 0
+        ? {
+            secret_granted: Boolean(npcState.secret_granted),
+            can_consult_secret: Boolean(!npcState.secret_granted && (npcState.affinity ?? 0) >= SECT_SECRET_AFFINITY_MIN),
+          }
+        : {}),
+      ...(isShushanImmortal(save.player)
+        ? {
+            npc_knows_immortal: Boolean(npcState.knows_immortal),
+            ...(!npcState.knows_immortal
+              ? {
+                  perception_note:
+                    lang === "en"
+                      ? "This NPC believes you are an ordinary mortal Jianghu wanderer; do NOT let them mention flying swords, Daoist magic, or Sword Immortal identity unless revealed."
+                      : "此 NPC 仅视你为寻常江湖凡人；在玩家主动亮明身份或当面施展仙法前，严禁让其提及飞剑、道法、穿越或剑仙身份。",
+                }
+              : {}),
+          }
+        : {}),
+      learned_skills: learnedSkills,
+      ...(Array.isArray(npcState.learned_skills) && npcState.learned_skills.length > 0
+        ? { learned_skills_from_player: npcState.learned_skills }
+        : {}),
+      ...(Array.isArray(npcState.personal_treasures) && npcState.personal_treasures.length > 0
+        ? { personal_treasures: npcState.personal_treasures }
+        : {}),
+      ...(lockedSkills.length > 0 ? { locked_skills: lockedSkills } : {}),
+      boss_defeated_celebration: Boolean(fl.boss_defeated),
+      ...(ifImpacts.length > 0 ? { if_impacts: ifImpacts } : {}),
+      world_if_flags: {
+        fuwei_saved: Boolean(fl.fuwei_saved),
+        liu_qu_saved: Boolean(fl.liu_qu_saved),
+        yue_exposed: Boolean(fl.yue_exposed),
+        meizhuang_cleared: Boolean(fl.meizhuang_cleared),
+        songshan_cleared: Boolean(fl.songshan_cleared),
+        dongfang_defeated: Boolean(fl.dongfang_defeated),
+        palace_unlocked: Boolean(fl.palace_unlocked),
+        huang_shang_defeated: Boolean(fl.huang_shang_defeated),
+      },
+    };
+  }
+
+  const timeRes = advanceTime(save.world, save.player, 1, { inCombat: false, worldData });
+  events.push(...timeRes.events);
+  save.player.turn_count = (save.player.turn_count ?? 0) + 1;
+  persistSave(activeSlot, save, ["meta", "player", "world", "memories"]);
+
+  return buildSuccessEnvelope({
+    activeSlot,
+    lang,
+    hud: buildHud(save, worldData),
+    context: buildContext(save, worldData),
+    events,
+    data,
+    gmHint: maybeGmHint(save.player, config, { lang }),
+  });
+}

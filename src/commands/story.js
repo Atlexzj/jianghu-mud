@@ -1,0 +1,450 @@
+import { buildSuccessEnvelope } from "../envelope.js";
+import { ERROR_CODES, EVENT_TYPES, SoftError } from "../errors.js";
+import { buildContext, buildHud, maybeGmHint } from "../presenter.js";
+import { addInvItem } from "../inventory.js";
+import { persistSave } from "../storage.js";
+import {
+  addStoryClue,
+  advanceStoryNode,
+  AUTONOMOUS_TRAJECTORIES,
+  createDynamicQuest,
+  createNarrativeItem,
+  ensureStoryDb,
+  finalizeWorldEnding,
+  recordStoryChoice,
+  resolveDynamicQuest,
+  WORLD_ENDINGS,
+} from "../story_db.js";
+
+function parseTags(raw) {
+  if (!raw) return [];
+  return String(raw)
+    .split(",")
+    .map((t) => t.trim())
+    .filter(Boolean);
+}
+
+export function handleStory({ args, flags, save, worldData, config, activeSlot }) {
+  const sub = args[0] || "query";
+  const lang = save.meta.lang === "en" ? "en" : "zh";
+  const db = ensureStoryDb(save);
+
+  if (sub === "query") {
+    const nodeFilter = flags.node ? String(flags.node).trim() : null;
+    const statusFilter = flags.status ? String(flags.status).trim() : null;
+    const tagFilter = flags.tag ? String(flags.tag).trim() : null;
+    const npcFilter = flags.npc ? String(flags.npc).trim() : null;
+
+    let nodes = Object.values(db.nodes);
+    if (nodeFilter) {
+      nodes = nodes.filter((n) => n.id === nodeFilter);
+    }
+    if (statusFilter && statusFilter !== "all") {
+      nodes = nodes.filter((n) => n.status === statusFilter);
+    }
+
+    let choices = db.choices;
+    if (nodeFilter) {
+      choices = choices.filter((c) => c.node_id === nodeFilter || (c.impact_nodes || []).includes(nodeFilter));
+    }
+    if (tagFilter) {
+      choices = choices.filter((c) => (c.tags || []).includes(tagFilter));
+    }
+
+    let rumors = db.rumors;
+    if (nodeFilter) {
+      rumors = rumors.filter((r) => r.node_id === nodeFilter);
+    }
+
+    let npcProfile = null;
+    if (npcFilter) {
+      const tpl = worldData.npcsById?.[npcFilter];
+      const st = save.world.npcs?.[npcFilter];
+      if (!tpl) {
+        throw new SoftError(ERROR_CODES.ENTITY_NOT_FOUND, `Unknown NPC '${npcFilter}'.`);
+      }
+      npcProfile = {
+        id: tpl.id,
+        name: tpl.name[lang] ?? tpl.name.zh,
+        room_id: st?.room_id ?? tpl.room_id,
+        alive: st?.alive ?? true,
+        affinity: st?.affinity ?? 0,
+        voice: tpl.voice?.[lang] ?? tpl.voice?.zh ?? "",
+        persona: tpl.persona ?? null,
+      };
+    }
+
+    return buildSuccessEnvelope({
+      activeSlot,
+      lang,
+      hud: buildHud(save, worldData),
+      context: buildContext(save, worldData),
+      data: {
+        action: "query",
+        game_ended: Boolean(save.world?.flags?.game_ended),
+        world_trajectory: db.world_trajectory ?? null,
+        world_ending: db.world_ending ?? null,
+        autonomous_chronicle: db.autonomous_chronicle || [],
+        nodes: nodes.map((n) => ({
+          id: n.id,
+          name: n.name[lang] ?? n.name.zh,
+          region: n.region,
+          status: n.status,
+          current_outcome: n.current_outcome,
+          possible_outcomes: n.possible_outcomes,
+          edges: n.edges,
+          rumor: n.rumor,
+          updated_at: n.updated_at,
+        })),
+        choices: choices.slice(-20),
+        rumors,
+        clues: nodeFilter ? db.clues.filter((c) => c.node_id === nodeFilter) : db.clues.slice(-20),
+        custom_items: Object.values(db.custom_items || {}),
+        dynamic_quests: nodeFilter
+          ? db.dynamic_quests.filter((q) => q.node_id === nodeFilter)
+          : db.dynamic_quests,
+        ...(npcProfile ? { npc_profile: npcProfile } : {}),
+      },
+    });
+  }
+
+  if (sub === "advance") {
+    const nodeId = flags.node ? String(flags.node).trim() : args[1];
+    if (!nodeId || !db.nodes[nodeId]) {
+      throw new SoftError(
+        ERROR_CODES.ENTITY_NOT_FOUND,
+        `Invalid or missing story node '${nodeId ?? ""}'.`,
+        `Valid nodes: ${Object.keys(db.nodes).join(", ")}`
+      );
+    }
+    const status = flags.status ? String(flags.status).trim() : undefined;
+    if (status && !["dormant", "brewing", "resolved"].includes(status)) {
+      throw new SoftError(
+        ERROR_CODES.INVALID_ARGS,
+        `Invalid status '${status}'.`,
+        "Use: dormant | brewing | resolved"
+      );
+    }
+    const outcome = flags.outcome ? String(flags.outcome).trim() : undefined;
+    const rumor = flags.rumor ? String(flags.rumor).trim() : undefined;
+    const summary = flags.summary ? String(flags.summary).trim() : (flags._stdinText ? String(flags._stdinText).trim() : undefined);
+    const tags = parseTags(flags.tags);
+
+    const res = advanceStoryNode(
+      save,
+      { nodeId, status, outcome, rumor, summary, tags },
+      lang
+    );
+    save.player.turn_count = (save.player.turn_count ?? 0) + 1;
+    persistSave(activeSlot, save, ["meta", "player", "world", "story_db"]);
+
+    return buildSuccessEnvelope({
+      activeSlot,
+      lang,
+      hud: buildHud(save, worldData),
+      context: buildContext(save, worldData),
+      data: {
+        action: "advance",
+        ...res,
+      },
+      gmHint: maybeGmHint(save.player, config, { lang }),
+    });
+  }
+
+  if (sub === "record") {
+    const summary = flags.summary
+      ? String(flags.summary).trim()
+      : (flags._stdinText ? String(flags._stdinText).trim() : args.slice(1).join(" ").trim());
+    if (!summary) {
+      throw new SoftError(
+        ERROR_CODES.INVALID_ARGS,
+        "Missing --summary text for 'story record'.",
+        "Use: story record --summary \"<player choice>\" [--node <id>] [--tags \"a,b\"] [--rumor \"<text>\"]"
+      );
+    }
+    const nodeId = flags.node ? String(flags.node).trim() : null;
+    if (nodeId && !db.nodes[nodeId]) {
+      throw new SoftError(
+        ERROR_CODES.ENTITY_NOT_FOUND,
+        `Unknown story node '${nodeId}'.`,
+        `Valid nodes: ${Object.keys(db.nodes).join(", ")}`
+      );
+    }
+    const tags = parseTags(flags.tags);
+    const rumor = flags.rumor ? String(flags.rumor).trim() : null;
+    const res = recordStoryChoice(save, { nodeId, summary, tags, rumor }, lang);
+    save.player.turn_count = (save.player.turn_count ?? 0) + 1;
+    persistSave(activeSlot, save, ["meta", "player", "story_db"]);
+
+    return buildSuccessEnvelope({
+      activeSlot,
+      lang,
+      hud: buildHud(save, worldData),
+      context: buildContext(save, worldData),
+      data: {
+        action: "record",
+        ...res,
+      },
+      gmHint: maybeGmHint(save.player, config, { lang }),
+    });
+  }
+
+  if (sub === "clue") {
+    const title = flags.title ? String(flags.title).trim() : args[1];
+    const detail = flags.detail
+      ? String(flags.detail).trim()
+      : (flags._stdinText ? String(flags._stdinText).trim() : args.slice(2).join(" ").trim());
+    if (!title || !detail) {
+      throw new SoftError(
+        ERROR_CODES.INVALID_ARGS,
+        "Missing --title or --detail for 'story clue'.",
+        'Use: story clue --title "<title>" --detail "<detail>" [--node <id>] [--tags "a,b"]'
+      );
+    }
+    const nodeId = flags.node ? String(flags.node).trim() : null;
+    if (nodeId && !db.nodes[nodeId]) {
+      throw new SoftError(ERROR_CODES.ENTITY_NOT_FOUND, `Unknown story node '${nodeId}'.`);
+    }
+    const clue = addStoryClue(save, { title, detail, nodeId, tags: parseTags(flags.tags) }, lang);
+    save.player.turn_count = (save.player.turn_count ?? 0) + 1;
+    persistSave(activeSlot, save, ["meta", "player", "story_db"]);
+    return buildSuccessEnvelope({
+      activeSlot,
+      lang,
+      hud: buildHud(save, worldData),
+      context: buildContext(save, worldData),
+      data: { action: "clue", clue },
+      gmHint: maybeGmHint(save.player, config, { lang }),
+    });
+  }
+
+  if (sub === "item") {
+    const name = flags.name ? String(flags.name).trim() : null;
+    const desc = flags.desc
+      ? String(flags.desc).trim()
+      : (flags._stdinText ? String(flags._stdinText).trim() : null);
+    if (!name || !desc) {
+      throw new SoftError(
+        ERROR_CODES.INVALID_ARGS,
+        "Missing --name or --desc for 'story item'.",
+        'Use: story item --name "<name>" --desc "<desc>" [--id <slug>] [--room <room_id>] [--node <id>]'
+      );
+    }
+    const nodeId = flags.node ? String(flags.node).trim() : null;
+    if (nodeId && !db.nodes[nodeId]) {
+      throw new SoftError(ERROR_CODES.ENTITY_NOT_FOUND, `Unknown story node '${nodeId}'.`);
+    }
+    const roomId = flags.room ? String(flags.room).trim() : null;
+    if (roomId && !worldData.roomsById?.[roomId]) {
+      throw new SoftError(ERROR_CODES.ENTITY_NOT_FOUND, `Unknown room '${roomId}'.`);
+    }
+    const tpl = createNarrativeItem(save, { rawId: flags.id, name, desc, nodeId }, lang);
+    let placement = "bag";
+    if (roomId) {
+      if (!Array.isArray(save.world.ground_items[roomId])) save.world.ground_items[roomId] = [];
+      save.world.ground_items[roomId].push(tpl.id);
+      placement = `room:${roomId}`;
+    } else {
+      addInvItem(save.player, tpl.id, 1);
+    }
+    save.player.turn_count = (save.player.turn_count ?? 0) + 1;
+    persistSave(activeSlot, save, ["meta", "player", "world", "story_db"]);
+    return buildSuccessEnvelope({
+      activeSlot,
+      lang,
+      hud: buildHud(save, worldData),
+      context: buildContext(save, worldData),
+      data: { action: "item", item: tpl, placement },
+      gmHint: maybeGmHint(save.player, config, { lang }),
+    });
+  }
+
+  if (sub === "quest") {
+    if (flags.complete || flags.fail) {
+      const targetId = String(flags.complete || flags.fail).trim();
+      const targetStatus = flags.complete ? "completed" : "failed";
+      const existing = db.dynamic_quests.find((q) => q.id === targetId);
+      if (!existing) {
+        throw new SoftError(ERROR_CODES.ENTITY_NOT_FOUND, `Unknown dynamic quest '${targetId}'.`);
+      }
+      if (existing.status !== "active") {
+        throw new SoftError(ERROR_CODES.QUEST_NOT_ACTIVE, `Dynamic quest '${targetId}' is already '${existing.status}'.`);
+      }
+      const note = flags.note ? String(flags.note).trim() : null;
+      const resolved = resolveDynamicQuest(save, { questId: targetId, status: targetStatus, note }, lang);
+      save.player.turn_count = (save.player.turn_count ?? 0) + 1;
+      persistSave(activeSlot, save, ["meta", "player", "world", "story_db"]);
+      return buildSuccessEnvelope({
+        activeSlot,
+        lang,
+        hud: buildHud(save, worldData),
+        context: buildContext(save, worldData),
+        data: { action: "quest_resolve", quest: resolved },
+        gmHint: maybeGmHint(save.player, config, { lang }),
+      });
+    }
+
+    const giverNpcId = flags.giver ? String(flags.giver).trim() : null;
+    const title = flags.title ? String(flags.title).trim() : null;
+    const desc = flags.desc
+      ? String(flags.desc).trim()
+      : (flags._stdinText ? String(flags._stdinText).trim() : null);
+    if (!giverNpcId || !title || !desc) {
+      throw new SoftError(
+        ERROR_CODES.INVALID_ARGS,
+        "Missing --giver, --title, or --desc for 'story quest'.",
+        'Use: story quest --giver <npc_id> --title "<title>" --desc "<desc>" [--node <id>] [--silver <0-80>] [--affinity <0-25>]'
+      );
+    }
+    if (!save.world.npcs?.[giverNpcId]) {
+      throw new SoftError(ERROR_CODES.ENTITY_NOT_FOUND, `Unknown giver NPC '${giverNpcId}'.`);
+    }
+    const giverTpl = worldData.npcsById?.[giverNpcId];
+    const questTier = giverTpl?.rumor_scope ?? "local_only";
+    const TIER_CAPS = {
+      local_only: { maxSilver: 10, maxAffinity: 10, allowSkill: false, allowStoryNode: false },
+      jianghu_rumor: { maxSilver: 50, maxAffinity: 20, allowSkill: true, allowStoryNode: true },
+      insider_secret: { maxSilver: 100, maxAffinity: 25, allowSkill: true, allowStoryNode: true },
+    };
+    const tierCap = TIER_CAPS[questTier] || TIER_CAPS.local_only;
+
+    const nodeId = flags.node ? String(flags.node).trim() : null;
+    if (nodeId) {
+      if (!db.nodes[nodeId]) {
+        throw new SoftError(ERROR_CODES.ENTITY_NOT_FOUND, `Unknown story node '${nodeId}'.`);
+      }
+      if (!tierCap.allowStoryNode) {
+        throw new SoftError(
+          ERROR_CODES.SANDBOX_CAP_EXCEEDED,
+          `NPC '${giverNpcId}' (${questTier}) is an ordinary townsperson and cannot issue major Jianghu story-node quests.`
+        );
+      }
+    }
+
+    const rewardSilver = flags.silver !== undefined ? Number(flags.silver) : 0;
+    const rewardAffinity = flags.affinity !== undefined ? Number(flags.affinity) : 5;
+    if (!Number.isInteger(rewardSilver) || rewardSilver < 0 || rewardSilver > tierCap.maxSilver) {
+      throw new SoftError(
+        ERROR_CODES.SANDBOX_CAP_EXCEEDED,
+        `NPC '${giverNpcId}' (${questTier}) dynamic quest --silver must be 0..${tierCap.maxSilver}.`
+      );
+    }
+    if (!Number.isInteger(rewardAffinity) || rewardAffinity < 0 || rewardAffinity > tierCap.maxAffinity) {
+      throw new SoftError(
+        ERROR_CODES.SANDBOX_CAP_EXCEEDED,
+        `NPC '${giverNpcId}' (${questTier}) dynamic quest --affinity must be 0..${tierCap.maxAffinity}.`
+      );
+    }
+
+    const rewardSkill = flags.skill ? String(flags.skill).trim() : null;
+    if (rewardSkill) {
+      const ownSkills = Array.isArray(giverTpl?.teaches_skills) ? giverTpl.teaches_skills : (Array.isArray(giverTpl?.teaches) ? giverTpl.teaches : []);
+      if (!tierCap.allowSkill || !ownSkills.includes(rewardSkill)) {
+        throw new SoftError(
+          ERROR_CODES.SANDBOX_CAP_EXCEEDED,
+          `NPC '${giverNpcId}' (${questTier}) cannot grant skill '${rewardSkill}'. Allowed own skills: ${ownSkills.length ? ownSkills.join(", ") : "(none)"}.`
+        );
+      }
+    }
+
+    const quest = createDynamicQuest(
+      save,
+      { giverNpcId, title, desc, nodeId, rewardSilver, rewardAffinity, rewardSkill, questTier },
+      lang
+    );
+    save.player.turn_count = (save.player.turn_count ?? 0) + 1;
+    persistSave(activeSlot, save, ["meta", "player", "story_db"]);
+    return buildSuccessEnvelope({
+      activeSlot,
+      lang,
+      hud: buildHud(save, worldData),
+      context: buildContext(save, worldData),
+      data: { action: "quest_create", quest },
+      gmHint: maybeGmHint(save.player, config, { lang }),
+    });
+  }
+
+  if (sub === "ending") {
+    if (flags.trajectory !== undefined) {
+      const traj = String(flags.trajectory).trim();
+      if (!AUTONOMOUS_TRAJECTORIES.includes(traj)) {
+        throw new SoftError(
+          ERROR_CODES.INVALID_ARGS,
+          `Invalid world trajectory '${traj}'.`,
+          `Allowed trajectories: ${AUTONOMOUS_TRAJECTORIES.join(", ")}`
+        );
+      }
+      db.world_trajectory = traj;
+      save.player.turn_count = (save.player.turn_count ?? 0) + 1;
+      persistSave(activeSlot, save, ["meta", "player", "story_db"]);
+      return buildSuccessEnvelope({
+        activeSlot,
+        lang,
+        hud: buildHud(save, worldData),
+        context: buildContext(save, worldData),
+        data: { action: "ending_trajectory", world_trajectory: traj },
+        gmHint: maybeGmHint(save.player, config, { lang }),
+      });
+    }
+
+    const endingId = args[1] ? String(args[1]).trim() : null;
+    if (!endingId) {
+      return buildSuccessEnvelope({
+        activeSlot,
+        lang,
+        hud: buildHud(save, worldData),
+        context: buildContext(save, worldData),
+        data: {
+          action: "ending_info",
+          game_ended: Boolean(save.world?.flags?.game_ended),
+          world_trajectory: db.world_trajectory ?? null,
+          world_ending: db.world_ending ?? null,
+          available_endings: Object.keys(WORLD_ENDINGS),
+        },
+      });
+    }
+
+    if (!WORLD_ENDINGS[endingId]) {
+      throw new SoftError(
+        ERROR_CODES.INVALID_ARGS,
+        `Unknown world ending '${endingId}'.`,
+        `Available endings: ${Object.keys(WORLD_ENDINGS).join(", ")}`
+      );
+    }
+    const customSummary = flags.summary
+      ? String(flags.summary).trim()
+      : flags._stdinText
+        ? String(flags._stdinText).trim()
+        : null;
+    const ending = finalizeWorldEnding(save, { endingId, customSummary, lang });
+    save.player.turn_count = (save.player.turn_count ?? 0) + 1;
+    persistSave(activeSlot, save, ["meta", "player", "world", "story_db"]);
+    return buildSuccessEnvelope({
+      activeSlot,
+      lang,
+      hud: buildHud(save, worldData),
+      context: buildContext(save, worldData),
+      events: [
+        {
+          type: EVENT_TYPES.DEMO_CLEARED,
+          world_ending: true,
+          ending_id: ending.id,
+          ending_name: ending.name,
+          detail: ending.summary,
+        },
+      ],
+      data: {
+        action: "ending_triggered",
+        game_ended: true,
+        world_ending: ending,
+      },
+      gmHint: maybeGmHint(save.player, config, { force: true, lang, ended: true }),
+    });
+  }
+
+  throw new SoftError(
+    ERROR_CODES.INVALID_ARGS,
+    `Invalid story subcommand '${sub}'.`,
+    "Use: story <query|advance|record|clue|item|quest|ending>"
+  );
+}

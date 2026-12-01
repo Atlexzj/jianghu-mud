@@ -1,0 +1,2874 @@
+[
+  {
+    "id": "basic_force",
+    "name": {
+      "zh": "基本内功",
+      "en": "Basic Neigong"
+    },
+    "category": "basic",
+    "slot": "force",
+    "base_skill": null,
+    "attr": "con",
+    "tier": 1,
+    "tier_name": {
+      "zh": "一阶·凡俗入门",
+      "en": "Tier 1 · Foundational"
+    },
+    "difficulty": 1,
+    "power_bonus": 0,
+    "requirements": {
+      "min_exp": 0,
+      "min_int": 0,
+      "min_potential": 0
+    },
+    "max_level": 60,
+    "requires_weapon_type": null,
+    "unlocks_exert": null,
+    "perform": null,
+    "desc": {
+      "zh": "调息运气的基础心法，决定内力上限与特殊内功等级上限。",
+      "en": "Foundational Qi circulation art governing Neili cap and special Neigong cap."
+    }
+  },
+  {
+    "id": "basic_sword",
+    "name": {
+      "zh": "基本剑法",
+      "en": "Basic Swordplay"
+    },
+    "category": "basic",
+    "slot": "sword",
+    "base_skill": null,
+    "attr": "str",
+    "tier": 1,
+    "tier_name": {
+      "zh": "一阶·凡俗入门",
+      "en": "Tier 1 · Foundational"
+    },
+    "difficulty": 1,
+    "power_bonus": 0,
+    "requirements": {
+      "min_exp": 0,
+      "min_int": 0,
+      "min_potential": 0
+    },
+    "max_level": 60,
+    "requires_weapon_type": null,
+    "unlocks_exert": null,
+    "perform": null,
+    "desc": {
+      "zh": "劈刺撩抹的基本剑理，制约特殊剑法等级上限。",
+      "en": "Fundamental sword forms capping special swordplay."
+    }
+  },
+  {
+    "id": "basic_dodge",
+    "name": {
+      "zh": "基本轻功",
+      "en": "Basic Qinggong"
+    },
+    "category": "basic",
+    "slot": "dodge",
+    "base_skill": null,
+    "attr": "dex",
+    "tier": 1,
+    "tier_name": {
+      "zh": "一阶·凡俗入门",
+      "en": "Tier 1 · Foundational"
+    },
+    "difficulty": 1,
+    "power_bonus": 0,
+    "requirements": {
+      "min_exp": 0,
+      "min_int": 0,
+      "min_potential": 0
+    },
+    "max_level": 60,
+    "requires_weapon_type": null,
+    "unlocks_exert": null,
+    "perform": null,
+    "desc": {
+      "zh": "腾挪闪避的步法根基，制约特殊轻功等级上限。",
+      "en": "Foundational footwork capping special Qinggong."
+    }
+  },
+  {
+    "id": "tuna_force",
+    "name": {
+      "zh": "基础吐纳诀",
+      "en": "Basic Tuna Breathing Art"
+    },
+    "category": "special",
+    "slot": "force",
+    "base_skill": "basic_force",
+    "attr": "con",
+    "tier": 1,
+    "tier_name": {
+      "zh": "一阶·凡俗入门",
+      "en": "Tier 1 · Foundational"
+    },
+    "difficulty": 1,
+    "power_bonus": 0,
+    "requirements": {
+      "min_exp": 0,
+      "min_int": 0,
+      "min_potential": 0
+    },
+    "max_level": 60,
+    "requires_weapon_type": null,
+    "unlocks_exert": "recover",
+    "perform": null,
+    "desc": {
+      "zh": "振远武馆入门内功，激发后可运功疗伤 exert recover。",
+      "en": "Starter Neigong unlocking exert recover."
+    }
+  },
+  {
+    "id": "qingyun_sword",
+    "name": {
+      "zh": "青云剑法",
+      "en": "Azure Cloud Swordplay"
+    },
+    "category": "special",
+    "slot": "sword",
+    "base_skill": "basic_sword",
+    "attr": "str",
+    "tier": 1,
+    "tier_name": {
+      "zh": "一阶·凡俗入门",
+      "en": "Tier 1 · Foundational"
+    },
+    "difficulty": 1,
+    "power_bonus": 0,
+    "requirements": {
+      "min_exp": 0,
+      "min_int": 0,
+      "min_potential": 0
+    },
+    "max_level": 60,
+    "requires_weapon_type": "sword",
+    "unlocks_exert": null,
+    "perform": {
+      "id": "qingyun",
+      "name": {
+        "zh": "云开雾散",
+        "en": "Parting Clouds"
+      },
+      "unlock_level": 15,
+      "neili_cost": 25,
+      "dmg_multiplier": 1.8,
+      "busy_rounds": 1
+    },
+    "desc": {
+      "zh": "振远武馆入门剑法；15 级解锁绝招「云开雾散」（1.8 倍伤，1 招 busy）。",
+      "en": "Starter swordplay; lv15 Parting Clouds (1.8x, 1 busy)."
+    }
+  },
+  {
+    "id": "caoshangfei_dodge",
+    "name": {
+      "zh": "草上飞",
+      "en": "Skimming the Grass"
+    },
+    "category": "special",
+    "slot": "dodge",
+    "base_skill": "basic_dodge",
+    "attr": "dex",
+    "tier": 1,
+    "tier_name": {
+      "zh": "一阶·凡俗入门",
+      "en": "Tier 1 · Foundational"
+    },
+    "difficulty": 1,
+    "power_bonus": 0,
+    "requirements": {
+      "min_exp": 0,
+      "min_int": 0,
+      "min_potential": 0
+    },
+    "max_level": 60,
+    "requires_weapon_type": null,
+    "unlocks_exert": null,
+    "perform": null,
+    "desc": {
+      "zh": "江湖入门轻功身法，提升基础闪避与逃跑率。",
+      "en": "Starter Qinggong improving evasion and fleeing."
+    }
+  },
+  {
+    "id": "songfeng_sword",
+    "name": {
+      "zh": "松风剑法",
+      "en": "Pine Wind Swordplay"
+    },
+    "category": "special",
+    "slot": "sword",
+    "base_skill": "basic_sword",
+    "attr": "dex",
+    "tier": 2,
+    "tier_name": {
+      "zh": "二阶·名门正宗",
+      "en": "Tier 2 · Orthodox Sect"
+    },
+    "difficulty": 1.3,
+    "power_bonus": 3,
+    "requirements": {
+      "min_exp": 60,
+      "min_int": 16,
+      "min_potential": 30
+    },
+    "max_level": 60,
+    "requires_weapon_type": "sword",
+    "unlocks_exert": null,
+    "perform": {
+      "id": "songfeng",
+      "name": {
+        "zh": "风卷残松",
+        "en": "Wind-Swept Pines"
+      },
+      "unlock_level": 15,
+      "neili_cost": 25,
+      "dmg_multiplier": 1.85,
+      "busy_rounds": 1
+    },
+    "desc": {
+      "zh": "青城派余沧海成名剑法，剑势如松涛疾风；15 级解锁「风卷残松」（1.85 倍伤）。",
+      "en": "Qingcheng Sect's signature swordplay; lv15 Wind-Swept Pines (1.85x)."
+    }
+  },
+  {
+    "id": "hengshan_wanfa_sword",
+    "name": {
+      "zh": "恒山万花剑法",
+      "en": "Hengshan Myriad Flower Swordplay"
+    },
+    "category": "special",
+    "slot": "sword",
+    "base_skill": "basic_sword",
+    "attr": "dex",
+    "tier": 2,
+    "tier_name": {
+      "zh": "二阶·名门正宗",
+      "en": "Tier 2 · Orthodox Sect"
+    },
+    "difficulty": 1.3,
+    "power_bonus": 3,
+    "requirements": {
+      "min_exp": 60,
+      "min_int": 16,
+      "min_potential": 30
+    },
+    "max_level": 60,
+    "requires_weapon_type": "sword",
+    "unlocks_exert": null,
+    "perform": {
+      "id": "wanfa",
+      "name": {
+        "zh": "绵里藏针",
+        "en": "Needle in Cotton"
+      },
+      "unlock_level": 15,
+      "neili_cost": 24,
+      "dmg_multiplier": 1.85,
+      "busy_rounds": 1
+    },
+    "desc": {
+      "zh": "恒山派严谨绵密的守御剑法，仪琳所习；15 级解锁「绵里藏针」（1.85 倍伤）。",
+      "en": "Hengshan Nunnery's tight defensive swordplay; lv15 Needle in Cotton (1.85x)."
+    }
+  },
+  {
+    "id": "kuangfeng_saber",
+    "name": {
+      "zh": "狂风快刀",
+      "en": "Gale-Wind Fast Blade"
+    },
+    "category": "special",
+    "slot": "sword",
+    "base_skill": "basic_sword",
+    "attr": "dex",
+    "tier": 2,
+    "tier_name": {
+      "zh": "二阶·名门正宗",
+      "en": "Tier 2 · Orthodox Sect"
+    },
+    "difficulty": 1.3,
+    "power_bonus": 3,
+    "requirements": {
+      "min_exp": 60,
+      "min_int": 16,
+      "min_potential": 30
+    },
+    "max_level": 60,
+    "requires_weapon_type": "sword",
+    "unlocks_exert": null,
+    "perform": {
+      "id": "kuangfeng",
+      "name": {
+        "zh": "百招连斩",
+        "en": "Gale Flurry"
+      },
+      "unlock_level": 15,
+      "neili_cost": 25,
+      "dmg_multiplier": 1.9,
+      "busy_rounds": 1
+    },
+    "desc": {
+      "zh": "万里独行田伯光成名快刀，招式迅疾如风；15 级解锁「百招连斩」（1.9 倍伤）。",
+      "en": "Tian Boguang's blindingly fast blade art; lv15 Gale Flurry (1.9x)."
+    }
+  },
+  {
+    "id": "hengshan_wushen_sword",
+    "name": {
+      "zh": "衡山五神剑",
+      "en": "Mount Heng Five-Deity Sword"
+    },
+    "category": "special",
+    "slot": "sword",
+    "base_skill": "basic_sword",
+    "attr": "int",
+    "tier": 3,
+    "tier_name": {
+      "zh": "三阶·一流绝学",
+      "en": "Tier 3 · First-Rate Art"
+    },
+    "difficulty": 1.7,
+    "power_bonus": 7,
+    "requirements": {
+      "min_exp": 150,
+      "min_int": 18,
+      "min_potential": 60
+    },
+    "max_level": 60,
+    "requires_weapon_type": "sword",
+    "unlocks_exert": null,
+    "perform": {
+      "id": "luoyan",
+      "name": {
+        "zh": "一剑落九雁",
+        "en": "Falling Wild Geese"
+      },
+      "unlock_level": 15,
+      "neili_cost": 25,
+      "dmg_multiplier": 2.05,
+      "busy_rounds": 1
+    },
+    "desc": {
+      "zh": "衡山派失传最高剑道绝学，刘正风所授；15 级解锁「一剑落九雁」（2.05 倍伤）。",
+      "en": "Mount Heng's supreme lost swordplay taught by Liu Zhengfeng; lv15 Falling Wild Geese (2.05x)."
+    }
+  },
+  {
+    "id": "huashan_sword",
+    "name": {
+      "zh": "华山剑法",
+      "en": "Mount Hua Swordplay"
+    },
+    "category": "special",
+    "slot": "sword",
+    "base_skill": "basic_sword",
+    "attr": "str",
+    "tier": 2,
+    "tier_name": {
+      "zh": "二阶·名门正宗",
+      "en": "Tier 2 · Orthodox Sect"
+    },
+    "difficulty": 1.3,
+    "power_bonus": 3,
+    "requirements": {
+      "min_exp": 60,
+      "min_int": 16,
+      "min_potential": 30
+    },
+    "max_level": 60,
+    "requires_weapon_type": "sword",
+    "unlocks_exert": null,
+    "perform": {
+      "id": "huashan_phoenix",
+      "name": {
+        "zh": "有凤来仪",
+        "en": "Phoenix Arrival"
+      },
+      "unlock_level": 15,
+      "neili_cost": 25,
+      "dmg_multiplier": 1.9,
+      "busy_rounds": 1
+    },
+    "desc": {
+      "zh": "华山派正宗剑法，奇险凌厉，岳不群所授；15 级解锁「有凤来仪」（1.9 倍伤）。",
+      "en": "Orthodox Mount Hua swordplay; lv15 Phoenix Arrival (1.9x)."
+    }
+  },
+  {
+    "id": "tianxing_dodge",
+    "name": {
+      "zh": "万里独行步",
+      "en": "Lone Traveler Footwork"
+    },
+    "category": "special",
+    "slot": "dodge",
+    "base_skill": "basic_dodge",
+    "attr": "dex",
+    "tier": 2,
+    "tier_name": {
+      "zh": "二阶·名门正宗",
+      "en": "Tier 2 · Orthodox Sect"
+    },
+    "difficulty": 1.3,
+    "power_bonus": 3,
+    "requirements": {
+      "min_exp": 60,
+      "min_int": 16,
+      "min_potential": 30
+    },
+    "max_level": 60,
+    "requires_weapon_type": null,
+    "unlocks_exert": null,
+    "perform": null,
+    "desc": {
+      "zh": "田伯光纵横江湖的轻功绝技，步法迅捷飘忽。",
+      "en": "Tian Boguang's swift evasion footwork."
+    }
+  },
+  {
+    "id": "zixia_force",
+    "name": {
+      "zh": "紫霞神功",
+      "en": "Violet Mist Divine Art"
+    },
+    "category": "special",
+    "slot": "force",
+    "base_skill": "basic_force",
+    "attr": "con",
+    "tier": 3,
+    "tier_name": {
+      "zh": "三阶·一流绝学",
+      "en": "Tier 3 · First-Rate Art"
+    },
+    "difficulty": 1.7,
+    "power_bonus": 7,
+    "requirements": {
+      "min_exp": 150,
+      "min_int": 18,
+      "min_potential": 60
+    },
+    "max_level": 60,
+    "requires_weapon_type": null,
+    "unlocks_exert": "recover",
+    "perform": null,
+    "desc": {
+      "zh": "华山派镇派内功，真气绵长浑厚，激发后大幅强化打坐与运功疗伤。",
+      "en": "Mount Hua's premier Neigong; greatly boosts Neili and exert recover."
+    }
+  },
+  {
+    "id": "hanbing_force",
+    "name": {
+      "zh": "寒冰真气",
+      "en": "Frost Qi Divine Art"
+    },
+    "category": "special",
+    "slot": "force",
+    "base_skill": "basic_force",
+    "attr": "con",
+    "tier": 3,
+    "tier_name": {
+      "zh": "三阶·一流绝学",
+      "en": "Tier 3 · First-Rate Art"
+    },
+    "difficulty": 1.7,
+    "power_bonus": 7,
+    "requirements": {
+      "min_exp": 150,
+      "min_int": 18,
+      "min_potential": 60
+    },
+    "max_level": 60,
+    "requires_weapon_type": null,
+    "unlocks_exert": "recover",
+    "perform": null,
+    "desc": {
+      "zh": "嵩山派左冷禅至阴至寒内功，劲力透骨。",
+      "en": "Zuo Lengchan's freezing Frost Qi Neigong."
+    }
+  },
+  {
+    "id": "dasongyang_palm",
+    "name": {
+      "zh": "大嵩阳神掌",
+      "en": "Great Songyang Palm"
+    },
+    "category": "special",
+    "slot": "sword",
+    "base_skill": "basic_sword",
+    "attr": "str",
+    "tier": 3,
+    "tier_name": {
+      "zh": "三阶·一流绝学",
+      "en": "Tier 3 · First-Rate Art"
+    },
+    "difficulty": 1.7,
+    "power_bonus": 7,
+    "requirements": {
+      "min_exp": 150,
+      "min_int": 18,
+      "min_potential": 60
+    },
+    "max_level": 60,
+    "requires_weapon_type": "sword",
+    "unlocks_exert": null,
+    "perform": {
+      "id": "songyang",
+      "name": {
+        "zh": "嵩阳破岳",
+        "en": "Peak-Shattering Palm"
+      },
+      "unlock_level": 15,
+      "neili_cost": 26,
+      "dmg_multiplier": 2,
+      "busy_rounds": 1
+    },
+    "desc": {
+      "zh": "嵩山派刚猛绝伦的掌剑合击绝技，费彬成名技；15 级解锁「嵩阳破岳」（2.0 倍伤）。",
+      "en": "Fei Bin's fierce Songshan art; lv15 Peak-Shattering Palm (2.0x)."
+    }
+  },
+  {
+    "id": "qixian_sword",
+    "name": {
+      "zh": "七弦无形剑",
+      "en": "Seven-String Invisible Sword"
+    },
+    "category": "special",
+    "slot": "sword",
+    "base_skill": "basic_sword",
+    "attr": "int",
+    "tier": 3,
+    "tier_name": {
+      "zh": "三阶·一流绝学",
+      "en": "Tier 3 · First-Rate Art"
+    },
+    "difficulty": 1.7,
+    "power_bonus": 7,
+    "requirements": {
+      "min_exp": 150,
+      "min_int": 18,
+      "min_potential": 60
+    },
+    "max_level": 60,
+    "requires_weapon_type": "sword",
+    "unlocks_exert": null,
+    "perform": {
+      "id": "qixian",
+      "name": {
+        "zh": "广陵绝响",
+        "en": "Guangling Resonance"
+      },
+      "unlock_level": 15,
+      "neili_cost": 28,
+      "dmg_multiplier": 2.05,
+      "busy_rounds": 1
+    },
+    "desc": {
+      "zh": "梅庄黄钟公以琴音御剑气的奇门绝学；15 级解锁「广陵绝响」（2.05 倍伤）。",
+      "en": "Huangzhonggong's acoustic sword-Qi art; lv15 Guangling Resonance (2.05x)."
+    }
+  },
+  {
+    "id": "songshan_sword",
+    "name": {
+      "zh": "嵩山剑法",
+      "en": "Mount Song Swordplay"
+    },
+    "category": "special",
+    "slot": "sword",
+    "base_skill": "basic_sword",
+    "attr": "str",
+    "tier": 3,
+    "tier_name": {
+      "zh": "三阶·一流绝学",
+      "en": "Tier 3 · First-Rate Art"
+    },
+    "difficulty": 1.7,
+    "power_bonus": 7,
+    "requirements": {
+      "min_exp": 150,
+      "min_int": 18,
+      "min_potential": 60
+    },
+    "max_level": 60,
+    "requires_weapon_type": "sword",
+    "unlocks_exert": null,
+    "perform": {
+      "id": "songshan_sw",
+      "name": {
+        "zh": "大阴阳剑",
+        "en": "Great Yin-Yang Sword"
+      },
+      "unlock_level": 15,
+      "neili_cost": 28,
+      "dmg_multiplier": 2.05,
+      "busy_rounds": 1
+    },
+    "desc": {
+      "zh": "左冷禅大开大阖、森严磅礴的十七路嵩山剑法；15 级解锁「大阴阳剑」（2.05 倍伤）。",
+      "en": "Zuo Lengchan's majestic 17-form Songshan swordplay; lv15 Great Yin-Yang (2.05x)."
+    }
+  },
+  {
+    "id": "taishan_shiba_sword",
+    "name": {
+      "zh": "五岳石壁剑法",
+      "en": "Five-Mountains Cave Swordplay"
+    },
+    "category": "special",
+    "slot": "sword",
+    "base_skill": "basic_sword",
+    "attr": "int",
+    "tier": 3,
+    "tier_name": {
+      "zh": "三阶·一流绝学",
+      "en": "Tier 3 · First-Rate Art"
+    },
+    "difficulty": 1.7,
+    "power_bonus": 7,
+    "requirements": {
+      "min_exp": 150,
+      "min_int": 18,
+      "min_potential": 60
+    },
+    "max_level": 60,
+    "requires_weapon_type": "sword",
+    "unlocks_exert": null,
+    "perform": {
+      "id": "wuyue",
+      "name": {
+        "zh": "五岳归宗",
+        "en": "Five-Peaks Convergence"
+      },
+      "unlock_level": 15,
+      "neili_cost": 28,
+      "dmg_multiplier": 2.05,
+      "busy_rounds": 1
+    },
+    "desc": {
+      "zh": "华山思过崖秘洞石壁所刻五岳诸派（含泰山十八盘等）精粹与破招剑理；15 级解锁「五岳归宗」（2.05 倍伤）。",
+      "en": "Synthesized Five-Mountains forms & counters carved on Repentance Cliff; lv15 Five-Peaks Convergence (2.05x)."
+    }
+  },
+  {
+    "id": "taxue_dodge",
+    "name": {
+      "zh": "踏雪无痕",
+      "en": "Snow-Treading Steps"
+    },
+    "category": "special",
+    "slot": "dodge",
+    "base_skill": "basic_dodge",
+    "attr": "dex",
+    "tier": 3,
+    "tier_name": {
+      "zh": "三阶·一流绝学",
+      "en": "Tier 3 · First-Rate Art"
+    },
+    "difficulty": 1.7,
+    "power_bonus": 7,
+    "requirements": {
+      "min_exp": 150,
+      "min_int": 18,
+      "min_potential": 60
+    },
+    "max_level": 60,
+    "requires_weapon_type": null,
+    "unlocks_exert": null,
+    "perform": null,
+    "desc": {
+      "zh": "江湖一流轻功身法，步履飘逸无声，大幅提高高阶闪避。",
+      "en": "First-rate Jianghu Qinggong granting crisp evasion."
+    }
+  },
+  {
+    "id": "xixing_force",
+    "name": {
+      "zh": "吸星大法",
+      "en": "Star-Absorbing Art"
+    },
+    "category": "special",
+    "slot": "force",
+    "base_skill": "basic_force",
+    "attr": "con",
+    "tier": 4,
+    "tier_name": {
+      "zh": "四阶·宗师神功",
+      "en": "Tier 4 · Grandmaster Art"
+    },
+    "difficulty": 2.3,
+    "power_bonus": 12,
+    "requirements": {
+      "min_exp": 300,
+      "min_int": 20,
+      "min_potential": 100
+    },
+    "max_level": 60,
+    "requires_weapon_type": null,
+    "unlocks_exert": "recover",
+    "perform": null,
+    "desc": {
+      "zh": "任我行威震天下的魔教奇功，内力霸道无匹，激发后极大提升内功修为。",
+      "en": "Ren Woxing's feared grandmaster Neigong."
+    }
+  },
+  {
+    "id": "yijin_force",
+    "name": {
+      "zh": "易筋经",
+      "en": "Tendon Changing Classic (Yijinjing)"
+    },
+    "category": "special",
+    "slot": "force",
+    "base_skill": "basic_force",
+    "attr": "con",
+    "tier": 4,
+    "tier_name": {
+      "zh": "四阶·宗师神功",
+      "en": "Tier 4 · Grandmaster Art"
+    },
+    "difficulty": 2.3,
+    "power_bonus": 12,
+    "requirements": {
+      "min_exp": 300,
+      "min_int": 20,
+      "min_potential": 100
+    },
+    "max_level": 60,
+    "requires_weapon_type": null,
+    "unlocks_exert": "recover",
+    "perform": null,
+    "desc": {
+      "zh": "少林寺无上禅门绝学，方证大师所授，洗髓易筋、化解异种真气。",
+      "en": "Shaolin's supreme orthodox Neigong taught by Abbot Fangzheng."
+    }
+  },
+  {
+    "id": "bixie_sword",
+    "name": {
+      "zh": "辟邪剑法",
+      "en": "Bixie Swordplay"
+    },
+    "category": "special",
+    "slot": "sword",
+    "base_skill": "basic_sword",
+    "attr": "dex",
+    "tier": 4,
+    "tier_name": {
+      "zh": "四阶·宗师神功",
+      "en": "Tier 4 · Grandmaster Art"
+    },
+    "difficulty": 2.3,
+    "power_bonus": 12,
+    "requirements": {
+      "min_exp": 300,
+      "min_int": 20,
+      "min_potential": 100
+    },
+    "max_level": 60,
+    "requires_weapon_type": "sword",
+    "unlocks_exert": null,
+    "perform": {
+      "id": "bixie_meteor",
+      "name": {
+        "zh": "流星飞堕",
+        "en": "Falling Meteor"
+      },
+      "unlock_level": 12,
+      "neili_cost": 24,
+      "dmg_multiplier": 2.25,
+      "busy_rounds": 2
+    },
+    "desc": {
+      "zh": "源自《葵花宝典》的林家向阳巷绝学，身剑合一快若鬼魅；12 级解锁「流星飞堕」（2.25 倍伤，2 招 busy）。",
+      "en": "Phantom-speed sword art from Xiangyang Lane; lv12 Falling Meteor (2.25x, 2 busy)."
+    }
+  },
+  {
+    "id": "dugu_nine_swords",
+    "name": {
+      "zh": "独孤九剑",
+      "en": "Dugu Nine Swords"
+    },
+    "category": "special",
+    "slot": "sword",
+    "base_skill": "basic_sword",
+    "attr": "int",
+    "tier": 4,
+    "tier_name": {
+      "zh": "四阶·宗师神功",
+      "en": "Tier 4 · Grandmaster Art"
+    },
+    "difficulty": 2.3,
+    "power_bonus": 12,
+    "requirements": {
+      "min_exp": 300,
+      "min_int": 20,
+      "min_potential": 100
+    },
+    "max_level": 60,
+    "requires_weapon_type": "sword",
+    "unlocks_exert": null,
+    "perform": {
+      "id": "po_jian_shi",
+      "name": {
+        "zh": "破剑式",
+        "en": "Sword-Breaking Form"
+      },
+      "unlock_level": 10,
+      "neili_cost": 20,
+      "dmg_multiplier": 2.3,
+      "busy_rounds": 2
+    },
+    "desc": {
+      "zh": "剑魔独孤求败绝学，风清扬于思过崖所授，无招胜有招；10 级解锁「破剑式」（2.3 倍伤，2 招 busy）。",
+      "en": "Dugu Qiubai's supreme sword art taught by Feng Qingyang; lv10 Sword-Breaking Form (2.3x, 2 busy)."
+    }
+  },
+  {
+    "id": "tianmo_dodge",
+    "name": {
+      "zh": "天魔幻影步",
+      "en": "Heavenly Demon Phantom Steps"
+    },
+    "category": "special",
+    "slot": "dodge",
+    "base_skill": "basic_dodge",
+    "attr": "dex",
+    "tier": 4,
+    "tier_name": {
+      "zh": "四阶·宗师神功",
+      "en": "Tier 4 · Grandmaster Art"
+    },
+    "difficulty": 2.3,
+    "power_bonus": 12,
+    "requirements": {
+      "min_exp": 300,
+      "min_int": 20,
+      "min_potential": 100
+    },
+    "max_level": 60,
+    "requires_weapon_type": null,
+    "unlocks_exert": null,
+    "perform": null,
+    "desc": {
+      "zh": "日月神教宗师级轻功身法，残影重重令敌难辨真身。",
+      "en": "Sun Moon Cult grandmaster Qinggong leaving phantom afterimages."
+    }
+  },
+  {
+    "id": "kuihua_force",
+    "name": {
+      "zh": "葵花宝典·内篇",
+      "en": "Sunflower Manual · Inner Qi"
+    },
+    "category": "special",
+    "slot": "force",
+    "base_skill": "basic_force",
+    "attr": "con",
+    "tier": 5,
+    "tier_name": {
+      "zh": "五阶·超凡绝世",
+      "en": "Tier 5 · Mythic Supreme"
+    },
+    "difficulty": 3,
+    "power_bonus": 18,
+    "requirements": {
+      "min_exp": 600,
+      "min_int": 22,
+      "min_potential": 180
+    },
+    "max_level": 60,
+    "requires_weapon_type": null,
+    "unlocks_exert": "recover",
+    "perform": null,
+    "desc": {
+      "zh": "源自皇城深宫的绝世奇功残篇，内息疾如电光火石。",
+      "en": "Mythic palace Neigong remnant of blinding velocity."
+    }
+  },
+  {
+    "id": "kuihua_needle",
+    "name": {
+      "zh": "葵花宝典·绣花针法",
+      "en": "Sunflower Manual · Needle Art"
+    },
+    "category": "special",
+    "slot": "sword",
+    "base_skill": "basic_sword",
+    "attr": "dex",
+    "tier": 5,
+    "tier_name": {
+      "zh": "五阶·超凡绝世",
+      "en": "Tier 5 · Mythic Supreme"
+    },
+    "difficulty": 3,
+    "power_bonus": 18,
+    "requirements": {
+      "min_exp": 600,
+      "min_int": 22,
+      "min_potential": 180
+    },
+    "max_level": 60,
+    "requires_weapon_type": "sword",
+    "unlocks_exert": null,
+    "perform": {
+      "id": "kuihua_pierce",
+      "name": {
+        "zh": "红影穿心",
+        "en": "Crimson Piercer"
+      },
+      "unlock_level": 10,
+      "neili_cost": 25,
+      "dmg_multiplier": 2.5,
+      "busy_rounds": 2
+    },
+    "desc": {
+      "zh": "东方不败威震黑木崖的天下第一绝技；10 级解锁「红影穿心」（2.5 倍伤，2 招 busy）。",
+      "en": "Dongfang Bubai's peerless needle art; lv10 Crimson Piercer (2.5x, 2 busy)."
+    }
+  },
+  {
+    "id": "kuihua_dodge",
+    "name": {
+      "zh": "葵花鬼魅身法",
+      "en": "Sunflower Phantom Qinggong"
+    },
+    "category": "special",
+    "slot": "dodge",
+    "base_skill": "basic_dodge",
+    "attr": "dex",
+    "tier": 5,
+    "tier_name": {
+      "zh": "五阶·超凡绝世",
+      "en": "Tier 5 · Mythic Supreme"
+    },
+    "difficulty": 3,
+    "power_bonus": 18,
+    "requirements": {
+      "min_exp": 600,
+      "min_int": 22,
+      "min_potential": 180
+    },
+    "max_level": 60,
+    "requires_weapon_type": null,
+    "unlocks_exert": null,
+    "perform": null,
+    "desc": {
+      "zh": "天下第一身法，动如鬼魅，四绝顶高手合围犹难沾衣。",
+      "en": "The fastest Qinggong under heaven, defying four grandmasters at once."
+    }
+  },
+  {
+    "id": "jiuyin_kuihua",
+    "name": {
+      "zh": "深宫先天真经",
+      "en": "Imperial Primordial Sutra (Huang Shang)"
+    },
+    "category": "special",
+    "slot": "force",
+    "base_skill": "basic_force",
+    "attr": "int",
+    "tier": 5,
+    "tier_name": {
+      "zh": "五阶·超凡绝世",
+      "en": "Tier 5 · Mythic Supreme"
+    },
+    "difficulty": 3,
+    "power_bonus": 18,
+    "requirements": {
+      "min_exp": 600,
+      "min_int": 22,
+      "min_potential": 180
+    },
+    "max_level": 60,
+    "requires_weapon_type": null,
+    "unlocks_exert": "recover",
+    "perform": null,
+    "desc": {
+      "zh": "击败活了数百年的《葵花宝典》创始人黄裳后领悟的半仙真经全本，融贯正魔至理。",
+      "en": "Huang Shang's complete centuries-old demi-immortal sutra uniting orthodox and demonic Qi."
+    }
+  },
+  {
+    "id": "nanquan_force",
+    "name": {
+      "zh": "南派桩功",
+      "en": "Southern Stance Neigong"
+    },
+    "category": "special",
+    "slot": "force",
+    "base_skill": "basic_force",
+    "attr": "con",
+    "tier": 1,
+    "tier_name": {
+      "zh": "一阶·凡俗入门",
+      "en": "Tier 1 · Foundational"
+    },
+    "difficulty": 1,
+    "power_bonus": 0,
+    "requirements": {
+      "min_exp": 0,
+      "min_int": 0,
+      "min_potential": 0
+    },
+    "max_level": 60,
+    "requires_weapon_type": null,
+    "unlocks_exert": "recover",
+    "perform": null,
+    "desc": {
+      "zh": "福州闽南威远武馆入门内功，稳扎下盘、调息疗伤。",
+      "en": "Foundational stance neigong taught at Fuzhou's Weiyuan Martial Hall."
+    }
+  },
+  {
+    "id": "fuzhou_saber",
+    "name": {
+      "zh": "闽南短刀法",
+      "en": "Minnan Short-Blade Art"
+    },
+    "category": "special",
+    "slot": "sword",
+    "base_skill": "basic_sword",
+    "attr": "str",
+    "tier": 1,
+    "tier_name": {
+      "zh": "一阶·凡俗入门",
+      "en": "Tier 1 · Foundational"
+    },
+    "difficulty": 1,
+    "power_bonus": 0,
+    "requirements": {
+      "min_exp": 0,
+      "min_int": 0,
+      "min_potential": 0
+    },
+    "max_level": 60,
+    "requires_weapon_type": "saber",
+    "unlocks_exert": null,
+    "perform": {
+      "id": "fuzhou_slash",
+      "name": {
+        "zh": "滚浪劈风",
+        "en": "Wave-Cleaving Slash"
+      },
+      "unlock_level": 15,
+      "neili_cost": 25,
+      "dmg_multiplier": 1.8,
+      "busy_rounds": 1
+    },
+    "desc": {
+      "zh": "福州武馆入门短刀法，短促刚猛；15 级解锁「滚浪劈风」（1.8 倍伤）。",
+      "en": "Starter short-blade art from Fuzhou Martial Hall; lv15 Wave-Cleaving Slash (1.8x)."
+    }
+  },
+  {
+    "id": "bagua_steps",
+    "name": {
+      "zh": "游身八卦步",
+      "en": "Eight-Trigram Steps"
+    },
+    "category": "special",
+    "slot": "dodge",
+    "base_skill": "basic_dodge",
+    "attr": "dex",
+    "tier": 1,
+    "tier_name": {
+      "zh": "一阶·凡俗入门",
+      "en": "Tier 1 · Foundational"
+    },
+    "difficulty": 1,
+    "power_bonus": 0,
+    "requirements": {
+      "min_exp": 0,
+      "min_int": 0,
+      "min_potential": 0
+    },
+    "max_level": 60,
+    "requires_weapon_type": null,
+    "unlocks_exert": null,
+    "perform": null,
+    "desc": {
+      "zh": "福州武馆入门轻功，绕步走圆、灵巧避锋。",
+      "en": "Foundational circular footwork taught at Fuzhou Martial Hall."
+    }
+  },
+  {
+    "id": "yangsheng_force",
+    "name": {
+      "zh": "衡岳吐纳功",
+      "en": "Hengyue Breathing Art"
+    },
+    "category": "special",
+    "slot": "force",
+    "base_skill": "basic_force",
+    "attr": "con",
+    "tier": 1,
+    "tier_name": {
+      "zh": "一阶·凡俗入门",
+      "en": "Tier 1 · Foundational"
+    },
+    "difficulty": 1,
+    "power_bonus": 0,
+    "requirements": {
+      "min_exp": 0,
+      "min_int": 0,
+      "min_potential": 0
+    },
+    "max_level": 60,
+    "requires_weapon_type": null,
+    "unlocks_exert": "recover",
+    "perform": null,
+    "desc": {
+      "zh": "衡阳湘南忠义武馆入门内功，平和绵长、固本培元。",
+      "en": "Foundational breathing art taught at Hengyang's Zhongyi Martial Hall."
+    }
+  },
+  {
+    "id": "liuyun_sword",
+    "name": {
+      "zh": "流云十三剑",
+      "en": "Flowing Cloud Swordplay"
+    },
+    "category": "special",
+    "slot": "sword",
+    "base_skill": "basic_sword",
+    "attr": "str",
+    "tier": 1,
+    "tier_name": {
+      "zh": "一阶·凡俗入门",
+      "en": "Tier 1 · Foundational"
+    },
+    "difficulty": 1,
+    "power_bonus": 0,
+    "requirements": {
+      "min_exp": 0,
+      "min_int": 0,
+      "min_potential": 0
+    },
+    "max_level": 60,
+    "requires_weapon_type": "sword",
+    "unlocks_exert": null,
+    "perform": {
+      "id": "liuyun_pierce",
+      "name": {
+        "zh": "拨云见日",
+        "en": "Parting Mist"
+      },
+      "unlock_level": 15,
+      "neili_cost": 25,
+      "dmg_multiplier": 1.8,
+      "busy_rounds": 1
+    },
+    "desc": {
+      "zh": "衡阳武馆入门剑法，轻灵流转；15 级解锁「拨云见日」（1.8 倍伤）。",
+      "en": "Starter swordplay from Hengyang Martial Hall; lv15 Parting Mist (1.8x)."
+    }
+  },
+  {
+    "id": "yanzifei_dodge",
+    "name": {
+      "zh": "燕子穿林步",
+      "en": "Swallow-Through-Woods Steps"
+    },
+    "category": "special",
+    "slot": "dodge",
+    "base_skill": "basic_dodge",
+    "attr": "dex",
+    "tier": 1,
+    "tier_name": {
+      "zh": "一阶·凡俗入门",
+      "en": "Tier 1 · Foundational"
+    },
+    "difficulty": 1,
+    "power_bonus": 0,
+    "requirements": {
+      "min_exp": 0,
+      "min_int": 0,
+      "min_potential": 0
+    },
+    "max_level": 60,
+    "requires_weapon_type": null,
+    "unlocks_exert": null,
+    "perform": null,
+    "desc": {
+      "zh": "衡阳武馆入门轻功，身法轻捷如归燕穿林。",
+      "en": "Foundational agile footwork taught at Hengyang Martial Hall."
+    }
+  },
+  {
+    "id": "heluo_force",
+    "name": {
+      "zh": "河洛混元功",
+      "en": "Heluo Primordial Qi"
+    },
+    "category": "special",
+    "slot": "force",
+    "base_skill": "basic_force",
+    "attr": "con",
+    "tier": 1,
+    "tier_name": {
+      "zh": "一阶·凡俗入门",
+      "en": "Tier 1 · Foundational"
+    },
+    "difficulty": 1,
+    "power_bonus": 0,
+    "requirements": {
+      "min_exp": 0,
+      "min_int": 0,
+      "min_potential": 0
+    },
+    "max_level": 60,
+    "requires_weapon_type": null,
+    "unlocks_exert": "recover",
+    "perform": null,
+    "desc": {
+      "zh": "洛阳河洛金刀武馆入门内功，气沉丹田、厚重稳健。",
+      "en": "Foundational inner art taught at Luoyang's Heluo Martial Hall."
+    }
+  },
+  {
+    "id": "jindao_saber",
+    "name": {
+      "zh": "中州金刀法",
+      "en": "Central Plains Golden Blade"
+    },
+    "category": "special",
+    "slot": "sword",
+    "base_skill": "basic_sword",
+    "attr": "str",
+    "tier": 1,
+    "tier_name": {
+      "zh": "一阶·凡俗入门",
+      "en": "Tier 1 · Foundational"
+    },
+    "difficulty": 1,
+    "power_bonus": 0,
+    "requirements": {
+      "min_exp": 0,
+      "min_int": 0,
+      "min_potential": 0
+    },
+    "max_level": 60,
+    "requires_weapon_type": "saber",
+    "unlocks_exert": null,
+    "perform": {
+      "id": "jindao_cleave",
+      "name": {
+        "zh": "金刀断水",
+        "en": "Golden River Cleave"
+      },
+      "unlock_level": 15,
+      "neili_cost": 25,
+      "dmg_multiplier": 1.8,
+      "busy_rounds": 1
+    },
+    "desc": {
+      "zh": "洛阳武馆入门刀法，大开大合；15 级解锁「金刀断水」（1.8 倍伤）。",
+      "en": "Starter blade art from Luoyang Martial Hall; lv15 Golden River Cleave (1.8x)."
+    }
+  },
+  {
+    "id": "tashui_dodge",
+    "name": {
+      "zh": "踏水无声步",
+      "en": "Silent Water-Treading Steps"
+    },
+    "category": "special",
+    "slot": "dodge",
+    "base_skill": "basic_dodge",
+    "attr": "dex",
+    "tier": 1,
+    "tier_name": {
+      "zh": "一阶·凡俗入门",
+      "en": "Tier 1 · Foundational"
+    },
+    "difficulty": 1,
+    "power_bonus": 0,
+    "requirements": {
+      "min_exp": 0,
+      "min_int": 0,
+      "min_potential": 0
+    },
+    "max_level": 60,
+    "requires_weapon_type": null,
+    "unlocks_exert": null,
+    "perform": null,
+    "desc": {
+      "zh": "洛阳武馆入门轻功，落地无声、步法沉稳。",
+      "en": "Foundational silent footwork taught at Luoyang Martial Hall."
+    }
+  },
+  {
+    "id": "shaolin_damo_sword",
+    "name": {
+      "zh": "达摩剑法",
+      "en": "Bodhidharma Swordplay"
+    },
+    "category": "special",
+    "slot": "sword",
+    "base_skill": "basic_sword",
+    "attr": "str",
+    "tier": 2,
+    "tier_name": {
+      "zh": "二阶·名门正宗",
+      "en": "Tier 2 · Orthodox Sect"
+    },
+    "difficulty": 1.3,
+    "power_bonus": 3,
+    "requirements": {
+      "min_exp": 60,
+      "min_int": 16,
+      "min_potential": 30
+    },
+    "max_level": 60,
+    "requires_weapon_type": "sword",
+    "unlocks_exert": null,
+    "perform": {
+      "id": "damo_sweep",
+      "name": {
+        "zh": "一苇渡江",
+        "en": "Crossing on a Reed"
+      },
+      "unlock_level": 15,
+      "neili_cost": 25,
+      "dmg_multiplier": 1.9,
+      "busy_rounds": 1
+    },
+    "desc": {
+      "zh": "少林外门正宗剑法，刚正沉雄；15 级解锁「一苇渡江」（1.9 倍伤）。",
+      "en": "Orthodox Shaolin outer swordplay; lv15 Crossing on a Reed (1.9x)."
+    }
+  },
+  {
+    "id": "heifeng_blade",
+    "name": {
+      "zh": "黑风魔刀",
+      "en": "Blackwind Demon Blade"
+    },
+    "category": "special",
+    "slot": "sword",
+    "base_skill": "basic_sword",
+    "attr": "str",
+    "tier": 2,
+    "tier_name": {
+      "zh": "二阶·名门正宗",
+      "en": "Tier 2 · Orthodox Sect"
+    },
+    "difficulty": 1.3,
+    "power_bonus": 3,
+    "requirements": {
+      "min_exp": 60,
+      "min_int": 15,
+      "min_potential": 30
+    },
+    "max_level": 60,
+    "requires_weapon_type": "saber",
+    "unlocks_exert": null,
+    "perform": {
+      "id": "heifeng_rend",
+      "name": {
+        "zh": "黑风煞影",
+        "en": "Blackwind Rend"
+      },
+      "unlock_level": 15,
+      "neili_cost": 25,
+      "dmg_multiplier": 1.95,
+      "busy_rounds": 1
+    },
+    "desc": {
+      "zh": "日月神教外门刀法，凌厉狠辣；15 级解锁「黑风煞影」（1.95 倍伤）。",
+      "en": "Sun Moon Cult outer blade art; lv15 Blackwind Rend (1.95x)."
+    }
+  },
+  {
+    "id": "qianshou_rulai_palm",
+    "name": {
+      "zh": "千手如来掌",
+      "en": "Thousand-Hand Tathagata Palm"
+    },
+    "category": "special",
+    "slot": "sword",
+    "base_skill": "basic_sword",
+    "attr": "str",
+    "tier": 3,
+    "tier_name": {
+      "zh": "三阶·一流绝学",
+      "en": "Tier 3 · First-Rate Art"
+    },
+    "difficulty": 1.7,
+    "power_bonus": 7,
+    "requirements": {
+      "min_exp": 150,
+      "min_int": 18,
+      "min_potential": 60
+    },
+    "max_level": 60,
+    "requires_weapon_type": null,
+    "unlocks_exert": null,
+    "perform": {
+      "id": "rulai_hands",
+      "name": {
+        "zh": "如来千手",
+        "en": "Thousand Hands"
+      },
+      "unlock_level": 15,
+      "neili_cost": 26,
+      "dmg_multiplier": 2.05,
+      "busy_rounds": 1
+    },
+    "desc": {
+      "zh": "少林寺七十二绝技之一，方证大师精研佛门掌力，双掌齐发如千手护法；15 级解锁「如来千手」（2.05 倍伤）。",
+      "en": "Shaolin Dharma Hall palm art mastered by Abbot Fangzheng; lv15 Thousand Hands (2.05x)."
+    }
+  },
+  {
+    "id": "yiwei_dujiang_dodge",
+    "name": {
+      "zh": "一苇渡江",
+      "en": "Crossing on a Reed"
+    },
+    "category": "special",
+    "slot": "dodge",
+    "base_skill": "basic_dodge",
+    "attr": "dex",
+    "tier": 3,
+    "tier_name": {
+      "zh": "三阶·一流绝学",
+      "en": "Tier 3 · First-Rate Art"
+    },
+    "difficulty": 1.7,
+    "power_bonus": 7,
+    "requirements": {
+      "min_exp": 150,
+      "min_int": 18,
+      "min_potential": 60
+    },
+    "max_level": 60,
+    "requires_weapon_type": null,
+    "unlocks_exert": null,
+    "perform": null,
+    "desc": {
+      "zh": "少林达摩祖师传承的一流轻功身法，踏波借势如乘一苇。",
+      "en": "Shaolin's classical first-rate Qinggong descended from Bodhidharma."
+    }
+  },
+  {
+    "id": "wudang_rouyun_sword",
+    "name": {
+      "zh": "柔云剑法",
+      "en": "Soft Cloud Swordplay"
+    },
+    "category": "special",
+    "slot": "sword",
+    "base_skill": "basic_sword",
+    "attr": "dex",
+    "tier": 2,
+    "tier_name": {
+      "zh": "二阶·名门正宗",
+      "en": "Tier 2 · Orthodox Sect"
+    },
+    "difficulty": 1.3,
+    "power_bonus": 3,
+    "requirements": {
+      "min_exp": 60,
+      "min_int": 16,
+      "min_potential": 30
+    },
+    "max_level": 60,
+    "requires_weapon_type": "sword",
+    "unlocks_exert": null,
+    "perform": {
+      "id": "rouyun",
+      "name": {
+        "zh": "云卷云舒",
+        "en": "Rolling Clouds"
+      },
+      "unlock_level": 15,
+      "neili_cost": 25,
+      "dmg_multiplier": 1.9,
+      "busy_rounds": 1
+    },
+    "desc": {
+      "zh": "武当外门与入室弟子必修的道门正宗剑法，绵绵不绝、柔中带刚；15 级解锁「云卷云舒」（1.9 倍伤）。",
+      "en": "Orthodox Wudang swordplay flowing like clouds; lv15 Rolling Clouds (1.9x)."
+    }
+  },
+  {
+    "id": "tiyunzong_dodge",
+    "name": {
+      "zh": "梯云纵",
+      "en": "Cloud-Ladder Leap"
+    },
+    "category": "special",
+    "slot": "dodge",
+    "base_skill": "basic_dodge",
+    "attr": "dex",
+    "tier": 3,
+    "tier_name": {
+      "zh": "三阶·一流绝学",
+      "en": "Tier 3 · First-Rate Art"
+    },
+    "difficulty": 1.7,
+    "power_bonus": 7,
+    "requirements": {
+      "min_exp": 150,
+      "min_int": 18,
+      "min_potential": 60
+    },
+    "max_level": 60,
+    "requires_weapon_type": null,
+    "unlocks_exert": null,
+    "perform": null,
+    "desc": {
+      "zh": "张三丰创下的武当绝顶轻功，空中左脚点右脚背借力二次拔高数丈，名冠武林。",
+      "en": "Zhang Sanfeng's legendary Wudang Qinggong enabling mid-air double-step ascension."
+    }
+  },
+  {
+    "id": "taiji_force",
+    "name": {
+      "zh": "武当太极心法",
+      "en": "Wudang Taiji Neigong"
+    },
+    "category": "special",
+    "slot": "force",
+    "base_skill": "basic_force",
+    "attr": "con",
+    "tier": 4,
+    "tier_name": {
+      "zh": "四阶·宗师神功",
+      "en": "Tier 4 · Grandmaster Art"
+    },
+    "difficulty": 2.3,
+    "power_bonus": 12,
+    "requirements": {
+      "min_exp": 300,
+      "min_int": 20,
+      "min_potential": 100
+    },
+    "max_level": 60,
+    "requires_weapon_type": null,
+    "unlocks_exert": "recover",
+    "perform": null,
+    "desc": {
+      "zh": "融合《九阳》残篇与道家太极至理的武当无上内功，阴阳相济、生生不息，冲虚道长镇山绝学。",
+      "en": "Supreme Wudang Neigong uniting Daoist Taiji philosophy and endless Qi circulation."
+    }
+  },
+  {
+    "id": "taiji_sword",
+    "name": {
+      "zh": "太极剑法",
+      "en": "Taiji Swordplay"
+    },
+    "category": "special",
+    "slot": "sword",
+    "base_skill": "basic_sword",
+    "attr": "int",
+    "tier": 4,
+    "tier_name": {
+      "zh": "四阶·宗师神功",
+      "en": "Tier 4 · Grandmaster Art"
+    },
+    "difficulty": 2.3,
+    "power_bonus": 12,
+    "requirements": {
+      "min_exp": 300,
+      "min_int": 20,
+      "min_potential": 100
+    },
+    "max_level": 60,
+    "requires_weapon_type": "sword",
+    "unlocks_exert": null,
+    "perform": {
+      "id": "taiji_circle",
+      "name": {
+        "zh": "以静制动",
+        "en": "Stillness Subduing Motion"
+      },
+      "unlock_level": 12,
+      "neili_cost": 24,
+      "dmg_multiplier": 2.25,
+      "busy_rounds": 2
+    },
+    "desc": {
+      "zh": "武当镇派剑道宗师绝学，重意不重招、神在剑先，画圆卸力而反制强敌；12 级解锁「以静制动」（2.25 倍伤，2 招 busy）。",
+      "en": "Grandmaster Wudang swordplay prioritizing intent over form; lv12 Stillness Subduing Motion (2.25x, 2 busy)."
+    }
+  },
+  {
+    "id": "lianhua_zhang",
+    "name": {
+      "zh": "莲花掌",
+      "en": "Lotus Palm"
+    },
+    "category": "special",
+    "slot": "sword",
+    "base_skill": "basic_sword",
+    "attr": "str",
+    "tier": 2,
+    "tier_name": {
+      "zh": "二阶·名门正宗",
+      "en": "Tier 2 · Orthodox Sect"
+    },
+    "difficulty": 1.3,
+    "power_bonus": 3,
+    "requirements": {
+      "min_exp": 60,
+      "min_int": 15,
+      "min_potential": 30
+    },
+    "max_level": 60,
+    "requires_weapon_type": null,
+    "unlocks_exert": null,
+    "perform": {
+      "id": "lotus_bloom",
+      "name": {
+        "zh": "莲开并蒂",
+        "en": "Twin Lotus Strike"
+      },
+      "unlock_level": 15,
+      "neili_cost": 24,
+      "dmg_multiplier": 1.85,
+      "busy_rounds": 1
+    },
+    "desc": {
+      "zh": "丐帮净衣污衣弟子共修的正宗外门掌法，刚柔相济；15 级解锁「莲开并蒂」（1.85 倍伤）。",
+      "en": "Orthodox Beggar Sect palm art practiced across ranks; lv15 Twin Lotus Strike (1.85x)."
+    }
+  },
+  {
+    "id": "huntian_force",
+    "name": {
+      "zh": "混天气功",
+      "en": "Huntian Primordial Qi"
+    },
+    "category": "special",
+    "slot": "force",
+    "base_skill": "basic_force",
+    "attr": "con",
+    "tier": 3,
+    "tier_name": {
+      "zh": "三阶·一流绝学",
+      "en": "Tier 3 · First-Rate Art"
+    },
+    "difficulty": 1.7,
+    "power_bonus": 7,
+    "requirements": {
+      "min_exp": 150,
+      "min_int": 18,
+      "min_potential": 60
+    },
+    "max_level": 60,
+    "requires_weapon_type": null,
+    "unlocks_exert": "recover",
+    "perform": null,
+    "desc": {
+      "zh": "丐帮代代相传的镇帮内功心法，气势浑厚如江河奔涌。",
+      "en": "Traditional Beggar Sect Neigong prized by elders and chiefs."
+    }
+  },
+  {
+    "id": "dagou_stick",
+    "name": {
+      "zh": "打狗棒法",
+      "en": "Dog-Beating Staff Technique"
+    },
+    "category": "special",
+    "slot": "sword",
+    "base_skill": "basic_sword",
+    "attr": "int",
+    "tier": 4,
+    "tier_name": {
+      "zh": "四阶·宗师神功",
+      "en": "Tier 4 · Grandmaster Art"
+    },
+    "difficulty": 2.3,
+    "power_bonus": 12,
+    "requirements": {
+      "min_exp": 300,
+      "min_int": 20,
+      "min_potential": 100
+    },
+    "max_level": 60,
+    "requires_weapon_type": "polearm",
+    "unlocks_exert": null,
+    "perform": {
+      "id": "tianxia_wugou",
+      "name": {
+        "zh": "天下无狗",
+        "en": "No Dogs Under Heaven"
+      },
+      "unlock_level": 12,
+      "neili_cost": 25,
+      "dmg_multiplier": 2.2,
+      "busy_rounds": 2
+    },
+    "desc": {
+      "zh": "丐帮历代帮主亲授镇帮绝技，含绊劈缠戳挑引封转八诀，专打破绽；12 级解锁「天下无狗」（2.2 倍伤，2 招 busy）。",
+      "en": "The Beggar Sect Chief's eight-principle staff art; lv12 No Dogs Under Heaven (2.2x, 2 busy)."
+    }
+  },
+  {
+    "id": "xianglong_remnant",
+    "name": {
+      "zh": "降龙掌残篇",
+      "en": "Dragon-Subduing Palm (Remnant)"
+    },
+    "category": "special",
+    "slot": "sword",
+    "base_skill": "basic_sword",
+    "attr": "str",
+    "tier": 4,
+    "tier_name": {
+      "zh": "四阶·宗师神功",
+      "en": "Tier 4 · Grandmaster Art"
+    },
+    "difficulty": 2.3,
+    "power_bonus": 12,
+    "requirements": {
+      "min_exp": 300,
+      "min_int": 20,
+      "min_potential": 100
+    },
+    "max_level": 60,
+    "requires_weapon_type": null,
+    "unlocks_exert": null,
+    "perform": {
+      "id": "kanglong_youhui",
+      "name": {
+        "zh": "亢龙有悔",
+        "en": "Proud Dragon Repents"
+      },
+      "unlock_level": 12,
+      "neili_cost": 26,
+      "dmg_multiplier": 2.3,
+      "busy_rounds": 1
+    },
+    "desc": {
+      "zh": "丐帮旧藏的降龙十八掌明代残卷，虽已不全仍具至刚至猛之威；12 级解锁「亢龙有悔」（2.3 倍伤）。",
+      "en": "Surviving Ming-era remnant of the Eighteen Dragon-Subduing Palms; lv12 Proud Dragon Repents (2.3x)."
+    }
+  },
+  {
+    "id": "wudu_whip",
+    "name": {
+      "zh": "五毒蝎尾鞭",
+      "en": "Five-Venom Scorpion Whip"
+    },
+    "category": "special",
+    "slot": "sword",
+    "base_skill": "basic_sword",
+    "attr": "dex",
+    "tier": 2,
+    "tier_name": {
+      "zh": "二阶·名门正宗",
+      "en": "Tier 2 · Orthodox Sect"
+    },
+    "difficulty": 1.3,
+    "power_bonus": 3,
+    "requirements": {
+      "min_exp": 60,
+      "min_int": 15,
+      "min_potential": 30
+    },
+    "max_level": 60,
+    "requires_weapon_type": "exotic",
+    "unlocks_exert": null,
+    "perform": {
+      "id": "scorpion_sting",
+      "name": {
+        "zh": "毒蝎摆尾",
+        "en": "Scorpion Tail Lash"
+      },
+      "unlock_level": 15,
+      "neili_cost": 24,
+      "dmg_multiplier": 1.9,
+      "busy_rounds": 1
+    },
+    "desc": {
+      "zh": "五仙教奇门鞭法，借苗疆蝎尾鞭与软红蛛索演化而来，灵动诡谲；15 级解锁「毒蝎摆尾」（1.9 倍伤）。",
+      "en": "Five-Venom exotic whip art inspired by scorpion strikes; lv15 Scorpion Tail Lash (1.9x)."
+    }
+  },
+  {
+    "id": "wuxian_force",
+    "name": {
+      "zh": "五仙养蛊心法",
+      "en": "Five-Immortal Gu Neigong"
+    },
+    "category": "special",
+    "slot": "force",
+    "base_skill": "basic_force",
+    "attr": "con",
+    "tier": 3,
+    "tier_name": {
+      "zh": "三阶·一流绝学",
+      "en": "Tier 3 · First-Rate Art"
+    },
+    "difficulty": 1.7,
+    "power_bonus": 7,
+    "requirements": {
+      "min_exp": 150,
+      "min_int": 18,
+      "min_potential": 60
+    },
+    "max_level": 60,
+    "requires_weapon_type": null,
+    "unlocks_exert": "recover",
+    "perform": null,
+    "desc": {
+      "zh": "苗疆五毒教（五仙教）观五圣相生相克而悟的奇异内功，兼具化毒护脉之效。",
+      "en": "Five-Immortal Sect Neigong tempering Qi through Miao five-venom alchemy."
+    }
+  },
+  {
+    "id": "hansha_sheying",
+    "name": {
+      "zh": "含沙射影",
+      "en": "Hidden-Sand Shadow Dart"
+    },
+    "category": "special",
+    "slot": "sword",
+    "base_skill": "basic_sword",
+    "attr": "dex",
+    "tier": 3,
+    "tier_name": {
+      "zh": "三阶·一流绝学",
+      "en": "Tier 3 · First-Rate Art"
+    },
+    "difficulty": 1.7,
+    "power_bonus": 7,
+    "requirements": {
+      "min_exp": 150,
+      "min_int": 18,
+      "min_potential": 60
+    },
+    "max_level": 60,
+    "requires_weapon_type": null,
+    "unlocks_exert": null,
+    "perform": {
+      "id": "venom_sand",
+      "name": {
+        "zh": "漫天毒砂",
+        "en": "Shadow Venom Shower"
+      },
+      "unlock_level": 15,
+      "neili_cost": 25,
+      "dmg_multiplier": 2.05,
+      "busy_rounds": 1
+    },
+    "desc": {
+      "zh": "出自《碧血剑》五毒教镇教暗器绝技，抬手无声伤敌于无形；15 级解锁「漫天毒砂」（2.05 倍伤）。",
+      "en": "Signature Five-Venom concealed-dart technique; lv15 Shadow Venom Shower (2.05x)."
+    }
+  },
+  {
+    "id": "beiyue_force",
+    "name": {
+      "zh": "恒山禅定心法",
+      "en": "Hengshan Meditative Qi"
+    },
+    "category": "special",
+    "slot": "force",
+    "base_skill": "basic_force",
+    "attr": "con",
+    "tier": 3,
+    "tier_name": {
+      "zh": "三阶·一流绝学",
+      "en": "Tier 3 · First-Rate Art"
+    },
+    "difficulty": 1.7,
+    "power_bonus": 7,
+    "requirements": {
+      "min_exp": 150,
+      "min_int": 18,
+      "min_potential": 60
+    },
+    "max_level": 60,
+    "requires_weapon_type": null,
+    "unlocks_exert": "recover",
+    "perform": null,
+    "desc": {
+      "zh": "北岳恒山白云庵禅门内功，定闲师太亲授，气息醇正静定。",
+      "en": "Abbess Dingxian's serene Buddhist-Daoist inner art of Northern Mount Heng."
+    }
+  },
+  {
+    "id": "hengshan_sword_array",
+    "name": {
+      "zh": "恒山七星剑阵",
+      "en": "Hengshan Seven-Star Sword Array"
+    },
+    "category": "special",
+    "slot": "sword",
+    "base_skill": "basic_sword",
+    "attr": "int",
+    "tier": 3,
+    "tier_name": {
+      "zh": "三阶·一流绝学",
+      "en": "Tier 3 · First-Rate Art"
+    },
+    "difficulty": 1.7,
+    "power_bonus": 7,
+    "requirements": {
+      "min_exp": 150,
+      "min_int": 18,
+      "min_potential": 60
+    },
+    "max_level": 60,
+    "requires_weapon_type": "sword",
+    "unlocks_exert": null,
+    "perform": {
+      "id": "qixing_net",
+      "name": {
+        "zh": "绵密剑网",
+        "en": "Dense Sword Web"
+      },
+      "unlock_level": 15,
+      "neili_cost": 26,
+      "dmg_multiplier": 2.0,
+      "busy_rounds": 1
+    },
+    "desc": {
+      "zh": "恒山派守如处子、滴水不漏的一流剑阵精义；15 级解锁「绵密剑网」（2.0 倍伤）。",
+      "en": "Mount Heng Nunnery's impregnable defensive sword array; lv15 Dense Sword Web (2.0x)."
+    }
+  },
+  {
+    "id": "taishan_sword",
+    "name": {
+      "zh": "泰山十八盘剑法",
+      "en": "Mount Tai Eighteen-Bends Swordplay"
+    },
+    "category": "special",
+    "slot": "sword",
+    "base_skill": "basic_sword",
+    "attr": "str",
+    "tier": 2,
+    "tier_name": {
+      "zh": "二阶·名门正宗",
+      "en": "Tier 2 · Orthodox Sect"
+    },
+    "difficulty": 1.3,
+    "power_bonus": 3,
+    "requirements": {
+      "min_exp": 60,
+      "min_int": 16,
+      "min_potential": 30
+    },
+    "max_level": 60,
+    "requires_weapon_type": "sword",
+    "unlocks_exert": null,
+    "perform": {
+      "id": "shiba_pan",
+      "name": {
+        "zh": "十八盘旋",
+        "en": "Eighteen Winding Strikes"
+      },
+      "unlock_level": 15,
+      "neili_cost": 25,
+      "dmg_multiplier": 1.9,
+      "busy_rounds": 1
+    },
+    "desc": {
+      "zh": "泰山派外门正宗剑法，取泰山十八盘险峻盘旋之意；15 级解锁「十八盘旋」（1.9 倍伤）。",
+      "en": "Orthodox Mount Tai swordplay modeled after the steep Eighteen Bends; lv15 Eighteen Winding Strikes (1.9x)."
+    }
+  },
+  {
+    "id": "dai_zong_ru_he",
+    "name": {
+      "zh": "岱宗如何",
+      "en": "Daizong Ruhe (Supreme Peak)"
+    },
+    "category": "special",
+    "slot": "sword",
+    "base_skill": "basic_sword",
+    "attr": "int",
+    "tier": 3,
+    "tier_name": {
+      "zh": "三阶·一流绝学",
+      "en": "Tier 3 · First-Rate Art"
+    },
+    "difficulty": 1.7,
+    "power_bonus": 7,
+    "requirements": {
+      "min_exp": 150,
+      "min_int": 18,
+      "min_potential": 60
+    },
+    "max_level": 60,
+    "requires_weapon_type": "sword",
+    "unlocks_exert": null,
+    "perform": {
+      "id": "daizong_strike",
+      "name": {
+        "zh": "岱宗一剑",
+        "en": "Judgment of Mount Tai"
+      },
+      "unlock_level": 15,
+      "neili_cost": 28,
+      "dmg_multiplier": 2.1,
+      "busy_rounds": 1
+    },
+    "desc": {
+      "zh": "东岳泰山派镇派绝学，以心算方位推演敌手必经之所，剑出必中；15 级解锁「岱宗一剑」（2.1 倍伤）。",
+      "en": "Mount Tai's geometric supreme strike calculating every trajectory; lv15 Judgment of Mount Tai (2.1x)."
+    }
+  },
+  {
+    "id": "cui_xin_zhang",
+    "name": {
+      "zh": "摧心掌",
+      "en": "Heart-Shattering Palm"
+    },
+    "category": "special",
+    "slot": "sword",
+    "base_skill": "basic_sword",
+    "attr": "str",
+    "tier": 3,
+    "tier_name": {
+      "zh": "三阶·一流绝学",
+      "en": "Tier 3 · First-Rate Art"
+    },
+    "difficulty": 1.7,
+    "power_bonus": 7,
+    "requirements": {
+      "min_exp": 150,
+      "min_int": 18,
+      "min_potential": 60
+    },
+    "max_level": 60,
+    "requires_weapon_type": null,
+    "unlocks_exert": null,
+    "perform": {
+      "id": "cuixin_burst",
+      "name": {
+        "zh": "摧心裂肺",
+        "en": "Heartbreaker Burst"
+      },
+      "unlock_level": 15,
+      "neili_cost": 26,
+      "dmg_multiplier": 2.05,
+      "busy_rounds": 1
+    },
+    "desc": {
+      "zh": "青城派阴狠毒辣的镇派掌法，震伤五脏六腑；15 级解锁「摧心裂肺」（2.05 倍伤）。",
+      "en": "Qingcheng's vicious internal-shock palm art; lv15 Heartbreaker Burst (2.05x)."
+    }
+  },
+  {
+    "id": "huashan_hunyuan_force",
+    "name": {
+      "zh": "华山混元功",
+      "en": "Mount Hua Hunyuan Neigong"
+    },
+    "category": "special",
+    "slot": "force",
+    "base_skill": "basic_force",
+    "attr": "con",
+    "tier": 2,
+    "tier_name": {
+      "zh": "二阶·名门正宗",
+      "en": "Tier 2 · Orthodox Sect"
+    },
+    "difficulty": 1.3,
+    "power_bonus": 3,
+    "requirements": {
+      "min_exp": 60,
+      "min_int": 15,
+      "min_potential": 30
+    },
+    "max_level": 60,
+    "requires_weapon_type": null,
+    "unlocks_exert": "recover",
+    "perform": null,
+    "desc": {
+      "zh": "华山派外门正宗心法，由浅入深筑基调息，激发后可运功疗伤。",
+      "en": "Orthodox Mount Hua outer Neigong cultivating steady Qi circulation and recovery."
+    }
+  },
+  {
+    "id": "feiyan_huixiang_dodge",
+    "name": {
+      "zh": "飞雁回翔步",
+      "en": "Soaring Swallow Steps"
+    },
+    "category": "special",
+    "slot": "dodge",
+    "base_skill": "basic_dodge",
+    "attr": "dex",
+    "tier": 2,
+    "tier_name": {
+      "zh": "二阶·名门正宗",
+      "en": "Tier 2 · Orthodox Sect"
+    },
+    "difficulty": 1.3,
+    "power_bonus": 3,
+    "requirements": {
+      "min_exp": 60,
+      "min_int": 15,
+      "min_potential": 30
+    },
+    "max_level": 60,
+    "requires_weapon_type": null,
+    "unlocks_exert": null,
+    "perform": null,
+    "desc": {
+      "zh": "华山派外门轻功身法，腾转如山间飞雁回翔，步履轻快灵动。",
+      "en": "Mount Hua outer Qinggong modeled on wheeling mountain swallows."
+    }
+  },
+  {
+    "id": "huifeng_luoyan_sword",
+    "name": {
+      "zh": "回风落雁剑",
+      "en": "Whirling Wind & Falling Geese Sword"
+    },
+    "category": "special",
+    "slot": "sword",
+    "base_skill": "basic_sword",
+    "attr": "dex",
+    "tier": 2,
+    "tier_name": {
+      "zh": "二阶·名门正宗",
+      "en": "Tier 2 · Orthodox Sect"
+    },
+    "difficulty": 1.3,
+    "power_bonus": 3,
+    "requirements": {
+      "min_exp": 60,
+      "min_int": 15,
+      "min_potential": 30
+    },
+    "max_level": 60,
+    "requires_weapon_type": "sword",
+    "unlocks_exert": null,
+    "perform": {
+      "id": "luoyan_huifeng",
+      "name": {
+        "zh": "落雁回风",
+        "en": "Returning Geese"
+      },
+      "unlock_level": 15,
+      "neili_cost": 25,
+      "dmg_multiplier": 1.9,
+      "busy_rounds": 1
+    },
+    "desc": {
+      "zh": "南岳衡山派招牌外门正宗剑法，一剑能分九式，清越灵秀；15 级解锁「落雁回风」（1.9 倍伤）。",
+      "en": "Signature orthodox swordplay of Southern Mount Heng; lv15 Returning Geese (1.9x)."
+    }
+  },
+  {
+    "id": "hengyue_qingyin_force",
+    "name": {
+      "zh": "衡岳清音功",
+      "en": "Hengyue Clear-Tone Neigong"
+    },
+    "category": "special",
+    "slot": "force",
+    "base_skill": "basic_force",
+    "attr": "con",
+    "tier": 2,
+    "tier_name": {
+      "zh": "二阶·名门正宗",
+      "en": "Tier 2 · Orthodox Sect"
+    },
+    "difficulty": 1.3,
+    "power_bonus": 3,
+    "requirements": {
+      "min_exp": 60,
+      "min_int": 15,
+      "min_potential": 30
+    },
+    "max_level": 60,
+    "requires_weapon_type": null,
+    "unlocks_exert": "recover",
+    "perform": null,
+    "desc": {
+      "zh": "衡山派结合音律吐纳的入门正宗心法，气韵悠长平和，可运功疗伤。",
+      "en": "Hengshan outer Neigong harmonizing breath with musical cadence."
+    }
+  },
+  {
+    "id": "hengshan_yunwu_dodge",
+    "name": {
+      "zh": "衡山云雾步",
+      "en": "Hengshan Cloud-Mist Steps"
+    },
+    "category": "special",
+    "slot": "dodge",
+    "base_skill": "basic_dodge",
+    "attr": "dex",
+    "tier": 2,
+    "tier_name": {
+      "zh": "二阶·名门正宗",
+      "en": "Tier 2 · Orthodox Sect"
+    },
+    "difficulty": 1.3,
+    "power_bonus": 3,
+    "requirements": {
+      "min_exp": 60,
+      "min_int": 15,
+      "min_potential": 30
+    },
+    "max_level": 60,
+    "requires_weapon_type": null,
+    "unlocks_exert": null,
+    "perform": null,
+    "desc": {
+      "zh": "衡山派外门身法，起落飘忽若南岳祝融峰云雾。",
+      "en": "Hengshan outer Qinggong drifting like mist across Mount Heng."
+    }
+  },
+  {
+    "id": "ziwu_shier_sword",
+    "name": {
+      "zh": "子午十二剑",
+      "en": "Twelve-Hour Meridian Swordplay"
+    },
+    "category": "special",
+    "slot": "sword",
+    "base_skill": "basic_sword",
+    "attr": "str",
+    "tier": 2,
+    "tier_name": {
+      "zh": "二阶·名门正宗",
+      "en": "Tier 2 · Orthodox Sect"
+    },
+    "difficulty": 1.3,
+    "power_bonus": 3,
+    "requirements": {
+      "min_exp": 60,
+      "min_int": 15,
+      "min_potential": 30
+    },
+    "max_level": 60,
+    "requires_weapon_type": "sword",
+    "unlocks_exert": null,
+    "perform": {
+      "id": "ziwu_lianhuan",
+      "name": {
+        "zh": "子午连环",
+        "en": "Twelve-Hour Chain"
+      },
+      "unlock_level": 15,
+      "neili_cost": 25,
+      "dmg_multiplier": 1.9,
+      "busy_rounds": 1
+    },
+    "desc": {
+      "zh": "嵩山派外门正宗剑法，招式方正严谨、如军令递进；15 级解锁「子午连环」（1.9 倍伤）。",
+      "en": "Orthodox Mount Song outer swordplay of strict twelve-hour forms; lv15 Twelve-Hour Chain (1.9x)."
+    }
+  },
+  {
+    "id": "songyang_tuna_force",
+    "name": {
+      "zh": "嵩阳吐纳功",
+      "en": "Songyang Breathing Neigong"
+    },
+    "category": "special",
+    "slot": "force",
+    "base_skill": "basic_force",
+    "attr": "con",
+    "tier": 2,
+    "tier_name": {
+      "zh": "二阶·名门正宗",
+      "en": "Tier 2 · Orthodox Sect"
+    },
+    "difficulty": 1.3,
+    "power_bonus": 3,
+    "requirements": {
+      "min_exp": 60,
+      "min_int": 15,
+      "min_potential": 30
+    },
+    "max_level": 60,
+    "requires_weapon_type": null,
+    "unlocks_exert": "recover",
+    "perform": null,
+    "desc": {
+      "zh": "嵩山派外门筑基内功，真气刚猛凝实，激发后可运功疗伤。",
+      "en": "Mount Song outer Neigong cultivating firm, disciplined Qi."
+    }
+  },
+  {
+    "id": "junji_steps",
+    "name": {
+      "zh": "峻极踏石步",
+      "en": "Junji Stone-Treading Steps"
+    },
+    "category": "special",
+    "slot": "dodge",
+    "base_skill": "basic_dodge",
+    "attr": "dex",
+    "tier": 2,
+    "tier_name": {
+      "zh": "二阶·名门正宗",
+      "en": "Tier 2 · Orthodox Sect"
+    },
+    "difficulty": 1.3,
+    "power_bonus": 3,
+    "requirements": {
+      "min_exp": 60,
+      "min_int": 15,
+      "min_potential": 30
+    },
+    "max_level": 60,
+    "requires_weapon_type": null,
+    "unlocks_exert": null,
+    "perform": null,
+    "desc": {
+      "zh": "嵩山派外门步法，登封峻极峰石阶练就的沉稳纵跃之术。",
+      "en": "Mount Song outer footwork honed on the steep steps of Junji Peak."
+    }
+  },
+  {
+    "id": "baiyun_chanxin_force",
+    "name": {
+      "zh": "白云禅心功",
+      "en": "White-Cloud Meditative Neigong"
+    },
+    "category": "special",
+    "slot": "force",
+    "base_skill": "basic_force",
+    "attr": "con",
+    "tier": 2,
+    "tier_name": {
+      "zh": "二阶·名门正宗",
+      "en": "Tier 2 · Orthodox Sect"
+    },
+    "difficulty": 1.3,
+    "power_bonus": 3,
+    "requirements": {
+      "min_exp": 60,
+      "min_int": 15,
+      "min_potential": 30
+    },
+    "max_level": 60,
+    "requires_weapon_type": null,
+    "unlocks_exert": "recover",
+    "perform": null,
+    "desc": {
+      "zh": "北岳恒山白云庵外门禅定心法，息心静气、绵长不绝。",
+      "en": "Northern Hengshan outer Neigong fostering serene breath and recovery."
+    }
+  },
+  {
+    "id": "hengshan_fuyun_dodge",
+    "name": {
+      "zh": "恒山拂云步",
+      "en": "Hengshan Cloud-Brushing Steps"
+    },
+    "category": "special",
+    "slot": "dodge",
+    "base_skill": "basic_dodge",
+    "attr": "dex",
+    "tier": 2,
+    "tier_name": {
+      "zh": "二阶·名门正宗",
+      "en": "Tier 2 · Orthodox Sect"
+    },
+    "difficulty": 1.3,
+    "power_bonus": 3,
+    "requirements": {
+      "min_exp": 60,
+      "min_int": 15,
+      "min_potential": 30
+    },
+    "max_level": 60,
+    "requires_weapon_type": null,
+    "unlocks_exert": null,
+    "perform": null,
+    "desc": {
+      "zh": "北岳恒山外门轻功，步法细密稳健，最擅配剑守御腾挪。",
+      "en": "Northern Hengshan outer Qinggong designed for nimble defensive footwork."
+    }
+  },
+  {
+    "id": "dongyue_daoxin_force",
+    "name": {
+      "zh": "东岳道心功",
+      "en": "Eastern Peak Daoist Neigong"
+    },
+    "category": "special",
+    "slot": "force",
+    "base_skill": "basic_force",
+    "attr": "con",
+    "tier": 2,
+    "tier_name": {
+      "zh": "二阶·名门正宗",
+      "en": "Tier 2 · Orthodox Sect"
+    },
+    "difficulty": 1.3,
+    "power_bonus": 3,
+    "requirements": {
+      "min_exp": 60,
+      "min_int": 15,
+      "min_potential": 30
+    },
+    "max_level": 60,
+    "requires_weapon_type": null,
+    "unlocks_exert": "recover",
+    "perform": null,
+    "desc": {
+      "zh": "东岳泰山松风观外门内功，浩然中正、沉厚有力，可运功疗伤。",
+      "en": "Mount Tai outer Daoist Neigong emphasizing upright, steady Qi."
+    }
+  },
+  {
+    "id": "dengfeng_dodge",
+    "name": {
+      "zh": "登封步",
+      "en": "Summit-Scaling Steps"
+    },
+    "category": "special",
+    "slot": "dodge",
+    "base_skill": "basic_dodge",
+    "attr": "dex",
+    "tier": 2,
+    "tier_name": {
+      "zh": "二阶·名门正宗",
+      "en": "Tier 2 · Orthodox Sect"
+    },
+    "difficulty": 1.3,
+    "power_bonus": 3,
+    "requirements": {
+      "min_exp": 60,
+      "min_int": 15,
+      "min_potential": 30
+    },
+    "max_level": 60,
+    "requires_weapon_type": null,
+    "unlocks_exert": null,
+    "perform": null,
+    "desc": {
+      "zh": "泰山派外门轻功，盘旋石阶而练就的险峰腾跃身法。",
+      "en": "Mount Tai outer Qinggong trained along the Eighteen Bends."
+    }
+  },
+  {
+    "id": "shaolin_luohan_quan",
+    "name": {
+      "zh": "少林罗汉拳",
+      "en": "Shaolin Arhat Fist"
+    },
+    "category": "special",
+    "slot": "sword",
+    "base_skill": "basic_sword",
+    "attr": "str",
+    "tier": 2,
+    "tier_name": {
+      "zh": "二阶·名门正宗",
+      "en": "Tier 2 · Orthodox Sect"
+    },
+    "difficulty": 1.3,
+    "power_bonus": 3,
+    "requirements": {
+      "min_exp": 60,
+      "min_int": 15,
+      "min_potential": 30
+    },
+    "max_level": 60,
+    "requires_weapon_type": null,
+    "unlocks_exert": null,
+    "perform": {
+      "id": "luohan_fuhu",
+      "name": {
+        "zh": "罗汉伏虎",
+        "en": "Arhat Subdues Tiger"
+      },
+      "unlock_level": 15,
+      "neili_cost": 25,
+      "dmg_multiplier": 1.9,
+      "busy_rounds": 1
+    },
+    "desc": {
+      "zh": "少林罗汉堂弟子与俗家外门必修的正宗拳法，刚猛朴实、招招有法度；15 级解锁「罗汉伏虎」（1.9 倍伤）。",
+      "en": "Canonical Shaolin Arhat Hall outer fist art; lv15 Arhat Subdues Tiger (1.9x)."
+    }
+  },
+  {
+    "id": "shaolin_hunyuan_force",
+    "name": {
+      "zh": "少林混元一气功",
+      "en": "Shaolin Primordial One-Qi Art"
+    },
+    "category": "special",
+    "slot": "force",
+    "base_skill": "basic_force",
+    "attr": "con",
+    "tier": 2,
+    "tier_name": {
+      "zh": "二阶·名门正宗",
+      "en": "Tier 2 · Orthodox Sect"
+    },
+    "difficulty": 1.3,
+    "power_bonus": 3,
+    "requirements": {
+      "min_exp": 60,
+      "min_int": 15,
+      "min_potential": 30
+    },
+    "max_level": 60,
+    "requires_weapon_type": null,
+    "unlocks_exert": "recover",
+    "perform": null,
+    "desc": {
+      "zh": "少林俗家外门正宗心法，调和禅定气息，激发后可运功疗伤。",
+      "en": "Shaolin lay-outer Neigong building deep foundational Qi."
+    }
+  },
+  {
+    "id": "shaolin_shenfa",
+    "name": {
+      "zh": "少林身法",
+      "en": "Shaolin Temple Footwork"
+    },
+    "category": "special",
+    "slot": "dodge",
+    "base_skill": "basic_dodge",
+    "attr": "dex",
+    "tier": 2,
+    "tier_name": {
+      "zh": "二阶·名门正宗",
+      "en": "Tier 2 · Orthodox Sect"
+    },
+    "difficulty": 1.3,
+    "power_bonus": 3,
+    "requirements": {
+      "min_exp": 60,
+      "min_int": 15,
+      "min_potential": 30
+    },
+    "max_level": 60,
+    "requires_weapon_type": null,
+    "unlocks_exert": null,
+    "perform": null,
+    "desc": {
+      "zh": "少林罗汉堂传授的常规轻功身法，稳健迅捷，为一苇渡江之根基。",
+      "en": "Standard Shaolin Arhat Hall Qinggong supporting balanced evasion."
+    }
+  },
+  {
+    "id": "wudang_chunyang_force",
+    "name": {
+      "zh": "武当纯阳功",
+      "en": "Wudang Pure-Yang Neigong"
+    },
+    "category": "special",
+    "slot": "force",
+    "base_skill": "basic_force",
+    "attr": "con",
+    "tier": 2,
+    "tier_name": {
+      "zh": "二阶·名门正宗",
+      "en": "Tier 2 · Orthodox Sect"
+    },
+    "difficulty": 1.3,
+    "power_bonus": 3,
+    "requirements": {
+      "min_exp": 60,
+      "min_int": 15,
+      "min_potential": 30
+    },
+    "max_level": 60,
+    "requires_weapon_type": null,
+    "unlocks_exert": "recover",
+    "perform": null,
+    "desc": {
+      "zh": "武当派紫霄宫外门正宗道家心法，清净绵密，可运功疗伤。",
+      "en": "Orthodox Wudang outer Daoist Neigong cultivating pure, steady Qi."
+    }
+  },
+  {
+    "id": "wudang_zongyun_dodge",
+    "name": {
+      "zh": "武当纵云步",
+      "en": "Wudang Cloud-Leaping Steps"
+    },
+    "category": "special",
+    "slot": "dodge",
+    "base_skill": "basic_dodge",
+    "attr": "dex",
+    "tier": 2,
+    "tier_name": {
+      "zh": "二阶·名门正宗",
+      "en": "Tier 2 · Orthodox Sect"
+    },
+    "difficulty": 1.3,
+    "power_bonus": 3,
+    "requirements": {
+      "min_exp": 60,
+      "min_int": 15,
+      "min_potential": 30
+    },
+    "max_level": 60,
+    "requires_weapon_type": null,
+    "unlocks_exert": null,
+    "perform": null,
+    "desc": {
+      "zh": "武当外门基础轻功，步法轻灵圆转，为高阶梯云纵的前置根基。",
+      "en": "Wudang outer Qinggong laying the groundwork for Cloud-Ladder Leap."
+    }
+  },
+  {
+    "id": "gaibang_hunyuan_force",
+    "name": {
+      "zh": "丐帮混元吐纳",
+      "en": "Beggar Sect Hunyuan Breathing"
+    },
+    "category": "special",
+    "slot": "force",
+    "base_skill": "basic_force",
+    "attr": "con",
+    "tier": 2,
+    "tier_name": {
+      "zh": "二阶·名门正宗",
+      "en": "Tier 2 · Orthodox Sect"
+    },
+    "difficulty": 1.3,
+    "power_bonus": 3,
+    "requirements": {
+      "min_exp": 60,
+      "min_int": 14,
+      "min_potential": 30
+    },
+    "max_level": 60,
+    "requires_weapon_type": null,
+    "unlocks_exert": "recover",
+    "perform": null,
+    "desc": {
+      "zh": "丐帮低袋弟子修习的江湖吐纳功法，抗寒耐饥、气息浑朴，可运功疗伤。",
+      "en": "Beggar Sect outer Neigong built for endurance on the road."
+    }
+  },
+  {
+    "id": "xiaoyaoyou_dodge",
+    "name": {
+      "zh": "逍遥游",
+      "en": "Carefree Roaming Steps (Xiaoyaoyou)"
+    },
+    "category": "special",
+    "slot": "dodge",
+    "base_skill": "basic_dodge",
+    "attr": "dex",
+    "tier": 2,
+    "tier_name": {
+      "zh": "二阶·名门正宗",
+      "en": "Tier 2 · Orthodox Sect"
+    },
+    "difficulty": 1.3,
+    "power_bonus": 3,
+    "requirements": {
+      "min_exp": 60,
+      "min_int": 15,
+      "min_potential": 30
+    },
+    "max_level": 60,
+    "requires_weapon_type": null,
+    "unlocks_exert": null,
+    "perform": null,
+    "desc": {
+      "zh": "出自《射雕英雄传》洪七公所传丐帮名门身法，招式潇洒如风行水上。",
+      "en": "Classic Beggar Sect Qinggong famed for effortless, carefree movement."
+    }
+  },
+  {
+    "id": "wudu_baicao_force",
+    "name": {
+      "zh": "五毒百草功",
+      "en": "Five-Venom Hundred-Herb Neigong"
+    },
+    "category": "special",
+    "slot": "force",
+    "base_skill": "basic_force",
+    "attr": "con",
+    "tier": 2,
+    "tier_name": {
+      "zh": "二阶·名门正宗",
+      "en": "Tier 2 · Orthodox Sect"
+    },
+    "difficulty": 1.3,
+    "power_bonus": 3,
+    "requirements": {
+      "min_exp": 60,
+      "min_int": 15,
+      "min_potential": 30
+    },
+    "max_level": 60,
+    "requires_weapon_type": null,
+    "unlocks_exert": "recover",
+    "perform": null,
+    "desc": {
+      "zh": "苗疆五仙教外门调息心法，以百草药性温和护脉，可运功疗伤。",
+      "en": "Five-Immortal outer Neigong tempering Qi with Miao herbal lore."
+    }
+  },
+  {
+    "id": "lingshe_dodge",
+    "name": {
+      "zh": "灵蛇游步",
+      "en": "Spirit-Serpent Gliding Steps"
+    },
+    "category": "special",
+    "slot": "dodge",
+    "base_skill": "basic_dodge",
+    "attr": "dex",
+    "tier": 2,
+    "tier_name": {
+      "zh": "二阶·名门正宗",
+      "en": "Tier 2 · Orthodox Sect"
+    },
+    "difficulty": 1.3,
+    "power_bonus": 3,
+    "requirements": {
+      "min_exp": 60,
+      "min_int": 15,
+      "min_potential": 30
+    },
+    "max_level": 60,
+    "requires_weapon_type": null,
+    "unlocks_exert": null,
+    "perform": null,
+    "desc": {
+      "zh": "五仙教仿五圣灵蛇姿态所创外门轻功，闪避刁钻敏捷。",
+      "en": "Five-Immortal outer Qinggong weaving like a gliding serpent."
+    }
+  },
+  {
+    "id": "songfeng_daoyin_force",
+    "name": {
+      "zh": "松风导引功",
+      "en": "Pine-Wind Guiding Neigong"
+    },
+    "category": "special",
+    "slot": "force",
+    "base_skill": "basic_force",
+    "attr": "con",
+    "tier": 2,
+    "tier_name": {
+      "zh": "二阶·名门正宗",
+      "en": "Tier 2 · Orthodox Sect"
+    },
+    "difficulty": 1.3,
+    "power_bonus": 3,
+    "requirements": {
+      "min_exp": 60,
+      "min_int": 15,
+      "min_potential": 30
+    },
+    "max_level": 60,
+    "requires_weapon_type": null,
+    "unlocks_exert": "recover",
+    "perform": null,
+    "desc": {
+      "zh": "青城派松风观外门吐纳心法，行气迅急凌厉，可运功疗伤。",
+      "en": "Qingcheng outer Neigong guiding brisk Qi through meridians."
+    }
+  },
+  {
+    "id": "wuying_huanjiao_dodge",
+    "name": {
+      "zh": "无影幻脚",
+      "en": "Shadowless Phantom Steps"
+    },
+    "category": "special",
+    "slot": "dodge",
+    "base_skill": "basic_dodge",
+    "attr": "dex",
+    "tier": 2,
+    "tier_name": {
+      "zh": "二阶·名门正宗",
+      "en": "Tier 2 · Orthodox Sect"
+    },
+    "difficulty": 1.3,
+    "power_bonus": 3,
+    "requirements": {
+      "min_exp": 60,
+      "min_int": 15,
+      "min_potential": 30
+    },
+    "max_level": 60,
+    "requires_weapon_type": null,
+    "unlocks_exert": null,
+    "perform": null,
+    "desc": {
+      "zh": "青城派招牌下盘步法身法，出脚无影、近身鬼魅难测。",
+      "en": "Qingcheng's signature elusive footwork and lower-body evasion."
+    }
+  },
+  {
+    "id": "sunmoon_juqi_force",
+    "name": {
+      "zh": "日月聚气功",
+      "en": "Sun Moon Gathering Qi"
+    },
+    "category": "special",
+    "slot": "force",
+    "base_skill": "basic_force",
+    "attr": "con",
+    "tier": 2,
+    "tier_name": {
+      "zh": "二阶·名门正宗",
+      "en": "Tier 2 · Orthodox Sect"
+    },
+    "difficulty": 1.3,
+    "power_bonus": 3,
+    "requirements": {
+      "min_exp": 60,
+      "min_int": 15,
+      "min_potential": 30
+    },
+    "max_level": 60,
+    "requires_weapon_type": null,
+    "unlocks_exert": "recover",
+    "perform": null,
+    "desc": {
+      "zh": "日月神教黑木崖外门弟子所修内功心法，劲力雄猛，可运功疗伤。",
+      "en": "Sun Moon Cult outer Neigong cultivating fierce, driving Qi."
+    }
+  },
+  {
+    "id": "heifeng_lueying_dodge",
+    "name": {
+      "zh": "黑风掠影步",
+      "en": "Blackwind Shadow-Skimming Steps"
+    },
+    "category": "special",
+    "slot": "dodge",
+    "base_skill": "basic_dodge",
+    "attr": "dex",
+    "tier": 2,
+    "tier_name": {
+      "zh": "二阶·名门正宗",
+      "en": "Tier 2 · Orthodox Sect"
+    },
+    "difficulty": 1.3,
+    "power_bonus": 3,
+    "requirements": {
+      "min_exp": 60,
+      "min_int": 15,
+      "min_potential": 30
+    },
+    "max_level": 60,
+    "requires_weapon_type": null,
+    "unlocks_exert": null,
+    "perform": null,
+    "desc": {
+      "zh": "日月神教外门轻功身法，掠影如夜风扫崖，迅疾诡秘。",
+      "en": "Sun Moon Cult outer Qinggong skimming across cliff edges like night wind."
+    }
+  }
+]

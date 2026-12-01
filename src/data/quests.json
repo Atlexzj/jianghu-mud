@@ -1,0 +1,220 @@
+[
+  {
+    "id": "find_sewing_kit",
+    "name": {
+      "zh": "寻回针线包",
+      "en": "Lost Sewing Kit"
+    },
+    "giver": "granny_zhang",
+    "type": "find_item",
+    "item_id": "sewing_kit",
+    "spawn_rooms": [
+      "square",
+      "well",
+      "inn"
+    ],
+    "daily_limit": 1,
+    "rewards": {
+      "exp": 20,
+      "potential": 25,
+      "silver": 2
+    },
+    "desc": {
+      "zh": "替张阿婆寻回遗落在青石广场、镇东古井或悦来客栈的针线包。",
+      "en": "Recover Granny Zhang's lost sewing kit from Bluestone Square, East Village Well, or Yuelai Inn."
+    }
+  },
+  {
+    "id": "deliver_herbs",
+    "name": {
+      "zh": "药铺送药",
+      "en": "Herb Delivery"
+    },
+    "giver": "shopkeeper",
+    "type": "deliver_item",
+    "item_id": "herb_parcel",
+    "possible_recipients": [
+      "granny_zhang",
+      "master_lin"
+    ],
+    "daily_limit": 3,
+    "rewards": {
+      "exp": 20,
+      "potential": 25,
+      "silver": 3
+    },
+    "desc": {
+      "zh": "替回春药铺掌柜将草药包送交指定街坊（张阿婆或林教头）。",
+      "en": "Deliver an herb parcel from Huichun Apothecary to the designated recipient (Granny Zhang or Instructor Lin)."
+    }
+  },
+  {
+    "id": "fetch_water",
+    "name": {
+      "zh": "客栈打水",
+      "en": "Fetch Well Water"
+    },
+    "giver": "xiaoer",
+    "type": "fetch_action",
+    "item_id": "water_bucket",
+    "action_room": "well",
+    "action_cost": {
+      "ke": 2,
+      "food": 15,
+      "jingli": 10
+    },
+    "daily_limit": 3,
+    "rewards": {
+      "exp": 15,
+      "potential": 20,
+      "silver": 3
+    },
+    "desc": {
+      "zh": "替悦来客栈店小二赴镇东古井打水（take water_bucket，耗 15 饱食、10 精力、推 2 刻）并提回客栈。",
+      "en": "Draw well water at East Village Well (take water_bucket; costs 15 Food, 10 Jingli, 2 Ke) and bring it back to Xiao'er."
+    }
+  },
+  {
+    "id": "fuwei_crisis",
+    "name": {
+      "zh": "福威镖局灭门之劫",
+      "en": "Crisis at Fuwei Escort Agency"
+    },
+    "giver": "lin_zhennan",
+    "type": "story_branch",
+    "target_npc": "yu_canghai",
+    "daily_limit": 1,
+    "rewards": {
+      "exp": 150,
+      "potential": 150,
+      "silver": 50
+    },
+    "if_branches": {
+      "canon": "放任青城派围剿，自向阳巷老宅寻得《辟邪剑谱》线索。",
+      "if_save": "在福州截杀余沧海，力保林震南夫妇与福威镖局免遭灭门（触发 fuwei_saved）。"
+    },
+    "desc": {
+      "zh": "青城派余沧海觊觎林家《辟邪剑谱》围逼福州。可依原著探向阳巷线索，或截杀余沧海改写福威镖局灭门之劫。",
+      "en": "Yu Canghai threatens Fuwei Escort Agency for the Bixie Manual. Follow canon to Xiangyang Lane or slay Yu Canghai to save the Lin family."
+    }
+  },
+  {
+    "id": "golden_basin",
+    "name": {
+      "zh": "衡阳金盆洗手大会",
+      "en": "Hengyang Golden Basin Ceremony"
+    },
+    "giver": "liu_zhengfeng",
+    "type": "story_branch",
+    "target_npc": "fei_bin",
+    "daily_limit": 1,
+    "rewards": {
+      "exp": 180,
+      "potential": 180,
+      "silver": 60
+    },
+    "if_branches": {
+      "canon": "见证刘正风与曲洋合奏赴死，受托保管《笑傲江湖》曲谱。",
+      "if_save": "于刘府击杀嵩山派费彬，保下刘正风与曲洋全身而退（触发 liu_qu_saved）。"
+    },
+    "desc": {
+      "zh": "刘正风筹备金盆洗手，嵩山派大嵩阳手费彬率众阻挠。可见证琴箫绝响，或击败费彬改写刘曲二人命运。",
+      "en": "Songshan's Fei Bin storms Liu Zhengfeng's retirement ceremony. Witness the tragic duet or defeat Fei Bin to save both Liu Zhengfeng and Qu Yang."
+    }
+  },
+  {
+    "id": "siguo_sword",
+    "name": {
+      "zh": "思过崖剑宗奇遇",
+      "en": "Repentance Cliff Sword Legacy"
+    },
+    "giver": "linghu_chong",
+    "type": "story_branch",
+    "target_npc": "feng_qingyang",
+    "daily_limit": 1,
+    "rewards": {
+      "exp": 200,
+      "potential": 220,
+      "silver": 40
+    },
+    "if_branches": {
+      "canon": "登上华山思过崖拜见风清扬，观摩五岳石壁破招并习得独孤九剑。",
+      "if_expose": "查明岳不群暗夺剑谱之谋，可选择提前揭穿或正面交锋（触发 yue_exposed）。"
+    },
+    "desc": {
+      "zh": "赴华山思过崖参悟石壁剑招并向风清扬求教独孤九剑，亦可暗中查证岳不群“君子剑”背后的伪善图谋。",
+      "en": "Ascend Repentance Cliff to learn Dugu Nine Swords from Feng Qingyang, and decide whether to expose Yue Buqun's hypocrisy early."
+    }
+  },
+  {
+    "id": "meizhuang_rescue",
+    "name": {
+      "zh": "西湖梅庄地牢秘事",
+      "en": "Secret of West Lake Plum Manor"
+    },
+    "giver": "ren_yingying",
+    "type": "story_branch",
+    "target_npc": "huangzhonggong",
+    "daily_limit": 1,
+    "rewards": {
+      "exp": 220,
+      "potential": 220,
+      "silver": 80
+    },
+    "if_branches": {
+      "canon": "击败黄钟公，助向问天自西湖水牢救出任我行并习得吸星大法线索。",
+      "if_contain": "探明魔教内幕后选择不放任我行脱困，另行直捣黑木崖。"
+    },
+    "desc": {
+      "zh": "受洛阳绿竹巷任盈盈所托前往杭州西湖梅庄，查探地牢囚徒任我行之秘；放虎归山或另作决断皆由你选。",
+      "en": "Investigate Plum Manor at West Lake for Ren Yingying—free Ren Woxing from the dungeon or chart your own IF course."
+    }
+  },
+  {
+    "id": "heimuya_battle",
+    "name": {
+      "zh": "黑木崖决战东方不败",
+      "en": "Showdown at Black Wood Cliff"
+    },
+    "giver": "xiang_wentian",
+    "type": "story_branch",
+    "target_npc": "dongfang_bubai",
+    "daily_limit": 1,
+    "rewards": {
+      "exp": 350,
+      "potential": 350,
+      "silver": 150
+    },
+    "if_branches": {
+      "canon": "登上黑木崖成德殿力战东方不败，夺得紫禁大内密令，揭开深宫黑手真相。",
+      "if_truth": "从东方不败与方证大师处拼合《葵花宝典》源头，直指大内半仙黄裳（触发 palace_unlocked）。"
+    },
+    "desc": {
+      "zh": "决战黑木崖东方不败，追查《葵花宝典》与《辟邪剑法》流落江湖的真正幕后黑手。",
+      "en": "Confront Dongfang Bubai atop Black Wood Cliff and uncover the imperial secret behind the Sunflower Manual."
+    }
+  },
+  {
+    "id": "palace_finale",
+    "name": {
+      "zh": "深宫斩半仙·终局黄裳",
+      "en": "Imperial Finale: Grand Eunuch Huang Shang"
+    },
+    "giver": "fangzheng",
+    "type": "story_branch",
+    "target_npc": "huang_shang",
+    "daily_limit": 1,
+    "rewards": {
+      "exp": 800,
+      "potential": 800,
+      "silver": 300
+    },
+    "if_branches": {
+      "finale": "持大内密令潜入皇城深宫大内，迎战活了数百年的《葵花宝典》创始人黄裳，终结正魔百年棋局。"
+    },
+    "desc": {
+      "zh": "揭破深宫大太监黄裳数百年暗中操弄江湖之秘，赴皇城深宫大内与其决一死战，为《笑傲江湖》写下终局。",
+      "en": "Enter the Imperial Inner Sanctum to face Huang Shang—the centuries-old demi-immortal creator of the Sunflower Manual—and end his manipulation of the Jianghu."
+    }
+  }
+]
