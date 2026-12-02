@@ -41,6 +41,29 @@ const CITY_INFO = {
 
 const CITY_KEYS = Object.keys(CITY_INFO);
 
+const CITY_BOUNTY_ROOMS = {
+  fuzhou: { street: "fuzhou_street", wharf: "fuzhou_wharf", hideout: "fuzhou_temple" },
+  hengyang: { street: "hengyang_street", wharf: "hengyang_wharf", hideout: "hengyang_valley" },
+  luoyang: { street: "luoyang_street", wharf: "luoyang_wharf", hideout: "luoyang_yang_temple" },
+  meizhuang: { street: "hangzhou_street", wharf: "hangzhou_wharf", hideout: "meizhuang_garden" },
+};
+
+const YAMEN_TARGET_META = {
+  yamen_pickpocket: { spot: "street", must_kill: false, zh: "市井剪绺惯偷", en: "Notorious Market Pickpocket" },
+  yamen_ruffian: { spot: "street", must_kill: false, zh: "欺行恶霸头子", en: "Extorting Street Bully" },
+  yamen_smuggler: { spot: "wharf", must_kill: false, zh: "私盐暗渡主犯", en: "Salt Smuggler Ringleader" },
+  yamen_lost_seal: { spot: "hideout", must_kill: false, zh: "窃印梁上君子", en: "Seal-Stealing Burglar" },
+  yamen_horse_thief: { spot: "hideout", must_kill: false, zh: "城郊盗马贼首", en: "Horse Thief Captain" },
+  yamen_counterfeit: { spot: "street", must_kill: false, zh: "伪银暗坊头目", en: "Counterfeit Den Master" },
+  yamen_bandit_camp: { spot: "hideout", must_kill: true, zh: "近郊劫掠悍匪", en: "Outskirts Bandit Leader" },
+  yamen_abduction: { spot: "street", must_kill: false, zh: "潜伏采花恶贼", en: "Elusive Abductor" },
+  yamen_jailbreak: { spot: "hideout", must_kill: false, zh: "越狱血案重犯", en: "Escaped Martial Felon" },
+  yamen_assassin: { spot: "hideout", must_kill: true, zh: "黑道冷面杀手", en: "Underworld Assassin" },
+  yamen_cult_spy: { spot: "street", must_kill: false, zh: "城中暗桩主事", en: "Covert Spy Ringleader" },
+  yamen_river_pirate: { spot: "wharf", must_kill: true, zh: "近岸水寇巨枭", en: "River Pirate Chief" },
+};
+
+
 export const YAMEN_TASK_POOL = [
   {
     id: "yamen_pickpocket",
@@ -472,10 +495,14 @@ function spawnDynamicBanditNpc(save, { npcId, nameZh, nameEn, roomId, tier, task
     voice: {
       zh: role === "lair_bandit"
         ? "凶悍阴鸷的贼窝头目，正守着劫来的镖货，见生人闯入便拔刀相向。"
-        : "拦路劫镖的绿林悍匪，挥刀喝止镖车，企图强夺货物！",
+        : role === "yamen_target"
+          ? "官府海捕文书上的通缉要犯，正鬼祟潜伏在此处，察觉官府气息便欲负隅顽抗！"
+          : "拦路劫镖的绿林悍匪，挥刀喝止镖车，企图强夺货物！",
       en: role === "lair_bandit"
         ? "A ruthless bandit leader guarding stolen escort cargo inside the hidden lair."
-        : "A fierce highway bandit blocking the road to hijack the escort shipment!",
+        : role === "yamen_target"
+          ? "A wanted fugitive from the local Yamen bounty board, lurking here right now and ready to resist capture!"
+          : "A fierce highway bandit blocking the road to hijack the escort shipment!",
     },
     rewards: { exp: 20 * tier, potential: 15 * tier, silver: 5 * tier },
     respawn_shichen: null,
@@ -743,6 +770,9 @@ function settleBoardTaskRewards(save, task, room, rng, worldData, lang = "zh") {
   if (task.ambush_npc_id) {
     cleanupDynamicNpc(save, task.ambush_npc_id);
   }
+  if (task.bounty_npc_id) {
+    cleanupDynamicNpc(save, task.bounty_npc_id);
+  }
 
   // Grant silver, exp, potential
   save.player.silver = (save.player.silver ?? 0) + task.silver_reward;
@@ -904,13 +934,46 @@ export function acceptBoardTask(save, room, taskId, rng, lang = "zh") {
           : `【立刻停步交还玩家】已接下前往${record.target_city_name}的护镖委托。请先描写起镖准备并等玩家决定何时出发与走哪条路，严禁替玩家自动赶路！`,
     };
   } else {
+    const meta = YAMEN_TARGET_META[record.template_id] || {
+      spot: "hideout",
+      must_kill: false,
+      zh: "本城通缉要犯",
+      en: "Wanted Local Fugitive",
+    };
+    const citySpots = CITY_BOUNTY_ROOMS[record.city_id] || {};
+    const targetRoomId = citySpots[meta.spot] || citySpots.hideout || room.id;
+    const suffix = hashString32(record.instance_id).toString(36).slice(0, 6);
+    const bountyNpcId = `yamen_target_${suffix}`;
+    spawnDynamicBanditNpc(save, {
+      npcId: bountyNpcId,
+      nameZh: meta.zh,
+      nameEn: meta.en,
+      roomId: targetRoomId,
+      tier: record.tier,
+      taskId: record.instance_id,
+      role: "yamen_target",
+    });
+    record.bounty_npc_id = bountyNpcId;
+    record.bounty_room_id = targetRoomId;
+    record.bounty_defeated = false;
+    record.bounty_bypassed = false;
+    record.must_kill = Boolean(meta.must_kill);
     extra = {
       local_only_city: true,
+      bounty_npc_id: bountyNpcId,
+      bounty_npc_name: lang === "en" ? meta.en : meta.zh,
+      bounty_room_id: targetRoomId,
+      must_kill: Boolean(meta.must_kill),
+      target_present_now: true,
       stop_and_await_player: true,
+      reference_commands: {
+        engage: `fight ${bountyNpcId} --mode kill`,
+        ...(meta.must_kill ? {} : { stealth_capture: `check --skill dodge --target ${bountyNpcId} --tactic stealth` }),
+      },
       gm_pacing:
         lang === "en"
-          ? `STOP HERE and hand control back to the player! Describe taking the local bounty in ${record.target_city_name} and wait for the player's next move.`
-          : `【立刻停步交还玩家】已揭下${record.target_city_name}本城悬赏。请描写榜文细节并交还控制权，严禁替玩家直接办案结算！`,
+          ? `STOP HERE and hand control back to the player! The wanted target (${meta.en}, ${bountyNpcId}) is ALREADY lurking at ${targetRoomId} right now (do NOT tell the player they must wait until night!). Describe the bounty notice and clue pointing toward ${targetRoomId}, and wait for the player's next move.`
+          : `【立刻停步交还玩家】已揭下${record.target_city_name}本城悬赏！目标「${meta.zh}」（${bountyNpcId}）已即刻潜伏在本城 ${targetRoomId}（全天候在场，严禁编造“必须等到深夜才出现”导致玩家空等）。请先描写榜文与线索，交还控制权，严禁替玩家赶路或办案！`,
     };
   }
 
@@ -938,6 +1001,13 @@ export function completeBoardTask(save, room, taskId, rng, worldData, lang = "zh
         ERROR_CODES.ACTION_FORBIDDEN_IN_ROOM,
         `This Yamen bounty belongs strictly to ${cityName}; you must be inside ${cityName} to settle it.`,
         `Return to ${cityName} and run: story board complete ${task.instance_id}`
+      );
+    }
+    if (task.bounty_npc_id && !task.bounty_defeated && !task.bounty_bypassed) {
+      throw new SoftError(
+        ERROR_CODES.ACTION_FORBIDDEN_IN_ROOM,
+        `The wanted target (${task.bounty_npc_id}) is still at large in ${task.bounty_room_id}!`,
+        `Track down ${task.bounty_npc_id} at ${task.bounty_room_id} and defeat them (or use --tactic stealth if non-lethal).`
       );
     }
     return settleBoardTaskRewards(save, task, room, rng, worldData, lang);
@@ -1009,6 +1079,9 @@ export function abandonBoardTask(save, taskId) {
   if (removed.ambush_npc_id) {
     cleanupDynamicNpc(save, removed.ambush_npc_id);
   }
+  if (removed.bounty_npc_id) {
+    cleanupDynamicNpc(save, removed.bounty_npc_id);
+  }
   return { abandoned_task_id: removed.instance_id, title: removed.title };
 }
 
@@ -1042,6 +1115,20 @@ export function onBoardCombatVictory(save, npcTpl, worldData, rng, lang = "zh") 
         lang === "en"
           ? "The Bandit Lair guards have been defeated! Inform the player that they can carefully search the hideout (look --search) for the Lost Cargo, and WAIT for the player's input."
           : "贼窝盗贼已伏诛！请向玩家提示此处可仔细搜索以寻找“失去的货物”，然后停步等待玩家亲自下令搜索，勿代为执行。",
+    });
+  } else if (npcTpl.board_role === "yamen_target" && task.board_type === "yamen") {
+    task.bounty_defeated = true;
+    const room = worldData.roomsById?.[save.player.room_id];
+    const settled = settleBoardTaskRewards(save, task, room, rng, worldData, lang);
+    events.push({
+      type: "BOARD_YAMEN_COMPLETED",
+      task_id: task.instance_id,
+      bounty_npc_id: npcTpl.id,
+      rewards: settled.rewards,
+      detail:
+        lang === "en"
+          ? `Bounty target ${npcTpl.name.en ?? npcTpl.name.zh} apprehended! Local Yamen bounty "${task.title}" settled immediately (+${settled.rewards.silver} silver).`
+          : `要犯「${npcTpl.name.zh}」已伏诛！本城悬赏「${task.title}」当场直接结算赏银 +${settled.rewards.silver} 两！`,
     });
   } else if (npcTpl.board_role === "escort_ambush" && task.category === "escort") {
     task.ambush_defeated = true;
@@ -1094,6 +1181,34 @@ export function onBoardStealthSuccess(save, npcTpl, worldData, rng, lang = "zh")
           ? "You slipped past the bandit guard completely undetected! Inform the player they can now quietly search for the Lost Cargo (look --search) without fighting, and WAIT for the player's next command."
           : "你凭借高超身法悄无声息地避开了贼窝看守！请告知玩家现已可趁其不备仔细搜索并窃取“失去的货物”（look --search），然后停步等待玩家下达下一步指令。",
     });
+  } else if (npcTpl.board_role === "yamen_target" && task.board_type === "yamen") {
+    if (task.must_kill) {
+      events.push({
+        type: "BOARD_YAMEN_MUST_KILL",
+        task_id: task.instance_id,
+        npc_id: npcTpl.id,
+        stop_and_await_player: true,
+        detail:
+          lang === "en"
+            ? `You slipped past ${npcTpl.name.en ?? npcTpl.name.zh}, but this bounty explicitly requires defeating them in combat.`
+            : `你虽悄然避开了「${npcTpl.name.zh}」，但此悬赏明令须正面剿除首恶，仍须出手将其拿下。`,
+      });
+    } else {
+      task.bounty_bypassed = true;
+      const room = worldData.roomsById?.[save.player.room_id];
+      const settled = settleBoardTaskRewards(save, task, room, rng, worldData, lang);
+      events.push({
+        type: "BOARD_YAMEN_COMPLETED",
+        task_id: task.instance_id,
+        bounty_npc_id: npcTpl.id,
+        stealth_resolved: true,
+        rewards: settled.rewards,
+        detail:
+          lang === "en"
+            ? `You outmaneuvered and subdued ${npcTpl.name.en ?? npcTpl.name.zh} without bloodshed! Local Yamen bounty "${task.title}" settled immediately (+${settled.rewards.silver} silver).`
+            : `你凭高超身法悄无声息制伏/起赃，顺利拿下「${npcTpl.name.zh}」！本城悬赏「${task.title}」当场结算赏银 +${settled.rewards.silver} 两！`,
+      });
+    }
   } else if (npcTpl.board_role === "escort_ambush" && task.category === "escort") {
     task.ambush_bypassed = true;
     const room = worldData.roomsById?.[save.player.room_id];

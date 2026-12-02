@@ -2146,22 +2146,46 @@ test("City Yamen bounty boards & Escort Agencies (护镖/寻镖): local Yamen di
     const firstBounty = listYamen.data.board.tasks[0];
     const silverBeforeBounty = listYamen.hud.silver;
 
-    assert.equal(runCli(["story", "board", "accept", firstBounty.task_id], tmpDir).ok, true);
+    const accYamen = runCli(["story", "board", "accept", firstBounty.task_id], tmpDir);
+    assert.equal(accYamen.ok, true);
+    assert.ok(accYamen.data.bounty_npc_id, "accepting Yamen bounty must spawn a real target NPC");
+    assert.ok(accYamen.data.bounty_room_id, "accepting Yamen bounty must report target room_id");
+    assert.equal(accYamen.data.target_present_now, true);
 
-    // Move to another room in Fuzhou (fuzhou_street) -> MUST settle directly without returning to Yamen
-    assert.equal(runCli(["go", "south"], tmpDir).ok, true); // fuzhou
-    assert.equal(runCli(["go", "west"], tmpDir).ok, true);  // fuzhou_street
-    const compYamen = runCli(["story", "board", "complete", firstBounty.task_id], tmpDir);
-    assert.equal(compYamen.ok, true);
-    assert.equal(compYamen.data.rewards.silver, firstBounty.silver_reward);
-    assert.equal(compYamen.data.rewards.chief_npc_id, "yamen_head_fuzhou");
-    assert.ok(compYamen.data.rewards.bonus_item?.id);
-    assert.equal(compYamen.hud.silver, silverBeforeBounty + firstBounty.silver_reward);
+    // Premature complete before apprehending the spawned target NPC must be blocked
+    const prematureYamen = runCli(["story", "board", "complete", firstBounty.task_id], tmpDir);
+    assert.equal(prematureYamen.ok, false);
+
+    // Move to the spawned target room in Fuzhou -> look MUST immediately show the live fugitive NPC!
+    const pBounty = JSON.parse(fs.readFileSync(playerPath, "utf8"));
+    pBounty.room_id = accYamen.data.bounty_room_id;
+    fs.writeFileSync(playerPath, JSON.stringify(pBounty, null, 2));
+    const lookTargetRoom = runCli(["look"], tmpDir);
+    assert.equal(lookTargetRoom.ok, true);
+    assert.ok(
+      (lookTargetRoom.data.npcs || []).some((n) => n.id === accYamen.data.bounty_npc_id),
+      "spawned Yamen fugitive NPC must be visible on look right away"
+    );
+
+    // Defeat the fugitive -> MUST auto-settle local Yamen bounty immediately without returning to Yamen!
+    let fightYamen = null;
+    for (let i = 0; i < 6; i += 1) {
+      fightYamen = runCli(["fight", accYamen.data.bounty_npc_id, "--mode", "kill", "--action", "yujian"], tmpDir);
+      assert.equal(fightYamen.ok, true);
+      if (fightYamen.events.some((e) => e.type === "BOARD_YAMEN_COMPLETED")) break;
+    }
+    const yamenEv = fightYamen.events.find((e) => e.type === "BOARD_YAMEN_COMPLETED");
+    assert.ok(yamenEv, "defeating Yamen fugitive must immediately emit BOARD_YAMEN_COMPLETED");
+    assert.equal(yamenEv.rewards.silver, firstBounty.silver_reward);
+    assert.equal(yamenEv.rewards.chief_npc_id, "yamen_head_fuzhou");
+    assert.ok(yamenEv.rewards.bonus_item?.id);
+    assert.ok(fightYamen.hud.silver >= silverBeforeBounty + firstBounty.silver_reward);
+    const wAfterYamen = JSON.parse(fs.readFileSync(worldPath, "utf8"));
+    assert.equal(wAfterYamen.dynamic_npcs?.[accYamen.data.bounty_npc_id], undefined, "Yamen target NPC should be cleaned up");
 
     // =========================================================================
     // RULE 2: Escort Recover (寻镖) -> temp Bandit Lair -> fight bandit -> look --search for Lost Cargo -> return to Escort Agency -> settle & remove lair
     // =========================================================================
-    assert.equal(runCli(["go", "east"], tmpDir).ok, true); // back to fuzhou (福威镖局)
     // Find a recover task on one of the 4 escort agencies (guaranteed across 4 boards)
     let recoverTask = null;
     let recoverAgencyRoom = null;
