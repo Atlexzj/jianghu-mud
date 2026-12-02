@@ -1,0 +1,322 @@
+[
+  {
+    "id": "heimuya",
+    "region": "heimuya",
+    "region_name": {
+      "zh": "黑木崖",
+      "en": "Black Wood Cliff"
+    },
+    "world_coord": {
+      "x": 4,
+      "y": 0
+    },
+    "has_port": true,
+    "is_hub": true,
+    "name": {
+      "zh": "黑木崖·成德殿",
+      "en": "Black Wood Cliff · Hall of Virtue"
+    },
+    "coord": {
+      "x": 1,
+      "y": 1
+    },
+    "exits": {
+      "north": "heimuya_garden",
+      "west": "heimuya_hall",
+      "east": "heimuya_chamber",
+      "south": "heimuya_basket"
+    },
+    "can_rest": false,
+    "rest_cost": null,
+    "can_train": false,
+    "can_refill": false,
+    "desc": {
+      "zh": "日月神教总坛黑木崖，峭壁如削，临近大河渡口。成德殿深处红帷摇曳，东方不败凭《葵花宝典》残本威震天下，却也只是深宫棋局中的一枚棋子。",
+      "en": "The towering headquarters of the Sun Moon Holy Cult. Inside crimson curtains awaits Dongfang Bubai—master of the Sunflower Manual remnant, yet unknowingly a piece in a deeper imperial game."
+    },
+    "env_hints": {
+      "zh": [
+        "峭壁吊篮",
+        "绣花红帷",
+        "成德大殿"
+      ],
+      "en": [
+        "cliffside winch basket",
+        "crimson embroidery curtains",
+        "Hall of Virtue"
+      ]
+    }
+  },
+  {
+    "id": "heimuya_garden",
+    "region": "heimuya",
+    "region_name": {
+      "zh": "黑木崖",
+      "en": "Black Wood Cliff"
+    },
+    "world_coord": {
+      "x": 4,
+      "y": 0
+    },
+    "has_port": false,
+    "is_hub": false,
+    "name": {
+      "zh": "黑木崖·后山绣花小园",
+      "en": "Black Wood Cliff · Rear Embroidery Garden"
+    },
+    "coord": {
+      "x": 1,
+      "y": 0
+    },
+    "exits": {
+      "south": "heimuya"
+    },
+    "can_rest": false,
+    "rest_cost": null,
+    "can_train": true,
+    "can_refill": true,
+    "desc": {
+      "zh": "成德殿后一处粉墙花影、脂粉幽香的精致小花园，亭台水榭间垂着大红锦帷。原著中东方不败隐居于此刺绣，以一根绣花针独战令狐冲、任我行、向问天三大高手。",
+      "en": "A perfumed, walled garden behind the Hall of Virtue draped in crimson silk curtains. Here Dongfang Bubai lived in seclusion with an embroidery needle, famously fighting Linghu Chong, Ren Woxing, and Xiang Wentian at once."
+    },
+    "env_hints": {
+      "zh": [
+        "大红锦帷",
+        "绣花绷架",
+        "假山花亭"
+      ],
+      "en": [
+        "crimson silk curtains",
+        "embroidery frame",
+        "rockery pavilion"
+      ]
+    }
+  },
+  {
+    "id": "heimuya_hall",
+    "region": "heimuya",
+    "region_name": {
+      "zh": "黑木崖",
+      "en": "Black Wood Cliff"
+    },
+    "world_coord": {
+      "x": 4,
+      "y": 0
+    },
+    "has_port": false,
+    "is_hub": false,
+    "name": {
+      "zh": "黑木崖·青龙堂分坛",
+      "en": "Black Wood Cliff · Azure Dragon Hall"
+    },
+    "coord": {
+      "x": 0,
+      "y": 1
+    },
+    "exits": {
+      "east": "heimuya"
+    },
+    "can_rest": false,
+    "rest_cost": null,
+    "can_train": true,
+    "can_refill": false,
+    "desc": {
+      "zh": "日月神教崖上重兵驻守的堂口，厅内悬着日月圣火旗，兵器架上寒光凛凛，教众巡逻森严。",
+      "en": "A heavily garrisoned Sun-Moon Sect branch hall beneath blazing sun-and-moon banners, lined with razor-sharp weapon racks."
+    },
+    "env_hints": {
+      "zh": [
+        "日月圣旗",
+        "寒光兵架",
+        "神教哨岗"
+      ],
+      "en": [
+        "Sun-Moon banners",
+        "gleaming weapon racks",
+        "sect sentries"
+      ]
+    }
+  },
+  {
+    "id": "heimuya_chamber",
+    "region": "heimuya",
+    "region_name": {
+      "zh": "黑木崖",
+      "en": "Black Wood Cliff"
+    },
+    "world_coord": {
+      "x": 4,
+      "y": 0
+    },
+    "has_port": false,
+    "is_hub": false,
+    "name": {
+      "zh": "黑木崖·神教偏殿静室",
+      "en": "Black Wood Cliff · Side Sanctum"
+    },
+    "coord": {
+      "x": 2,
+      "y": 1
+    },
+    "exits": {
+      "west": "heimuya"
+    },
+    "can_rest": true,
+    "rest_cost": 0,
+    "can_train": true,
+    "can_refill": true,
+    "desc": {
+      "zh": "成德殿东侧供教中香主与长老议事歇息的幽静石殿，熏炉青烟袅袅，屏风后隐有密道暗格。",
+      "en": "A quiet stone side chamber east of the Hall of Virtue used by sect elders for rest and private counsel."
+    },
+    "env_hints": {
+      "zh": [
+        "青铜熏炉",
+        "漆金屏风",
+        "石榻茶案"
+      ],
+      "en": [
+        "bronze censer",
+        "lacquered screen",
+        "stone couch and tea table"
+      ]
+    }
+  },
+  {
+    "id": "heimuya_basket",
+    "region": "heimuya",
+    "region_name": {
+      "zh": "黑木崖",
+      "en": "Black Wood Cliff"
+    },
+    "world_coord": {
+      "x": 4,
+      "y": 0
+    },
+    "has_port": false,
+    "is_hub": false,
+    "name": {
+      "zh": "黑木崖·悬崖绞盘吊篮",
+      "en": "Black Wood Cliff · Cliffside Winch Basket"
+    },
+    "coord": {
+      "x": 1,
+      "y": 2
+    },
+    "exits": {
+      "north": "heimuya",
+      "south": "heimuya_foot"
+    },
+    "can_rest": false,
+    "rest_cost": null,
+    "can_train": false,
+    "can_refill": false,
+    "desc": {
+      "zh": "千尺绝壁之上唯一的登崖险道，粗大铁索牵引着一只大竹篮悬空升降。山风呼啸，俯瞰深渊令人心惊胆战。",
+      "en": "The sole perilous ascent up the thousand-foot sheer cliff: a large wicker basket hoisted by thick iron cables over a dizzying abyss."
+    },
+    "env_hints": {
+      "zh": [
+        "铁索绞盘",
+        "悬空竹篮",
+        "千尺绝壁"
+      ],
+      "en": [
+        "iron winch cables",
+        "hanging wicker basket",
+        "sheer cliffside"
+      ]
+    }
+  },
+  {
+    "id": "heimuya_foot",
+    "region": "heimuya",
+    "region_name": {
+      "zh": "黑木崖",
+      "en": "Black Wood Cliff"
+    },
+    "world_coord": {
+      "x": 4,
+      "y": 0
+    },
+    "has_port": false,
+    "is_hub": false,
+    "name": {
+      "zh": "黑木崖下·平定州集镇",
+      "en": "Black Wood Cliff · Pingding Foothill Town"
+    },
+    "coord": {
+      "x": 1,
+      "y": 3
+    },
+    "exits": {
+      "north": "heimuya_basket",
+      "east": "heimuya_wharf"
+    },
+    "can_rest": true,
+    "rest_cost": 3,
+    "can_train": false,
+    "can_refill": true,
+    "desc": {
+      "zh": "黑木崖脚下的平定州边镇，客栈与酒肆里三教九流混杂，暗中遍布日月神教眼线，亦是江湖客登崖前最后的落脚补给地。",
+      "en": "The frontier town of Pingding beneath Black Wood Cliff, filled with inns, taverns, and discreet Sun-Moon Sect lookouts—the last supply stop before ascending the cliff."
+    },
+    "env_hints": {
+      "zh": [
+        "边镇客栈",
+        "暗哨酒肆",
+        "马匹草料"
+      ],
+      "en": [
+        "frontier inn",
+        "watchful tavern",
+        "horse fodder"
+      ]
+    }
+  },
+  {
+    "id": "heimuya_wharf",
+    "region": "heimuya",
+    "region_name": {
+      "zh": "黑木崖",
+      "en": "Black Wood Cliff"
+    },
+    "world_coord": {
+      "x": 4,
+      "y": 0
+    },
+    "has_port": true,
+    "is_hub": false,
+    "name": {
+      "zh": "黑木崖·汾水渡口",
+      "en": "Black Wood Cliff · Fen River Wharf"
+    },
+    "coord": {
+      "x": 2,
+      "y": 3
+    },
+    "exits": {
+      "west": "heimuya_foot"
+    },
+    "can_rest": false,
+    "rest_cost": null,
+    "can_train": false,
+    "can_refill": true,
+    "desc": {
+      "zh": "平定州东侧通往河道的水运渡口，泊着日月神教的快船与商舟，水路四通八达。",
+      "en": "The river landing east of Pingding Town moored with swift Sun-Moon Sect cutters and merchant boats."
+    },
+    "env_hints": {
+      "zh": [
+        "神教快船",
+        "河畔栈桥",
+        "渡口灯笼"
+      ],
+      "en": [
+        "sect swift boats",
+        "river jetty",
+        "wharf lanterns"
+      ]
+    }
+  }
+]

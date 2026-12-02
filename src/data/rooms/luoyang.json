@@ -1,0 +1,504 @@
+[
+  {
+    "id": "luoyang",
+    "region": "luoyang",
+    "region_name": {
+      "zh": "洛阳",
+      "en": "Luoyang"
+    },
+    "world_coord": {
+      "x": 2,
+      "y": 1
+    },
+    "has_port": true,
+    "is_hub": true,
+    "name": {
+      "zh": "洛阳·绿竹巷",
+      "en": "Luoyang · Green Bamboo Lane"
+    },
+    "coord": {
+      "x": 2,
+      "y": 1
+    },
+    "exits": {
+      "west": "luoyang_street",
+      "north": "luoyang_wang_manor",
+      "east": "luoyang_wharf",
+      "south": "luoyang_dojo"
+    },
+    "can_rest": true,
+    "rest_cost": 3,
+    "can_train": true,
+    "can_refill": true,
+    "desc": {
+      "zh": "洛阳城东僻静竹巷，临近黄河漕运渡口。竹舍内琴声清越，日月神教圣姑任盈盈隐居于此，以《清心普善咒》抚平江湖戾气。",
+      "en": "A tranquil bamboo lane in eastern Luoyang near the Yellow River wharf. Inside the bamboo hut, Sun Moon Saintess Ren Yingying plays calming melodies."
+    },
+    "env_hints": {
+      "zh": [
+        "翠竹小舍",
+        "七弦古琴",
+        "黄河渡口"
+      ],
+      "en": [
+        "bamboo cottage",
+        "seven-string guqin",
+        "Yellow River wharf"
+      ]
+    }
+  },
+  {
+    "id": "luoyang_dojo",
+    "region": "luoyang",
+    "region_name": {
+      "zh": "洛阳",
+      "en": "Luoyang"
+    },
+    "world_coord": {
+      "x": 2,
+      "y": 1
+    },
+    "has_port": false,
+    "is_hub": false,
+    "name": {
+      "zh": "洛阳·河洛金刀武馆",
+      "en": "Luoyang · Heluo Golden-Blade Martial Hall"
+    },
+    "coord": {
+      "x": 2,
+      "y": 2
+    },
+    "exits": {
+      "north": "luoyang"
+    },
+    "can_rest": true,
+    "rest_cost": 0,
+    "can_train": true,
+    "can_refill": false,
+    "desc": {
+      "zh": "洛阳城内的河洛金刀武馆，中州武风鼎盛，场中石锁刀架齐备，王教头在此开馆授徒、以武会友。",
+      "en": "Heluo Golden-Blade Martial Hall in Luoyang, equipped with stone locks and blade racks where Instructor Wang trains travelers."
+    },
+    "env_hints": {
+      "zh": [
+        "石锁",
+        "金刀架",
+        "演武场"
+      ],
+      "en": [
+        "stone locks",
+        "blade rack",
+        "training yard"
+      ]
+    }
+  },
+  {
+    "id": "luoyang_street",
+    "region": "luoyang",
+    "region_name": {
+      "zh": "洛阳",
+      "en": "Luoyang"
+    },
+    "world_coord": {
+      "x": 2,
+      "y": 1
+    },
+    "has_port": false,
+    "is_hub": false,
+    "name": {
+      "zh": "洛阳·东市大街",
+      "en": "Luoyang · East Market Avenue"
+    },
+    "coord": {
+      "x": 1,
+      "y": 1
+    },
+    "exits": {
+      "east": "luoyang",
+      "west": "luoyang_yang_temple",
+      "north": "luoyang_inn",
+      "south": "luoyang_pharmacy"
+    },
+    "can_rest": false,
+    "rest_cost": null,
+    "can_train": false,
+    "can_refill": false,
+    "desc": {
+      "zh": "古都洛阳宽阔规整的青石通衢，车马喧阗，绸缎行、古玩铺与酒旗林立。往东转入清幽的绿竹巷，往西出城门则是荒凉的杨将军庙。",
+      "en": "A wide, stately bluestone avenue in ancient Luoyang bustling with carriages, silk shops, antique stalls, and tavern banners. Green Bamboo Lane lies east, and General Yang's Temple lies outside the west gate."
+    },
+    "env_hints": {
+      "zh": [
+        "古都牌坊",
+        "青石车辙",
+        "繁华商铺"
+      ],
+      "en": [
+        "ancient archway",
+        "wagon-rutted flagstones",
+        "lively shops"
+      ]
+    }
+  },
+  {
+    "id": "luoyang_inn",
+    "region": "luoyang",
+    "region_name": {
+      "zh": "洛阳",
+      "en": "Luoyang"
+    },
+    "world_coord": {
+      "x": 2,
+      "y": 1
+    },
+    "has_port": false,
+    "is_hub": false,
+    "name": {
+      "zh": "洛阳·迎宾客栈",
+      "en": "Luoyang · Yingbin Inn"
+    },
+    "coord": {
+      "x": 1,
+      "y": 0
+    },
+    "exits": {
+      "south": "luoyang_street",
+      "west": "luoyang_yamen"
+    },
+    "can_rest": true,
+    "rest_cost": 4,
+    "can_train": true,
+    "can_refill": true,
+    "desc": {
+      "zh": "洛阳城中规模宏大的三层客栈，后院马厩宽敞，大堂高悬牡丹屏风。中州各地的豪客、行商与赴会群侠多在此落脚。",
+      "en": "A grand three-story inn in central Luoyang with spacious stables and a peony screen in the hall, favored by merchants and wandering martial artists across the Central Plains."
+    },
+    "env_hints": {
+      "zh": [
+        "牡丹屏风",
+        "宽敞马厩",
+        "二楼客房"
+      ],
+      "en": [
+        "peony screen",
+        "spacious stables",
+        "upstairs guest rooms"
+      ]
+    }
+  },
+  {
+    "id": "luoyang_pharmacy",
+    "region": "luoyang",
+    "region_name": {
+      "zh": "洛阳",
+      "en": "Luoyang"
+    },
+    "world_coord": {
+      "x": 2,
+      "y": 1
+    },
+    "has_port": false,
+    "is_hub": false,
+    "name": {
+      "zh": "洛阳·河洛医馆",
+      "en": "Luoyang · Heluo Clinic & Apothecary"
+    },
+    "coord": {
+      "x": 1,
+      "y": 2
+    },
+    "exits": {
+      "north": "luoyang_street",
+      "south": "luoyang_teahouse"
+    },
+    "can_rest": false,
+    "rest_cost": null,
+    "can_train": false,
+    "can_refill": false,
+    "desc": {
+      "zh": "东市南侧颇具声望的老医馆，堂内悬挂「妙手回春」金字匾额，药童正忙着抓药煎汤，柜台备有各类伤药补剂。",
+      "en": "A respected apothecary and clinic south of East Market, hung with a gilded plaque and staffed by busy apprentices brewing tonics and wound remedies."
+    },
+    "env_hints": {
+      "zh": [
+        "悬壶金匾",
+        "煎药砂锅",
+        "乌木药橱"
+      ],
+      "en": [
+        "gilded clinic plaque",
+        "herbal decoction pots",
+        "ebony medicine chest"
+      ]
+    }
+  },
+  {
+    "id": "luoyang_teahouse",
+    "region": "luoyang",
+    "region_name": {
+      "zh": "洛阳",
+      "en": "Luoyang"
+    },
+    "world_coord": {
+      "x": 2,
+      "y": 1
+    },
+    "has_port": false,
+    "is_hub": false,
+    "name": {
+      "zh": "洛阳·洛水茶肆",
+      "en": "Luoyang · Luo River Teahouse"
+    },
+    "coord": {
+      "x": 1,
+      "y": 3
+    },
+    "exits": {
+      "north": "luoyang_pharmacy"
+    },
+    "can_rest": true,
+    "rest_cost": 1,
+    "can_train": false,
+    "can_refill": true,
+    "desc": {
+      "zh": "临近洛水桥头的一处热闹茶楼，说书人正拍案讲述中州武林逸闻，茶客三五成群，最适合打听洛阳城与江湖消息。",
+      "en": "A lively teahouse near the Luo River bridge where storytellers recount Central Plains martial lore over steaming pots of tea—ideal for gathering local news."
+    },
+    "env_hints": {
+      "zh": [
+        "说书木台",
+        "紫砂茶壶",
+        "临河花窗"
+      ],
+      "en": [
+        "storyteller's platform",
+        "clay teapots",
+        "riverfront lattice windows"
+      ]
+    }
+  },
+  {
+    "id": "luoyang_wang_manor",
+    "region": "luoyang",
+    "region_name": {
+      "zh": "洛阳",
+      "en": "Luoyang"
+    },
+    "world_coord": {
+      "x": 2,
+      "y": 1
+    },
+    "has_port": false,
+    "is_hub": false,
+    "name": {
+      "zh": "洛阳·金刀王家家宅",
+      "en": "Luoyang · Golden-Blade Wang Manor"
+    },
+    "coord": {
+      "x": 2,
+      "y": 0
+    },
+    "exits": {
+      "south": "luoyang"
+    },
+    "can_rest": true,
+    "rest_cost": 0,
+    "can_train": true,
+    "can_refill": true,
+    "desc": {
+      "zh": "「金刀无敌」王元霸的豪阔府邸，朱漆大门前立着一对汉白玉石狮，门匾金光耀眼。府内庭院深邃，家丁护院佩刀巡逻，乃林平之外祖家所在。",
+      "en": "The imposing residence of 'Invincible Golden-Blade' Wang Yuanba, guarded by white marble lions and armed retainers. Deep courtyards mark the seat of Lin Pingzhi's maternal clan."
+    },
+    "env_hints": {
+      "zh": [
+        "汉白玉狮",
+        "金刀匾额",
+        "深宅回廊"
+      ],
+      "en": [
+        "marble lions",
+        "Golden-Blade plaque",
+        "deep manor corridors"
+      ]
+    }
+  },
+  {
+    "id": "luoyang_wharf",
+    "region": "luoyang",
+    "region_name": {
+      "zh": "洛阳",
+      "en": "Luoyang"
+    },
+    "world_coord": {
+      "x": 2,
+      "y": 1
+    },
+    "has_port": true,
+    "is_hub": false,
+    "name": {
+      "zh": "洛阳·黄河孟津码头",
+      "en": "Luoyang · Yellow River Wharf"
+    },
+    "coord": {
+      "x": 3,
+      "y": 1
+    },
+    "exits": {
+      "west": "luoyang",
+      "south": "luoyang_escort"
+    },
+    "can_rest": false,
+    "rest_cost": null,
+    "can_train": false,
+    "can_refill": true,
+    "desc": {
+      "zh": "洛阳城东通往黄河的官渡码头，江风猎猎，漕船与客舟往来不绝。脚夫扛包上下跳板，乘船可顺流东下或转赴江南。",
+      "en": "The bustling river wharf east of Luoyang connecting to the Yellow River, crowded with grain barges, passenger ferries, and porters hauling cargo along wooden gangplanks."
+    },
+    "env_hints": {
+      "zh": [
+        "黄河渡船",
+        "木板栈桥",
+        "货运栈房"
+      ],
+      "en": [
+        "river ferries",
+        "wooden gangplanks",
+        "cargo warehouse"
+      ]
+    }
+  },
+  {
+    "id": "luoyang_yang_temple",
+    "region": "luoyang",
+    "region_name": {
+      "zh": "洛阳",
+      "en": "Luoyang"
+    },
+    "world_coord": {
+      "x": 2,
+      "y": 1
+    },
+    "has_port": false,
+    "is_hub": false,
+    "name": {
+      "zh": "洛阳·城外杨将军庙",
+      "en": "Luoyang · General Yang's Temple"
+    },
+    "coord": {
+      "x": 0,
+      "y": 1
+    },
+    "exits": {
+      "east": "luoyang_street"
+    },
+    "can_rest": false,
+    "rest_cost": null,
+    "can_train": true,
+    "can_refill": false,
+    "desc": {
+      "zh": "洛阳城外荒坡上的一座残破古庙，斑驳的将军神像手持断矛，庙前古柏森然。夜深时常有江湖亡命之徒或隐秘人物在此暗中聚会。",
+      "en": "A weathered old temple on a barren slope outside Luoyang, its peeling statue of General Yang gripping a broken spear beneath dark cypresses—a frequent nocturnal rendezvous for Jianghu outlaws."
+    },
+    "env_hints": {
+      "zh": [
+        "断矛神像",
+        "森然古柏",
+        "残垣香炉"
+      ],
+      "en": [
+        "broken-spear idol",
+        "ancient cypresses",
+        "cracked incense burner"
+      ]
+    }
+  },
+  {
+    "id": "luoyang_yamen",
+    "region": "luoyang",
+    "region_name": {
+      "zh": "洛阳",
+      "en": "Luoyang"
+    },
+    "name": {
+      "zh": "洛阳·洛阳府衙",
+      "en": "Luoyang · Luoyang Yamen"
+    },
+    "coord": {
+      "x": 0,
+      "y": 0
+    },
+    "exits": {
+      "east": "luoyang_inn"
+    },
+    "can_rest": false,
+    "rest_cost": 0,
+    "can_train": false,
+    "can_refill": false,
+    "facility_type": "yamen",
+    "desc": {
+      "zh": "洛阳府衙气象宏阔，正堂高耸，公案整肃，往来公差络绎不绝。府衙大门右侧的悬赏告示牌前常围着江湖豪客，榜上悬红缉拿中原江洋大盗与失案线索，每七日刷新。",
+      "en": "Luoyang Prefectural Yamen boasts a grand courtroom and brisk official traffic. Beside the main gate, martial wanderers gather before the Bounty Noticeboard whose Central Plains warrants refresh every 7 days."
+    },
+    "env_hints": {
+      "zh": [
+        "威严正堂",
+        "门口悬赏告示",
+        "石狮仪门"
+      ],
+      "en": [
+        "grand courtroom",
+        "entrance bounty noticeboard",
+        "stone-lion gate"
+      ]
+    },
+    "world_coord": {
+      "x": 2,
+      "y": 1
+    }
+  },
+  {
+    "id": "luoyang_escort",
+    "region": "luoyang",
+    "region_name": {
+      "zh": "洛阳",
+      "en": "Luoyang"
+    },
+    "name": {
+      "zh": "洛阳·中原镇远镖局",
+      "en": "Luoyang · Zhongyuan Zhenyuan Escort Agency"
+    },
+    "coord": {
+      "x": 3,
+      "y": 2
+    },
+    "exits": {
+      "north": "luoyang_wharf"
+    },
+    "can_rest": true,
+    "rest_cost": 4,
+    "can_train": false,
+    "can_refill": true,
+    "facility_type": "escort",
+    "desc": {
+      "zh": "中原镇远镖局背靠洛水码头，院落宽敞，兵器架上刀枪林立。正厅匾额写着“信义千金”，门口镖务榜上贴满押运官银、绸缎及追寻失镖的悬赏委托。",
+      "en": "Zhongyuan Zhenyuan Escort Agency sits near Luoyang Wharf with weapon racks lining its courtyard. Beneath a 'Trust Worth a Thousand Gold' plaque, escort and lost-cargo commissions await capable hands."
+    },
+    "env_hints": {
+      "zh": [
+        "信义千金匾",
+        "兵器架",
+        "镖务榜牌"
+      ],
+      "en": [
+        "Trust plaque",
+        "weapon racks",
+        "escort commission board"
+      ]
+    },
+    "world_coord": {
+      "x": 2,
+      "y": 1
+    }
+  }
+]

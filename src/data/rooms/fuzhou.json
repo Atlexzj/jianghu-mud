@@ -1,0 +1,479 @@
+[
+  {
+    "id": "fuzhou",
+    "region": "fuzhou",
+    "region_name": {
+      "zh": "福州",
+      "en": "Fuzhou"
+    },
+    "world_coord": {
+      "x": 5,
+      "y": 4
+    },
+    "has_port": true,
+    "is_hub": true,
+    "name": {
+      "zh": "福州·福威镖局",
+      "en": "Fuzhou · Fuwei Escort Agency"
+    },
+    "coord": {
+      "x": 2,
+      "y": 1
+    },
+    "exits": {
+      "west": "fuzhou_street",
+      "east": "xiangyang_lane",
+      "south": "fuzhou_dojo",
+      "north": "fuzhou_yamen"
+    },
+    "can_rest": true,
+    "rest_cost": 4,
+    "can_train": true,
+    "can_refill": true,
+    "desc": {
+      "zh": "福州城内威名远播的福威镖局，朱漆大门敞开，金色镖旗迎风招展。院中镖师趟子手往来穿梭、整装起镖，一派兴旺安稳气象。",
+      "en": "The famed Fuwei Escort Agency in Fuzhou. Vermilion gates stand open under gilded escort banners as guards load wagons in prosperous calm."
+    },
+    "env_hints": {
+      "zh": [
+        "金字镖旗",
+        "演武石坪",
+        "整装镖车",
+        "镖务榜牌"
+      ],
+      "en": [
+        "gilded escort banner",
+        "courtyard stones",
+        "loaded escort wagons",
+        "escort commission board"
+      ]
+    },
+    "crisis_node": "fuwei_crisis",
+    "crisis_desc": {
+      "zh": "福州城内威名远播的福威镖局，朱漆大门半掩，金色镖旗在沉沉暮色中猎猎作响。街角已有青城派弟子暗中窥伺，江湖上关于林家《辟邪剑法》的流言正愈演愈烈。",
+      "en": "The famed Fuwei Escort Agency in Fuzhou, gates half-shut under gathering tension. Qingcheng disciples lurk outside as rumors of the Lin family's Bixie Swordplay sweep the Jianghu."
+    },
+    "crisis_env_hints": {
+      "zh": [
+        "金字镖旗",
+        "演武石坪",
+        "青城暗哨"
+      ],
+      "en": [
+        "gilded escort banner",
+        "courtyard stones",
+        "Qingcheng scouts"
+      ]
+    },
+    "facility_type": "escort"
+  },
+  {
+    "id": "xiangyang_lane",
+    "region": "fuzhou",
+    "region_name": {
+      "zh": "福州",
+      "en": "Fuzhou"
+    },
+    "world_coord": {
+      "x": 5,
+      "y": 4
+    },
+    "has_port": false,
+    "is_hub": false,
+    "name": {
+      "zh": "福州·向阳巷老宅",
+      "en": "Fuzhou · Xiangyang Lane Old House"
+    },
+    "coord": {
+      "x": 3,
+      "y": 1
+    },
+    "exits": {
+      "west": "fuzhou"
+    },
+    "can_rest": true,
+    "rest_cost": 0,
+    "can_train": true,
+    "can_refill": false,
+    "desc": {
+      "zh": "林家祖传的幽静老宅，荒草半掩青砖，佛堂梁上落满岁月尘埃，仿佛静静封存着林远图早年留下的往事旧秘。",
+      "en": "The quiet ancestral house of the Lin family on Xiangyang Lane. Dust-covered rafters silently guard old secrets left behind by Lin Yuantu."
+    },
+    "env_hints": {
+      "zh": [
+        "古旧佛龛",
+        "积尘房梁"
+      ],
+      "en": [
+        "old shrine",
+        "dusty roof rafters"
+      ]
+    },
+    "requires_flag": "xiangyang_lane_unlocked",
+    "hidden_until_unlocked": true
+  },
+  {
+    "id": "fuzhou_dojo",
+    "region": "fuzhou",
+    "region_name": {
+      "zh": "福州",
+      "en": "Fuzhou"
+    },
+    "world_coord": {
+      "x": 5,
+      "y": 4
+    },
+    "has_port": false,
+    "is_hub": false,
+    "name": {
+      "zh": "福州·闽南威远武馆",
+      "en": "Fuzhou · Minnan Weiyuan Martial Hall"
+    },
+    "coord": {
+      "x": 2,
+      "y": 2
+    },
+    "exits": {
+      "north": "fuzhou"
+    },
+    "can_rest": true,
+    "rest_cost": 0,
+    "can_train": true,
+    "can_refill": false,
+    "desc": {
+      "zh": "福州城南的闽南威远武馆，院中立着梅花桩与铁沙袋，传授闽南短刀与南派桩功，可供江湖客切磋打坐与歇息。",
+      "en": "Minnan Weiyuan Martial Hall in southern Fuzhou, lined with plum-blossom posts and sandbags for training, sparring, and rest."
+    },
+    "env_hints": {
+      "zh": [
+        "梅花桩",
+        "铁沙袋",
+        "兵器架"
+      ],
+      "en": [
+        "plum-blossom posts",
+        "iron sandbags",
+        "weapon rack"
+      ]
+    }
+  },
+  {
+    "id": "fuzhou_street",
+    "region": "fuzhou",
+    "region_name": {
+      "zh": "福州",
+      "en": "Fuzhou"
+    },
+    "world_coord": {
+      "x": 5,
+      "y": 4
+    },
+    "has_port": false,
+    "is_hub": false,
+    "name": {
+      "zh": "福州·西街集市",
+      "en": "Fuzhou · West Street Market"
+    },
+    "coord": {
+      "x": 1,
+      "y": 1
+    },
+    "exits": {
+      "east": "fuzhou",
+      "west": "fuzhou_teahouse",
+      "north": "fuzhou_inn",
+      "south": "fuzhou_pharmacy"
+    },
+    "can_rest": false,
+    "rest_cost": null,
+    "can_train": false,
+    "can_refill": false,
+    "desc": {
+      "zh": "福州城内最热闹的青石长街，榕树成荫，绸缎庄、茶行与小吃摊鳞次栉比。往东便是威名远播的福威镖局，往西出城则通向官道茶馆。",
+      "en": "Fuzhou's bustling bluestone main street shaded by banyan trees, lined with silk shops, tea merchants, and snack stalls. Fuwei Escort Agency lies east, while the west gate leads toward the suburban teahouse."
+    },
+    "env_hints": {
+      "zh": [
+        "老榕树荫",
+        "闽南骑楼",
+        "往来商贩"
+      ],
+      "en": [
+        "old banyan shade",
+        "arcade storefronts",
+        "bustling peddlers"
+      ]
+    }
+  },
+  {
+    "id": "fuzhou_inn",
+    "region": "fuzhou",
+    "region_name": {
+      "zh": "福州",
+      "en": "Fuzhou"
+    },
+    "world_coord": {
+      "x": 5,
+      "y": 4
+    },
+    "has_port": false,
+    "is_hub": false,
+    "name": {
+      "zh": "福州·闽都客栈",
+      "en": "Fuzhou · Mindu Inn"
+    },
+    "coord": {
+      "x": 1,
+      "y": 0
+    },
+    "exits": {
+      "south": "fuzhou_street"
+    },
+    "can_rest": true,
+    "rest_cost": 4,
+    "can_train": true,
+    "can_refill": true,
+    "desc": {
+      "zh": "西街北侧的二层木楼客栈，门前挑着青布酒帘，大堂里飘着佛跳墙与老酒香气。南来北往的客商与镖师常在此歇脚打尖。",
+      "en": "A two-story timber inn north of West Street with a cloth pennant fluttering out front. Rich broth and aged wine scent the hall where traveling merchants and escort guards rest."
+    },
+    "env_hints": {
+      "zh": [
+        "二楼雅座",
+        "柜台茶缸",
+        "青布酒帘"
+      ],
+      "en": [
+        "upstairs booths",
+        "counter water jar",
+        "cloth tavern pennant"
+      ]
+    }
+  },
+  {
+    "id": "fuzhou_pharmacy",
+    "region": "fuzhou",
+    "region_name": {
+      "zh": "福州",
+      "en": "Fuzhou"
+    },
+    "world_coord": {
+      "x": 5,
+      "y": 4
+    },
+    "has_port": false,
+    "is_hub": false,
+    "name": {
+      "zh": "福州·济世药房",
+      "en": "Fuzhou · Jishi Apothecary"
+    },
+    "coord": {
+      "x": 1,
+      "y": 2
+    },
+    "exits": {
+      "north": "fuzhou_street",
+      "south": "fuzhou_wharf"
+    },
+    "can_rest": false,
+    "rest_cost": null,
+    "can_train": false,
+    "can_refill": false,
+    "desc": {
+      "zh": "福州城内老字号药铺，乌木药柜排满整面墙，空气中弥漫着当归、三七与金创药粉的苦香，专治刀伤跌打与岭南瘴气。",
+      "en": "A time-honored Fuzhou apothecary lined with ebony herb cabinets. The sharp scent of angelica, notoginseng, and wound salves fills the air."
+    },
+    "env_hints": {
+      "zh": [
+        "百子药柜",
+        "石碾药臼",
+        "晒药竹匾"
+      ],
+      "en": [
+        "herb cabinets",
+        "stone mortar",
+        "drying trays"
+      ]
+    }
+  },
+  {
+    "id": "fuzhou_wharf",
+    "region": "fuzhou",
+    "region_name": {
+      "zh": "福州",
+      "en": "Fuzhou"
+    },
+    "world_coord": {
+      "x": 5,
+      "y": 4
+    },
+    "has_port": true,
+    "is_hub": false,
+    "name": {
+      "zh": "福州·闽江码头",
+      "en": "Fuzhou · Min River Wharf"
+    },
+    "coord": {
+      "x": 1,
+      "y": 3
+    },
+    "exits": {
+      "north": "fuzhou_pharmacy"
+    },
+    "can_rest": false,
+    "rest_cost": null,
+    "can_train": false,
+    "can_refill": true,
+    "desc": {
+      "zh": "闽江之畔的繁忙水运码头，石阶直抵江面，数十艘福船与客舟泊在岸边。船夫号子此起彼伏，由此可乘船远赴江南与湘楚。",
+      "en": "A busy river wharf along the Min River where stone steps descend to dozens of Fujian junks and passenger boats, connecting Fuzhou by water to Jiangnan and Hunan."
+    },
+    "env_hints": {
+      "zh": [
+        "江畔石阶",
+        "缆绳木桩",
+        "福船帆影"
+      ],
+      "en": [
+        "riverside stone steps",
+        "mooring posts",
+        "junk sails"
+      ]
+    }
+  },
+  {
+    "id": "fuzhou_teahouse",
+    "region": "fuzhou",
+    "region_name": {
+      "zh": "福州",
+      "en": "Fuzhou"
+    },
+    "world_coord": {
+      "x": 5,
+      "y": 4
+    },
+    "has_port": false,
+    "is_hub": false,
+    "name": {
+      "zh": "福州·城外萨老头茶馆",
+      "en": "Fuzhou · Suburban Teahouse"
+    },
+    "coord": {
+      "x": 0,
+      "y": 1
+    },
+    "exits": {
+      "east": "fuzhou_street",
+      "south": "fuzhou_temple"
+    },
+    "can_rest": true,
+    "rest_cost": 1,
+    "can_train": false,
+    "can_refill": true,
+    "desc": {
+      "zh": "福州西门外官道旁的一间茅草小茶馆，摆着几张粗糙木桌与粗瓷大碗，专供过路行商与猎户歇脚喝茶。原著中林平之正是在此替茶馆少女出头，误杀余人彦而引爆灭门大祸。",
+      "en": "A humble thatched teahouse beside the post road outside Fuzhou's west gate, with rough wooden tables and coarse tea bowls. In the novel, Lin Pingzhi defended the disguised teahouse girl here, sparking the catastrophe of Fuwei Escort Agency."
+    },
+    "env_hints": {
+      "zh": [
+        "粗瓷茶碗",
+        "炉上瓦壶",
+        "官道马桩"
+      ],
+      "en": [
+        "coarse tea bowls",
+        "clay kettle on stove",
+        "roadside hitching post"
+      ]
+    }
+  },
+  {
+    "id": "fuzhou_temple",
+    "region": "fuzhou",
+    "region_name": {
+      "zh": "福州",
+      "en": "Fuzhou"
+    },
+    "world_coord": {
+      "x": 5,
+      "y": 4
+    },
+    "has_port": false,
+    "is_hub": false,
+    "name": {
+      "zh": "福州·城外荒野破庙",
+      "en": "Fuzhou · Outskirts Ruined Temple"
+    },
+    "coord": {
+      "x": 0,
+      "y": 2
+    },
+    "exits": {
+      "north": "fuzhou_teahouse"
+    },
+    "can_rest": false,
+    "rest_cost": null,
+    "can_train": true,
+    "can_refill": false,
+    "desc": {
+      "zh": "荒草丛生的一座塌顶野庙，断墙残垣间蛛网密布，供桌倾倒在地，阴风穿堂而过。原著中林震南夫妇惨遭青城派与木高峰逼问折磨，最终殒命于此。",
+      "en": "A collapsed wilderness temple choked with weeds and cobwebs, its altar overturned in the cold wind. In the novel, Lin Zhennan and his wife met their tragic end here under interrogation by Qingcheng and Mu Gaofeng."
+    },
+    "env_hints": {
+      "zh": [
+        "倾倒供桌",
+        "残破泥塑",
+        "冷风断墙"
+      ],
+      "en": [
+        "overturned altar",
+        "crumbling clay idol",
+        "windswept broken wall"
+      ]
+    }
+  },
+  {
+    "id": "fuzhou_yamen",
+    "region": "fuzhou",
+    "region_name": {
+      "zh": "福州",
+      "en": "Fuzhou"
+    },
+    "name": {
+      "zh": "福州·福州府衙",
+      "en": "Fuzhou · Fuzhou Yamen"
+    },
+    "coord": {
+      "x": 2,
+      "y": 0
+    },
+    "exits": {
+      "south": "fuzhou"
+    },
+    "can_rest": false,
+    "rest_cost": 0,
+    "can_train": false,
+    "can_refill": false,
+    "facility_type": "yamen",
+    "desc": {
+      "zh": "福州府衙威严矗立，朱漆大门外石狮蹲踞，大堂内高悬“明镜高悬”匾额，衙役捕快往来值守。大门一侧立着红漆悬赏告示牌，张贴着海捕文书与城中悬赏榜文，每七日更换一次。",
+      "en": "Fuzhou Prefectural Yamen stands behind stone lions, its main hall beneath a 'Clear Mirror' plaque. Beside the gate stands a vermilion Bounty Noticeboard posting official warrants refreshed every 7 days."
+    },
+    "env_hints": {
+      "zh": [
+        "明镜高悬匾",
+        "门口悬赏告示",
+        "公堂惊堂木"
+      ],
+      "en": [
+        "Clear Mirror plaque",
+        "entrance bounty noticeboard",
+        "magistrate's gavel"
+      ]
+    },
+    "world_coord": {
+      "x": 5,
+      "y": 4
+    }
+  }
+]

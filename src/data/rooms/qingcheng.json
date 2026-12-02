@@ -1,0 +1,276 @@
+[
+  {
+    "id": "qingcheng",
+    "region": "qingcheng",
+    "region_name": {
+      "zh": "四川青城山",
+      "en": "Mount Qingcheng"
+    },
+    "world_coord": {
+      "x": 0,
+      "y": 3
+    },
+    "has_port": false,
+    "is_hub": true,
+    "name": {
+      "zh": "四川·青城山松风观",
+      "en": "Sichuan · Mount Qingcheng Pine-Wind Temple"
+    },
+    "coord": {
+      "x": 1,
+      "y": 1
+    },
+    "exits": {
+      "north": "qingcheng_sword_stage",
+      "west": "qingcheng_hall",
+      "east": "qingcheng_spring",
+      "south": "qingcheng_path"
+    },
+    "can_rest": true,
+    "rest_cost": 0,
+    "can_train": true,
+    "can_refill": true,
+    "desc": {
+      "zh": "川西幽绝的青城山松风观，古楠参天、青苔漫阶。观中弟子日夜操练松风剑法与摧心掌，近年来在余沧海率领下暗暗向中原与福建扩张势力。",
+      "en": "Secluded Pine-Wind Temple amidst towering nanmu pines in western Sichuan, where Qingcheng disciples drill Pine Wind Swordplay and Heart-Shattering Palm."
+    },
+    "env_hints": {
+      "zh": [
+        "松风道观",
+        "青城剑台",
+        "川西古楠"
+      ],
+      "en": [
+        "Pine-Wind Temple",
+        "Qingcheng sword terrace",
+        "ancient Sichuan pines"
+      ]
+    }
+  },
+  {
+    "id": "qingcheng_sword_stage",
+    "region": "qingcheng",
+    "region_name": {
+      "zh": "四川青城山",
+      "en": "Mount Qingcheng"
+    },
+    "world_coord": {
+      "x": 0,
+      "y": 3
+    },
+    "has_port": false,
+    "is_hub": false,
+    "name": {
+      "zh": "青城山·松风剑台",
+      "en": "Mount Qingcheng · Pine-Wind Sword Terrace"
+    },
+    "coord": {
+      "x": 1,
+      "y": 0
+    },
+    "exits": {
+      "south": "qingcheng"
+    },
+    "can_rest": false,
+    "rest_cost": null,
+    "can_train": true,
+    "can_refill": false,
+    "desc": {
+      "zh": "松风观后古楠参天的石砌剑台，青城弟子每日在此苦练松风剑法、摧心掌与无影幻腿，剑风呼啸。",
+      "en": "A stone sword terrace ringed by towering nanmu trees behind Pine-Wind Temple where Qingcheng disciples drill Pine-Wind Swordplay and Heart-Shattering Palm."
+    },
+    "env_hints": {
+      "zh": [
+        "古楠剑台",
+        "练功木桩",
+        "松风剑痕"
+      ],
+      "en": [
+        "nanmu-ringed terrace",
+        "training posts",
+        "sword-scarred stones"
+      ]
+    }
+  },
+  {
+    "id": "qingcheng_hall",
+    "region": "qingcheng",
+    "region_name": {
+      "zh": "四川青城山",
+      "en": "Mount Qingcheng"
+    },
+    "world_coord": {
+      "x": 0,
+      "y": 3
+    },
+    "has_port": false,
+    "is_hub": false,
+    "name": {
+      "zh": "青城山·四秀偏院",
+      "en": "Mount Qingcheng · Four Heroes Side Court"
+    },
+    "coord": {
+      "x": 0,
+      "y": 1
+    },
+    "exits": {
+      "east": "qingcheng"
+    },
+    "can_rest": true,
+    "rest_cost": 0,
+    "can_train": true,
+    "can_refill": false,
+    "desc": {
+      "zh": "松风观西侧的道观偏院，乃是侯人英、洪人雄、于人豪、罗人杰「青城四秀」平日起居试剑之处，门廊整洁森严。",
+      "en": "The western side courtyard of Pine-Wind Temple where the 'Four Heroes of Qingcheng' lodge and spar."
+    },
+    "env_hints": {
+      "zh": [
+        "青瓦回廊",
+        "试剑兵器架",
+        "道舍厢房"
+      ],
+      "en": [
+        "grey-tile veranda",
+        "weapon racks",
+        "disciple quarters"
+      ]
+    }
+  },
+  {
+    "id": "qingcheng_spring",
+    "region": "qingcheng",
+    "region_name": {
+      "zh": "四川青城山",
+      "en": "Mount Qingcheng"
+    },
+    "world_coord": {
+      "x": 0,
+      "y": 3
+    },
+    "has_port": false,
+    "is_hub": false,
+    "name": {
+      "zh": "青城山·幽谷古泉",
+      "en": "Mount Qingcheng · Secluded Valley Spring"
+    },
+    "coord": {
+      "x": 2,
+      "y": 1
+    },
+    "exits": {
+      "west": "qingcheng"
+    },
+    "can_rest": true,
+    "rest_cost": 0,
+    "can_train": true,
+    "can_refill": true,
+    "desc": {
+      "zh": "「青城天下幽」，道观东侧翠竹深谷中一泓清泉自石缝涌出，旁建六角小亭，清幽宜人，适合汲水调息。",
+      "en": "True to Mount Qingcheng's famed tranquility, a crystal spring wells from mossy rocks in a bamboo-shaded hollow beside a hexagonal pavilion."
+    },
+    "env_hints": {
+      "zh": [
+        "石缝清泉",
+        "翠竹六角亭",
+        "幽谷苔石"
+      ],
+      "en": [
+        "clear rock spring",
+        "bamboo pavilion",
+        "mossy valley stones"
+      ]
+    }
+  },
+  {
+    "id": "qingcheng_path",
+    "region": "qingcheng",
+    "region_name": {
+      "zh": "四川青城山",
+      "en": "Mount Qingcheng"
+    },
+    "world_coord": {
+      "x": 0,
+      "y": 3
+    },
+    "has_port": false,
+    "is_hub": false,
+    "name": {
+      "zh": "青城山·幽林石阶",
+      "en": "Mount Qingcheng · Shaded Forest Steps"
+    },
+    "coord": {
+      "x": 1,
+      "y": 2
+    },
+    "exits": {
+      "north": "qingcheng",
+      "south": "qingcheng_town"
+    },
+    "can_rest": false,
+    "rest_cost": null,
+    "can_train": false,
+    "can_refill": false,
+    "desc": {
+      "zh": "古木参天、青苔斑驳的青城山石道，林间雾气缭绕，偶见青城弟子隐身树梢警戒。",
+      "en": "A moss-dappled stone staircase winding through towering mist-shrouded evergreens, watched closely by Qingcheng sentries."
+    },
+    "env_hints": {
+      "zh": [
+        "参天古楠",
+        "青苔石阶",
+        "山林薄雾"
+      ],
+      "en": [
+        "towering nanmu trees",
+        "mossy stone steps",
+        "forest mist"
+      ]
+    }
+  },
+  {
+    "id": "qingcheng_town",
+    "region": "qingcheng",
+    "region_name": {
+      "zh": "四川青城山",
+      "en": "Mount Qingcheng"
+    },
+    "world_coord": {
+      "x": 0,
+      "y": 3
+    },
+    "has_port": false,
+    "is_hub": false,
+    "name": {
+      "zh": "灌县·青城脚茶肆客栈",
+      "en": "Guanxian · Foothill Teahouse & Inn"
+    },
+    "coord": {
+      "x": 1,
+      "y": 3
+    },
+    "exits": {
+      "north": "qingcheng_path"
+    },
+    "can_rest": true,
+    "rest_cost": 3,
+    "can_train": false,
+    "can_refill": true,
+    "desc": {
+      "zh": "青城山脚川西灌县的热闹市镇，竹椅盖碗茶肆与客栈连成一片，川味菜香四溢，入川侠客多在此歇脚听风。",
+      "en": "The lively Sichuan foothill town of Guanxian lined with bamboo-chair teahouses and inns scented with spicy Sichuan dishes."
+    },
+    "env_hints": {
+      "zh": [
+        "竹椅盖碗茶",
+        "川西客栈",
+        "都江堰水声"
+      ],
+      "en": [
+        "bamboo teahouse chairs",
+        "Sichuan inn",
+        "distant river rush"
+      ]
+    }
+  }
+]

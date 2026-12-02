@@ -1,0 +1,276 @@
+[
+  {
+    "id": "junshan",
+    "region": "junshan",
+    "region_name": {
+      "zh": "洞庭君山",
+      "en": "Dongting Junshan"
+    },
+    "world_coord": {
+      "x": 3,
+      "y": 4
+    },
+    "has_port": true,
+    "is_hub": true,
+    "name": {
+      "zh": "洞庭湖·君山丐帮总舵",
+      "en": "Dongting Lake · Junshan Beggar Sect HQ"
+    },
+    "coord": {
+      "x": 1,
+      "y": 1
+    },
+    "exits": {
+      "north": "junshan_bamboo",
+      "west": "junshan_winehouse",
+      "east": "junshan_shrine",
+      "south": "junshan_wharf"
+    },
+    "can_rest": true,
+    "rest_cost": 0,
+    "can_train": true,
+    "can_refill": true,
+    "desc": {
+      "zh": "八百里洞庭烟波浩渺，君山岛上竹林掩映，正是天下第一大帮丐帮自洪七公、黄蓉一脉相承的议事总舵。净衣、污衣两派与诸袋弟子往来穿梭，码头舟楫不断。",
+      "en": "Set amid bamboo groves on misty Dongting Lake, Junshan Island serves as the historic general assembly of the Beggar Sect, where Clean-Clothes and Dirty-Clothes factions gather by the lakeside wharf."
+    },
+    "env_hints": {
+      "zh": [
+        "君山大会坪",
+        "洞庭渡口",
+        "青竹林"
+      ],
+      "en": [
+        "Junshan assembly yard",
+        "Dongting wharf",
+        "green bamboo grove"
+      ]
+    }
+  },
+  {
+    "id": "junshan_bamboo",
+    "region": "junshan",
+    "region_name": {
+      "zh": "洞庭君山",
+      "en": "Dongting Junshan"
+    },
+    "world_coord": {
+      "x": 3,
+      "y": 4
+    },
+    "has_port": false,
+    "is_hub": false,
+    "name": {
+      "zh": "君山·湘妃竹林",
+      "en": "Junshan · Spotted Bamboo Grove"
+    },
+    "coord": {
+      "x": 1,
+      "y": 0
+    },
+    "exits": {
+      "south": "junshan"
+    },
+    "can_rest": true,
+    "rest_cost": 0,
+    "can_train": true,
+    "can_refill": false,
+    "desc": {
+      "zh": "君山北坡郁郁葱葱的斑竹林，清风穿林如涛，林间空地留着历代丐帮长老切磋棒法的痕迹，乃练功悟棒之绝佳去处。",
+      "en": "A lush grove of spotted bamboo on Junshan's northern slope whose quiet clearings bear the marks of Beggar Sect elders drilling staff forms."
+    },
+    "env_hints": {
+      "zh": [
+        "斑竹清荫",
+        "练棒空地",
+        "竹叶沙响"
+      ],
+      "en": [
+        "spotted bamboo shade",
+        "staff-drill clearing",
+        "rustling leaves"
+      ]
+    }
+  },
+  {
+    "id": "junshan_winehouse",
+    "region": "junshan",
+    "region_name": {
+      "zh": "洞庭君山",
+      "en": "Dongting Junshan"
+    },
+    "world_coord": {
+      "x": 3,
+      "y": 4
+    },
+    "has_port": false,
+    "is_hub": false,
+    "name": {
+      "zh": "君山·醉仙酒肆",
+      "en": "Junshan · Drunken Immortal Tavern"
+    },
+    "coord": {
+      "x": 0,
+      "y": 1
+    },
+    "exits": {
+      "east": "junshan"
+    },
+    "can_rest": true,
+    "rest_cost": 2,
+    "can_train": false,
+    "can_refill": true,
+    "desc": {
+      "zh": "丐帮总舵西侧豪气干云的草棚大酒肆，酒坛堆成小山，烤鱼与烈酒香气四溢，四方乞丐与江湖豪杰在此大碗拼酒、互通天下消息。",
+      "en": "A boisterous thatched tavern west of Beggar Sect HQ stacked high with wine jars, where beggars and wandering heroes share grilled lake fish and trade rumors from across the realm."
+    },
+    "env_hints": {
+      "zh": [
+        "成堆酒坛",
+        "洞庭烤鱼",
+        "豪客长凳"
+      ],
+      "en": [
+        "stacks of wine jars",
+        "grilled lake fish",
+        "rough wooden benches"
+      ]
+    }
+  },
+  {
+    "id": "junshan_shrine",
+    "region": "junshan",
+    "region_name": {
+      "zh": "洞庭君山",
+      "en": "Dongting Junshan"
+    },
+    "world_coord": {
+      "x": 3,
+      "y": 4
+    },
+    "has_port": false,
+    "is_hub": false,
+    "name": {
+      "zh": "君山·柳毅古井",
+      "en": "Junshan · Liu Yi Ancient Well"
+    },
+    "coord": {
+      "x": 2,
+      "y": 1
+    },
+    "exits": {
+      "west": "junshan"
+    },
+    "can_rest": true,
+    "rest_cost": 0,
+    "can_train": true,
+    "can_refill": true,
+    "desc": {
+      "zh": "君山东侧绿荫掩映的传说古井，井水清澈甘甜，旁有石亭可供游人与帮众打水歇凉、静气调息。",
+      "en": "A storied ancient well shaded by greenery on the east side of Junshan, offering sweet spring water and a quiet stone pavilion for rest."
+    },
+    "env_hints": {
+      "zh": [
+        "传说古井",
+        "清冽甘泉",
+        "竹荫石亭"
+      ],
+      "en": [
+        "storied ancient well",
+        "sweet spring water",
+        "shaded stone pavilion"
+      ]
+    }
+  },
+  {
+    "id": "junshan_wharf",
+    "region": "junshan",
+    "region_name": {
+      "zh": "洞庭君山",
+      "en": "Dongting Junshan"
+    },
+    "world_coord": {
+      "x": 3,
+      "y": 4
+    },
+    "has_port": true,
+    "is_hub": false,
+    "name": {
+      "zh": "洞庭湖·君山渡口",
+      "en": "Dongting Lake · Junshan Wharf"
+    },
+    "coord": {
+      "x": 1,
+      "y": 2
+    },
+    "exits": {
+      "north": "junshan",
+      "south": "junshan_yueyang"
+    },
+    "can_rest": false,
+    "rest_cost": null,
+    "can_train": false,
+    "can_refill": true,
+    "desc": {
+      "zh": "八百里洞庭烟波浩渺，君山南岸码头泊着数十条轻舟与丐帮联络快船，乘船可往来岳阳巴陵与长江湘水诸埠。",
+      "en": "The southern pier of Junshan Isle overlooking vast misty Dongting Lake, lined with ferries and swift Beggar Sect boats connecting to Yueyang and major river ports."
+    },
+    "env_hints": {
+      "zh": [
+        "洞庭烟波",
+        "丐帮快舟",
+        "木桩渡口"
+      ],
+      "en": [
+        "misty Dongting waves",
+        "swift sect boats",
+        "wooden pier"
+      ]
+    }
+  },
+  {
+    "id": "junshan_yueyang",
+    "region": "junshan",
+    "region_name": {
+      "zh": "洞庭君山",
+      "en": "Dongting Junshan"
+    },
+    "world_coord": {
+      "x": 3,
+      "y": 4
+    },
+    "has_port": false,
+    "is_hub": false,
+    "name": {
+      "zh": "岳阳城·巴陵市集",
+      "en": "Yueyang · Baling Market"
+    },
+    "coord": {
+      "x": 1,
+      "y": 3
+    },
+    "exits": {
+      "north": "junshan_wharf"
+    },
+    "can_rest": true,
+    "rest_cost": 3,
+    "can_train": false,
+    "can_refill": true,
+    "desc": {
+      "zh": "洞庭湖畔岳阳楼下的繁华水乡集市，鱼米鲜美，客栈、茶楼与药铺一应俱全，商船云集。",
+      "en": "The lively lakeside market of Baling below Yueyang Tower, rich in fresh fish, inns, teahouses, and apothecaries."
+    },
+    "env_hints": {
+      "zh": [
+        "岳阳楼影",
+        "湖畔客栈",
+        "鱼米集市"
+      ],
+      "en": [
+        "Yueyang Tower silhouette",
+        "lakeside inn",
+        "fish and rice market"
+      ]
+    }
+  }
+]

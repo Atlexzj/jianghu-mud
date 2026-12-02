@@ -1,0 +1,274 @@
+[
+  {
+    "id": "songshan",
+    "region": "songshan",
+    "region_name": {
+      "zh": "嵩山",
+      "en": "Mount Song"
+    },
+    "world_coord": {
+      "x": 3,
+      "y": 2
+    },
+    "has_port": false,
+    "is_hub": true,
+    "name": {
+      "zh": "嵩山·封禅台",
+      "en": "Mount Song · Fengchan Platform"
+    },
+    "coord": {
+      "x": 1,
+      "y": 1
+    },
+    "exits": {
+      "north": "songshan_junji",
+      "west": "songshan_cliff",
+      "east": "songshan_hall",
+      "south": "songshan_path"
+    },
+    "can_rest": true,
+    "rest_cost": 0,
+    "can_train": true,
+    "can_refill": false,
+    "desc": {
+      "zh": "嵩山峻极峰上的封禅石台，五岳盟主左冷禅在此筹划五岳并派大会，寒冰真气隐隐透骨，群雄剑拔弩张。",
+      "en": "The grand stone Fengchan Platform atop Mount Song, where Alliance Chief Zuo Lengchan schemes to merge the Five Mountains Sword Sects."
+    },
+    "env_hints": {
+      "zh": [
+        "封禅石台",
+        "五岳帅旗"
+      ],
+      "en": [
+        "Fengchan stone stage",
+        "Five Mountains banner"
+      ]
+    }
+  },
+  {
+    "id": "songshan_junji",
+    "region": "songshan",
+    "region_name": {
+      "zh": "嵩山",
+      "en": "Mount Song"
+    },
+    "world_coord": {
+      "x": 3,
+      "y": 2
+    },
+    "has_port": false,
+    "is_hub": false,
+    "name": {
+      "zh": "嵩山·峻极禅院",
+      "en": "Mount Song · Junji Monastery"
+    },
+    "coord": {
+      "x": 1,
+      "y": 0
+    },
+    "exits": {
+      "south": "songshan"
+    },
+    "can_rest": true,
+    "rest_cost": 0,
+    "can_train": true,
+    "can_refill": true,
+    "desc": {
+      "zh": "嵩山太室山顶的宏伟禅院，实为左冷禅执掌嵩山派的总坛正殿。殿内寒气森森，高悬「五岳盟主」巨匾。",
+      "en": "The grand monastery atop Mount Song serving as Zuo Lengchan's main headquarters, chillingly austere beneath a massive 'Five Mountains Alliance Chief' plaque."
+    },
+    "env_hints": {
+      "zh": [
+        "盟主巨匾",
+        "寒冰铁座",
+        "森严守卫"
+      ],
+      "en": [
+        "Alliance Chief plaque",
+        "cold iron throne",
+        "stern guards"
+      ]
+    }
+  },
+  {
+    "id": "songshan_cliff",
+    "region": "songshan",
+    "region_name": {
+      "zh": "嵩山",
+      "en": "Mount Song"
+    },
+    "world_coord": {
+      "x": 3,
+      "y": 2
+    },
+    "has_port": false,
+    "is_hub": false,
+    "name": {
+      "zh": "嵩山·胜观峰剑坪",
+      "en": "Mount Song · Shengguan Sword Terrace"
+    },
+    "coord": {
+      "x": 0,
+      "y": 1
+    },
+    "exits": {
+      "east": "songshan"
+    },
+    "can_rest": false,
+    "rest_cost": null,
+    "can_train": true,
+    "can_refill": false,
+    "desc": {
+      "zh": "胜观峰旁地势险峻的练武石坪，嵩山派弟子每日在此演练大嵩阳神掌与嵩山快剑，劲风卷落松针。",
+      "en": "A windswept stone training terrace beside Shengguan Peak where Songshan disciples drill Great Songyang Palm and Songshan Swordplay."
+    },
+    "env_hints": {
+      "zh": [
+        "演武石坪",
+        "断崖劲松",
+        "兵器铁架"
+      ],
+      "en": [
+        "flagstone terrace",
+        "cliffside pines",
+        "iron weapon racks"
+      ]
+    }
+  },
+  {
+    "id": "songshan_hall",
+    "region": "songshan",
+    "region_name": {
+      "zh": "嵩山",
+      "en": "Mount Song"
+    },
+    "world_coord": {
+      "x": 3,
+      "y": 2
+    },
+    "has_port": false,
+    "is_hub": false,
+    "name": {
+      "zh": "嵩山·太保议事厅",
+      "en": "Mount Song · Enforcers' Council Hall"
+    },
+    "coord": {
+      "x": 2,
+      "y": 1
+    },
+    "exits": {
+      "west": "songshan"
+    },
+    "can_rest": true,
+    "rest_cost": 0,
+    "can_train": false,
+    "can_refill": false,
+    "desc": {
+      "zh": "嵩山十三太保密议五岳并派与江湖机密之偏殿，案上摊着五岳各派舆图与密信，气氛肃杀。",
+      "en": "The side council hall where the Thirteen Enforcers of Songshan plot the Five Mountains merger over maps and coded dispatches."
+    },
+    "env_hints": {
+      "zh": [
+        "五岳舆图",
+        "密信烛台",
+        "太师交椅"
+      ],
+      "en": [
+        "Five Mountains map",
+        "wax-sealed letters",
+        "council chairs"
+      ]
+    }
+  },
+  {
+    "id": "songshan_path",
+    "region": "songshan",
+    "region_name": {
+      "zh": "嵩山",
+      "en": "Mount Song"
+    },
+    "world_coord": {
+      "x": 3,
+      "y": 2
+    },
+    "has_port": false,
+    "is_hub": false,
+    "name": {
+      "zh": "嵩山·中岳石道",
+      "en": "Mount Song · Central Peak Stone Road"
+    },
+    "coord": {
+      "x": 1,
+      "y": 2
+    },
+    "exits": {
+      "north": "songshan",
+      "south": "songshan_inn"
+    },
+    "can_rest": false,
+    "rest_cost": null,
+    "can_train": false,
+    "can_refill": false,
+    "desc": {
+      "zh": "蜿蜒上山的宽阔青石古道，沿途立着历代封禅石碑，嵩山派巡山弟子佩剑往来盘查。",
+      "en": "A broad ancient stone ascent lined with imperial fengshan steles and patrolled by sword-bearing Songshan sentries."
+    },
+    "env_hints": {
+      "zh": [
+        "封禅古碑",
+        "盘山石阶",
+        "巡山哨岗"
+      ],
+      "en": [
+        "ancient steles",
+        "winding stone steps",
+        "patrol checkpoint"
+      ]
+    }
+  },
+  {
+    "id": "songshan_inn",
+    "region": "songshan",
+    "region_name": {
+      "zh": "嵩山",
+      "en": "Mount Song"
+    },
+    "world_coord": {
+      "x": 3,
+      "y": 2
+    },
+    "has_port": false,
+    "is_hub": false,
+    "name": {
+      "zh": "嵩山脚·中岳驿栈",
+      "en": "Mount Song · Foothill Post Inn"
+    },
+    "coord": {
+      "x": 1,
+      "y": 3
+    },
+    "exits": {
+      "north": "songshan_path"
+    },
+    "can_rest": true,
+    "rest_cost": 3,
+    "can_train": true,
+    "can_refill": true,
+    "desc": {
+      "zh": "嵩山脚下的大驿栈，每逢五岳大会便人满为患。大堂茶水热饭充足，马厩里拴满各派宾客的坐骑。",
+      "en": "A bustling post inn at the foot of Mount Song packed whenever the Five Mountains convene, offering hot meals, lodging, and stables."
+    },
+    "env_hints": {
+      "zh": [
+        "驿栈大堂",
+        "宾客马厩",
+        "热茶水缸"
+      ],
+      "en": [
+        "inn common room",
+        "guest stables",
+        "hot tea urn"
+      ]
+    }
+  }
+]

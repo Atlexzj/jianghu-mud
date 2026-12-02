@@ -1,0 +1,276 @@
+[
+  {
+    "id": "wudang",
+    "region": "wudang",
+    "region_name": {
+      "zh": "武当山",
+      "en": "Mount Wudang"
+    },
+    "world_coord": {
+      "x": 2,
+      "y": 3
+    },
+    "has_port": false,
+    "is_hub": true,
+    "name": {
+      "zh": "武当山·紫霄宫",
+      "en": "Mount Wudang · Zixiao Palace"
+    },
+    "coord": {
+      "x": 1,
+      "y": 1
+    },
+    "exits": {
+      "north": "wudang_jinding",
+      "west": "wudang_court",
+      "east": "wudang_pill_room",
+      "south": "wudang_gate"
+    },
+    "can_rest": true,
+    "rest_cost": 0,
+    "can_train": true,
+    "can_refill": true,
+    "desc": {
+      "zh": "武当派自张三丰真人开山以来的道门祖庭，红墙碧瓦掩映古松云海。紫霄宫与真武大殿香火鼎盛，掌门冲虚道长坐镇其间，与少林并称武林正道泰斗。",
+      "en": "The ancestral Daoist sanctum of Mount Wudang founded by Zhang Sanfeng. Amid cloud-wreathed pines stand Zixiao Palace and Zhenwu Hall, led by Abbot Chongxu as a twin pillar of orthodoxy alongside Shaolin."
+    },
+    "env_hints": {
+      "zh": [
+        "紫霄大殿",
+        "真武铜像",
+        "太极演武坪"
+      ],
+      "en": [
+        "Zixiao Hall",
+        "Zhenwu bronze statue",
+        "Taiji training terrace"
+      ]
+    }
+  },
+  {
+    "id": "wudang_jinding",
+    "region": "wudang",
+    "region_name": {
+      "zh": "武当山",
+      "en": "Mount Wudang"
+    },
+    "world_coord": {
+      "x": 2,
+      "y": 3
+    },
+    "has_port": false,
+    "is_hub": false,
+    "name": {
+      "zh": "武当山·天柱峰金顶",
+      "en": "Mount Wudang · Golden Summit"
+    },
+    "coord": {
+      "x": 1,
+      "y": 0
+    },
+    "exits": {
+      "south": "wudang"
+    },
+    "can_rest": true,
+    "rest_cost": 0,
+    "can_train": true,
+    "can_refill": false,
+    "desc": {
+      "zh": "武当绝顶天柱峰上的鎏金铜殿，云海翻腾于脚下，道气清灵，历代武当掌门常在此静观云卷云舒、参悟太极至理。",
+      "en": "The gilded bronze hall crowning Tianzhu Peak above a sea of clouds, where generations of Wudang masters have contemplated the Dao and supreme Taiji swordplay."
+    },
+    "env_hints": {
+      "zh": [
+        "鎏金铜殿",
+        "翻涌云海",
+        "太极石刻"
+      ],
+      "en": [
+        "gilded bronze hall",
+        "churning sea of clouds",
+        "Taiji stone carving"
+      ]
+    }
+  },
+  {
+    "id": "wudang_court",
+    "region": "wudang",
+    "region_name": {
+      "zh": "武当山",
+      "en": "Mount Wudang"
+    },
+    "world_coord": {
+      "x": 2,
+      "y": 3
+    },
+    "has_port": false,
+    "is_hub": false,
+    "name": {
+      "zh": "武当山·太极演武坪",
+      "en": "Mount Wudang · Taiji Courtyard"
+    },
+    "coord": {
+      "x": 0,
+      "y": 1
+    },
+    "exits": {
+      "east": "wudang"
+    },
+    "can_rest": false,
+    "rest_cost": null,
+    "can_train": true,
+    "can_refill": false,
+    "desc": {
+      "zh": "紫霄宫西侧的青石演武坪，中央嵌着巨幅黑白阴阳太极图。武当弟子每日在此练习太极拳剑与梯云纵。",
+      "en": "A bluestone training terrace west of Zixiao Palace inlaid with a vast yin-yang emblem where disciples practice Taiji swordplay and Cloud-Ladder footwork."
+    },
+    "env_hints": {
+      "zh": [
+        "阴阳太极图",
+        "木剑兵架",
+        "古柏清荫"
+      ],
+      "en": [
+        "inlaid Taiji emblem",
+        "practice sword rack",
+        "ancient cypress shade"
+      ]
+    }
+  },
+  {
+    "id": "wudang_pill_room",
+    "region": "wudang",
+    "region_name": {
+      "zh": "武当山",
+      "en": "Mount Wudang"
+    },
+    "world_coord": {
+      "x": 2,
+      "y": 3
+    },
+    "has_port": false,
+    "is_hub": false,
+    "name": {
+      "zh": "武当山·三清丹房客舍",
+      "en": "Mount Wudang · Alchemy & Guest Hall"
+    },
+    "coord": {
+      "x": 2,
+      "y": 1
+    },
+    "exits": {
+      "west": "wudang"
+    },
+    "can_rest": true,
+    "rest_cost": 0,
+    "can_train": true,
+    "can_refill": true,
+    "desc": {
+      "zh": "道观东厢清幽雅致的丹房与客舍，药香与松烟交融，备有甘冽山泉与素净床榻供宾客静修。",
+      "en": "Quiet eastern chambers blending an alchemy room with serene guest quarters, stocked with sweet mountain spring water and clean cots."
+    },
+    "env_hints": {
+      "zh": [
+        "青铜丹炉",
+        "山泉水缸",
+        "素净道榻"
+      ],
+      "en": [
+        "bronze alchemy furnace",
+        "mountain spring jar",
+        "clean Taoist cot"
+      ]
+    }
+  },
+  {
+    "id": "wudang_gate",
+    "region": "wudang",
+    "region_name": {
+      "zh": "武当山",
+      "en": "Mount Wudang"
+    },
+    "world_coord": {
+      "x": 2,
+      "y": 3
+    },
+    "has_port": false,
+    "is_hub": false,
+    "name": {
+      "zh": "武当山·解剑池山门",
+      "en": "Mount Wudang · Unsheathing Pool Gate"
+    },
+    "coord": {
+      "x": 1,
+      "y": 2
+    },
+    "exits": {
+      "north": "wudang",
+      "south": "wudang_town"
+    },
+    "can_rest": false,
+    "rest_cost": null,
+    "can_train": false,
+    "can_refill": true,
+    "desc": {
+      "zh": "武当山门前的清澈石池，旁立「解剑」古碑，凡江湖客登武当礼佛论道，皆须在此收敛锋芒、以礼相见。",
+      "en": "A crystal-clear stone pool before Wudang's mountain gate marked by the ancient 'Sheathe Your Sword' stele, reminding all visitors to enter in peace."
+    },
+    "env_hints": {
+      "zh": [
+        "解剑古碑",
+        "清冽石池",
+        "道观山门"
+      ],
+      "en": [
+        "Sheathe-Sword stele",
+        "clear stone pool",
+        "mountain archway"
+      ]
+    }
+  },
+  {
+    "id": "wudang_town",
+    "region": "wudang",
+    "region_name": {
+      "zh": "武当山",
+      "en": "Mount Wudang"
+    },
+    "world_coord": {
+      "x": 2,
+      "y": 3
+    },
+    "has_port": false,
+    "is_hub": false,
+    "name": {
+      "zh": "武当山下·均州集镇",
+      "en": "Mount Wudang · Junzhou Foothill Town"
+    },
+    "coord": {
+      "x": 1,
+      "y": 3
+    },
+    "exits": {
+      "north": "wudang_gate"
+    },
+    "can_rest": true,
+    "rest_cost": 3,
+    "can_train": false,
+    "can_refill": true,
+    "desc": {
+      "zh": "武当山脚下的均州集市，香烛铺、素菜客栈与药行林立，南来北往的香客与武林中人络绎不绝。",
+      "en": "The market town of Junzhou at the foot of Mount Wudang, lined with incense shops, inns, and herb stalls serving pilgrims and travelers."
+    },
+    "env_hints": {
+      "zh": [
+        "均州客栈",
+        "香烛茶肆",
+        "山脚集市"
+      ],
+      "en": [
+        "Junzhou inn",
+        "incense & tea stalls",
+        "foothill market"
+      ]
+    }
+  }
+]

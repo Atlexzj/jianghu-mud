@@ -1,0 +1,276 @@
+[
+  {
+    "id": "wuduling",
+    "region": "wuduling",
+    "region_name": {
+      "zh": "苗疆五毒岭",
+      "en": "Miao Five-Venom Peak"
+    },
+    "world_coord": {
+      "x": 1,
+      "y": 4
+    },
+    "has_port": false,
+    "is_hub": true,
+    "name": {
+      "zh": "苗疆·五毒岭五仙教总坛",
+      "en": "Miao Frontier · Five-Venom Peak Altar"
+    },
+    "coord": {
+      "x": 1,
+      "y": 1
+    },
+    "exits": {
+      "north": "wuduling_pit",
+      "west": "wuduling_cellar",
+      "east": "wuduling_stilt",
+      "south": "wuduling_mist"
+    },
+    "can_rest": true,
+    "rest_cost": 0,
+    "can_train": true,
+    "can_refill": true,
+    "desc": {
+      "zh": "西南苗疆瘴雾缭绕的深山古坛，亦称五仙教。坛中供奉蛇、蜈蚣、蝎子、蜘蛛、蟾蜍“五圣”金龛，百花酿酒香与奇异药草气交织，女教主蓝凤凰常在此调理五宝花蜜酒。",
+      "en": "Mist-shrouded mountain sanctum of the Five-Venom (Five-Immortal) Sect in the Miao frontier, enshrining the Five Sacred Creatures alongside vats of Five-Treasure Flower Wine."
+    },
+    "env_hints": {
+      "zh": [
+        "五圣神龛",
+        "炼蛊沙盘",
+        "百花酒窖"
+      ],
+      "en": [
+        "Five-Sacred shrine",
+        "venom sand-pit",
+        "flower-wine cellar"
+      ]
+    }
+  },
+  {
+    "id": "wuduling_pit",
+    "region": "wuduling",
+    "region_name": {
+      "zh": "苗疆五毒岭",
+      "en": "Miao Five-Venom Peak"
+    },
+    "world_coord": {
+      "x": 1,
+      "y": 4
+    },
+    "has_port": false,
+    "is_hub": false,
+    "name": {
+      "zh": "五毒岭·百蛊毒潭",
+      "en": "Five-Venom Peak · Hundred-Venom Pit"
+    },
+    "coord": {
+      "x": 1,
+      "y": 0
+    },
+    "exits": {
+      "south": "wuduling"
+    },
+    "can_rest": false,
+    "rest_cost": null,
+    "can_train": true,
+    "can_refill": false,
+    "desc": {
+      "zh": "五仙教总坛后山的幽深石潭，潭边紫雾缭绕、奇花异草丛生，教中弟子常在此饲育五圣毒物、研习驱毒炼蛊之术。",
+      "en": "A misty stone hollow behind the Five-Venom Altar ringed with exotic flora where sect disciples breed venomous creatures and study toxicology."
+    },
+    "env_hints": {
+      "zh": [
+        "紫雾毒潭",
+        "炼蛊石瓮",
+        "奇花毒草"
+      ],
+      "en": [
+        "violet-misted pit",
+        "stone venom vats",
+        "exotic toxic flora"
+      ]
+    }
+  },
+  {
+    "id": "wuduling_cellar",
+    "region": "wuduling",
+    "region_name": {
+      "zh": "苗疆五毒岭",
+      "en": "Miao Five-Venom Peak"
+    },
+    "world_coord": {
+      "x": 1,
+      "y": 4
+    },
+    "has_port": false,
+    "is_hub": false,
+    "name": {
+      "zh": "五毒岭·百花酒窖",
+      "en": "Five-Venom Peak · Hundred-Flower Wine Cellar"
+    },
+    "coord": {
+      "x": 0,
+      "y": 1
+    },
+    "exits": {
+      "east": "wuduling"
+    },
+    "can_rest": true,
+    "rest_cost": 0,
+    "can_train": false,
+    "can_refill": true,
+    "desc": {
+      "zh": "山腹天然溶洞改建的清凉酒窖，数百只苗银封口的大酒坛陈列其中，醇厚的「五宝花蜜酒」香气扑鼻。",
+      "en": "A cool limestone cavern converted into a wine cellar lined with silver-sealed jars of fragrant Five-Treasure Flower Wine."
+    },
+    "env_hints": {
+      "zh": [
+        "银封酒坛",
+        "花蜜酒香",
+        "清凉石洞"
+      ],
+      "en": [
+        "silver-sealed wine jars",
+        "sweet wine aroma",
+        "cool limestone cave"
+      ]
+    }
+  },
+  {
+    "id": "wuduling_stilt",
+    "region": "wuduling",
+    "region_name": {
+      "zh": "苗疆五毒岭",
+      "en": "Miao Five-Venom Peak"
+    },
+    "world_coord": {
+      "x": 1,
+      "y": 4
+    },
+    "has_port": false,
+    "is_hub": false,
+    "name": {
+      "zh": "五毒岭·苗寨吊脚客楼",
+      "en": "Five-Venom Peak · Stilt Guest House"
+    },
+    "coord": {
+      "x": 2,
+      "y": 1
+    },
+    "exits": {
+      "west": "wuduling"
+    },
+    "can_rest": true,
+    "rest_cost": 0,
+    "can_train": true,
+    "can_refill": true,
+    "desc": {
+      "zh": "依山而建的精致苗家吊脚木楼，檐下挂着银铃与干草药，楼内清风徐徐，专供蓝凤凰款待江湖挚友歇息。",
+      "en": "An ornate Miao stilt house perched on the ridge, hung with silver bells and dried herbs, where Lan Fenghuang hosts honored Jianghu guests."
+    },
+    "env_hints": {
+      "zh": [
+        "苗银风铃",
+        "干草药束",
+        "吊脚木廊"
+      ],
+      "en": [
+        "Miao silver chimes",
+        "dried herb bundles",
+        "wooden stilt veranda"
+      ]
+    }
+  },
+  {
+    "id": "wuduling_mist",
+    "region": "wuduling",
+    "region_name": {
+      "zh": "苗疆五毒岭",
+      "en": "Miao Five-Venom Peak"
+    },
+    "world_coord": {
+      "x": 1,
+      "y": 4
+    },
+    "has_port": false,
+    "is_hub": false,
+    "name": {
+      "zh": "五毒岭·瘴雾竹桥",
+      "en": "Five-Venom Peak · Mist Bamboo Bridge"
+    },
+    "coord": {
+      "x": 1,
+      "y": 2
+    },
+    "exits": {
+      "north": "wuduling",
+      "south": "wuduling_market"
+    },
+    "can_rest": false,
+    "rest_cost": null,
+    "can_train": false,
+    "can_refill": false,
+    "desc": {
+      "zh": "横跨深涧的一座摇晃竹索桥，涧底云瘴翻涌，桥头立着五仙教图腾木柱，外人无引路不敢轻越。",
+      "en": "A swaying bamboo suspension bridge spanning a mist-choked gorge, flanked by Five-Venom totem pillars warning away uninvited strangers."
+    },
+    "env_hints": {
+      "zh": [
+        "竹索吊桥",
+        "深涧瘴雾",
+        "五仙图腾"
+      ],
+      "en": [
+        "bamboo suspension bridge",
+        "gorge mist",
+        "Five-Venom totems"
+      ]
+    }
+  },
+  {
+    "id": "wuduling_market",
+    "region": "wuduling",
+    "region_name": {
+      "zh": "苗疆五毒岭",
+      "en": "Miao Five-Venom Peak"
+    },
+    "world_coord": {
+      "x": 1,
+      "y": 4
+    },
+    "has_port": false,
+    "is_hub": false,
+    "name": {
+      "zh": "苗疆·溪畔苗寨市集",
+      "en": "Miao Frontier · Streamside Village Market"
+    },
+    "coord": {
+      "x": 1,
+      "y": 3
+    },
+    "exits": {
+      "north": "wuduling_mist"
+    },
+    "can_rest": true,
+    "rest_cost": 2,
+    "can_train": false,
+    "can_refill": true,
+    "desc": {
+      "zh": "五毒岭南麓溪水边的热闹苗寨市集，摆满苗银饰品、山野草药与腊肉米酒，是入岭前补给歇脚的好地方。",
+      "en": "A colorful streamside Miao village market at the southern foot of the ridge offering silverwork, wild herbs, smoked meats, and rice wine."
+    },
+    "env_hints": {
+      "zh": [
+        "溪畔木屋",
+        "草药摊位",
+        "清澈山溪"
+      ],
+      "en": [
+        "streamside timber huts",
+        "herb stalls",
+        "clear mountain stream"
+      ]
+    }
+  }
+]

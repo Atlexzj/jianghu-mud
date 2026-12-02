@@ -1,0 +1,276 @@
+[
+  {
+    "id": "beiyue_hengshan",
+    "region": "beiyue_hengshan",
+    "region_name": {
+      "zh": "北岳恒山",
+      "en": "Mount Heng (North)"
+    },
+    "world_coord": {
+      "x": 3,
+      "y": 0
+    },
+    "has_port": false,
+    "is_hub": true,
+    "name": {
+      "zh": "北岳恒山·见性峰白云庵",
+      "en": "Mount Heng (North) · Jianxing Peak Nunnery"
+    },
+    "coord": {
+      "x": 1,
+      "y": 1
+    },
+    "exits": {
+      "north": "hengshan_sword_hall",
+      "west": "hengshan_herb_room",
+      "east": "hengshan_guest_hall",
+      "south": "hengshan_xuankong"
+    },
+    "can_rest": true,
+    "rest_cost": 0,
+    "can_train": true,
+    "can_refill": true,
+    "desc": {
+      "zh": "五岳之北岳恒山绝顶见性峰，古庵清幽，松柏苍翠。定闲、定逸、定静三定师太执掌恒山剑脉，门下女尼与俗家弟子以绵密严谨的恒山剑法与七星剑阵闻名武林。",
+      "en": "Cloud-swept Jianxing Peak atop Northern Mount Heng, home to Abbess Dingxian's Hengshan Nunnery, famed for disciplined defensive swordplay and the Seven-Star Sword Array."
+    },
+    "env_hints": {
+      "zh": [
+        "白云古庵",
+        "见性剑坪",
+        "天香药炉"
+      ],
+      "en": [
+        "White Cloud Nunnery",
+        "Jianxing sword court",
+        "Tianxiang brazier"
+      ]
+    }
+  },
+  {
+    "id": "hengshan_sword_hall",
+    "region": "beiyue_hengshan",
+    "region_name": {
+      "zh": "北岳恒山",
+      "en": "Mount Heng (North)"
+    },
+    "world_coord": {
+      "x": 3,
+      "y": 0
+    },
+    "has_port": false,
+    "is_hub": false,
+    "name": {
+      "zh": "北岳恒山·无色庵剑坪",
+      "en": "Mount Heng (North) · Wuse Sword Court"
+    },
+    "coord": {
+      "x": 1,
+      "y": 0
+    },
+    "exits": {
+      "south": "beiyue_hengshan"
+    },
+    "can_rest": false,
+    "rest_cost": null,
+    "can_train": true,
+    "can_refill": false,
+    "desc": {
+      "zh": "见性峰后苍松掩映的演武剑坪，恒山派女弟子每日在此合练守御严密、绵密无懈的恒山剑阵。",
+      "en": "A pine-ringed sword court behind Jianxing Peak where Mount Heng nuns drill their renowned, tightly knit defensive sword formations."
+    },
+    "env_hints": {
+      "zh": [
+        "恒山剑坪",
+        "苍松白石",
+        "练剑木架"
+      ],
+      "en": [
+        "Mount Heng sword court",
+        "pines and white stone",
+        "practice sword rack"
+      ]
+    }
+  },
+  {
+    "id": "hengshan_herb_room",
+    "region": "beiyue_hengshan",
+    "region_name": {
+      "zh": "北岳恒山",
+      "en": "Mount Heng (North)"
+    },
+    "world_coord": {
+      "x": 3,
+      "y": 0
+    },
+    "has_port": false,
+    "is_hub": false,
+    "name": {
+      "zh": "北岳恒山·天香药房",
+      "en": "Mount Heng (North) · Tianxiang Herb Room"
+    },
+    "coord": {
+      "x": 0,
+      "y": 1
+    },
+    "exits": {
+      "east": "beiyue_hengshan"
+    },
+    "can_rest": false,
+    "rest_cost": null,
+    "can_train": false,
+    "can_refill": true,
+    "desc": {
+      "zh": "白云庵西厢药香清冽的炼药房，青瓷药罐与铜炉整洁摆放，恒山派独门奇药「天香断续胶」与「白云熊胆丸」皆出于此。",
+      "en": "The fragrant herb workshop in the west wing of White Cloud Nunnery, where the sect crafts its famous Tianxiang Ointment and White Cloud Bear-Gall Pills."
+    },
+    "env_hints": {
+      "zh": [
+        "天香药炉",
+        "青瓷药罐",
+        "晒药竹架"
+      ],
+      "en": [
+        "Tianxiang herb brazier",
+        "celadon jars",
+        "herb drying racks"
+      ]
+    }
+  },
+  {
+    "id": "hengshan_guest_hall",
+    "region": "beiyue_hengshan",
+    "region_name": {
+      "zh": "北岳恒山",
+      "en": "Mount Heng (North)"
+    },
+    "world_coord": {
+      "x": 3,
+      "y": 0
+    },
+    "has_port": false,
+    "is_hub": false,
+    "name": {
+      "zh": "北岳恒山·白云清修斋堂",
+      "en": "Mount Heng (North) · Vegetarian Hall & Quarters"
+    },
+    "coord": {
+      "x": 2,
+      "y": 1
+    },
+    "exits": {
+      "west": "beiyue_hengshan"
+    },
+    "can_rest": true,
+    "rest_cost": 0,
+    "can_train": true,
+    "can_refill": true,
+    "desc": {
+      "zh": "庵内东侧清净庄严的斋堂与客舍，檀香清淡，备有热粥素菜与净水，供来访侠士歇息养伤。",
+      "en": "The peaceful vegetarian refectory and guest quarters on the east side of the nunnery, offering warm porridge, clear water, and quiet rest."
+    },
+    "env_hints": {
+      "zh": [
+        "素斋长桌",
+        "清净禅床",
+        "山泉茶壶"
+      ],
+      "en": [
+        "refectory table",
+        "simple guest beds",
+        "spring-water teapot"
+      ]
+    }
+  },
+  {
+    "id": "hengshan_xuankong",
+    "region": "beiyue_hengshan",
+    "region_name": {
+      "zh": "北岳恒山",
+      "en": "Mount Heng (North)"
+    },
+    "world_coord": {
+      "x": 3,
+      "y": 0
+    },
+    "has_port": false,
+    "is_hub": false,
+    "name": {
+      "zh": "北岳恒山·悬空栈道",
+      "en": "Mount Heng (North) · Hanging Cliff Walkway"
+    },
+    "coord": {
+      "x": 1,
+      "y": 2
+    },
+    "exits": {
+      "north": "beiyue_hengshan",
+      "south": "hengshan_town"
+    },
+    "can_rest": false,
+    "rest_cost": null,
+    "can_train": false,
+    "can_refill": false,
+    "desc": {
+      "zh": "凌空架设于翠屏峰绝壁之上的木构悬空寺与栈道，下临深谷，奇险无比，乃登恒山见性峰的必经要道。",
+      "en": "A breathtaking timber walkway and hanging monastery clinging to the sheer cliff face above a deep gorge—the vital pass leading up to Jianxing Peak."
+    },
+    "env_hints": {
+      "zh": [
+        "绝壁木栈",
+        "悬空古阁",
+        "北岳寒风"
+      ],
+      "en": [
+        "cliffside timber walkway",
+        "hanging pavilion",
+        "biting northern wind"
+      ]
+    }
+  },
+  {
+    "id": "hengshan_town",
+    "region": "beiyue_hengshan",
+    "region_name": {
+      "zh": "北岳恒山",
+      "en": "Mount Heng (North)"
+    },
+    "world_coord": {
+      "x": 3,
+      "y": 0
+    },
+    "has_port": false,
+    "is_hub": false,
+    "name": {
+      "zh": "浑源城·恒山脚客栈",
+      "en": "Hunyuan Town · Foothill Inn"
+    },
+    "coord": {
+      "x": 1,
+      "y": 3
+    },
+    "exits": {
+      "north": "hengshan_xuankong"
+    },
+    "can_rest": true,
+    "rest_cost": 3,
+    "can_train": false,
+    "can_refill": true,
+    "desc": {
+      "zh": "恒山脚下浑源古城的迎客大栈，北地风沙虽劲，店内却炉火融融、羊肉热汤飘香，往来晋北商旅常在此歇脚。",
+      "en": "A warm northern inn in Hunyuan Town at the foot of Mount Heng, welcoming travelers out of the crisp mountain wind with hot stew and sturdy beds."
+    },
+    "env_hints": {
+      "zh": [
+        "暖炉大堂",
+        "晋北马厩",
+        "热茶铜壶"
+      ],
+      "en": [
+        "warm hearth hall",
+        "northern stables",
+        "copper tea kettle"
+      ]
+    }
+  }
+]

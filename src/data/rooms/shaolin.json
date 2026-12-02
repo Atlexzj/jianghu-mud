@@ -1,0 +1,322 @@
+[
+  {
+    "id": "shaolin",
+    "region": "shaolin",
+    "region_name": {
+      "zh": "少室山",
+      "en": "Mount Shaoshi"
+    },
+    "world_coord": {
+      "x": 3,
+      "y": 1
+    },
+    "has_port": false,
+    "is_hub": true,
+    "name": {
+      "zh": "少室山·少林寺",
+      "en": "Mount Shaoshi · Shaolin Temple"
+    },
+    "coord": {
+      "x": 1,
+      "y": 1
+    },
+    "exits": {
+      "north": "shaolin_sutra",
+      "west": "shaolin_luohan",
+      "east": "shaolin_guest",
+      "south": "shaolin_gate"
+    },
+    "can_rest": true,
+    "rest_cost": 0,
+    "can_train": true,
+    "can_refill": true,
+    "desc": {
+      "zh": "天下武学泰斗少林寺，晨钟暮鼓响彻嵩岳。方证大师坐镇方丈室，知晓《葵花宝典》源自前朝大内宦官与华山旧抄的惊天秘辛。",
+      "en": "Shaolin Temple, supreme pillar of orthodox martial arts. Abbot Fangzheng knows the dark origin of the Sunflower Manual inside the imperial palace."
+    },
+    "env_hints": {
+      "zh": [
+        "大雄宝殿",
+        "藏经阁影",
+        "菩提古树"
+      ],
+      "en": [
+        "Mahavira Hall",
+        "Sutra Pavilion",
+        "ancient bodhi tree"
+      ]
+    }
+  },
+  {
+    "id": "shaolin_sutra",
+    "region": "shaolin",
+    "region_name": {
+      "zh": "少室山",
+      "en": "Mount Shaoshi"
+    },
+    "world_coord": {
+      "x": 3,
+      "y": 1
+    },
+    "has_port": false,
+    "is_hub": false,
+    "name": {
+      "zh": "少林寺·藏经阁",
+      "en": "Shaolin · Sutra Pavilion"
+    },
+    "coord": {
+      "x": 1,
+      "y": 0
+    },
+    "exits": {
+      "south": "shaolin",
+      "east": "shaolin_damo"
+    },
+    "can_rest": false,
+    "rest_cost": null,
+    "can_train": true,
+    "can_refill": false,
+    "desc": {
+      "zh": "少林寺后院庄严肃穆的双层古阁，檀香袅袅，书架间珍藏着无数佛经与少林七十二绝技抄本，更隐有《易筋经》传承之秘。",
+      "en": "The solemn two-story pavilion behind Shaolin's main hall, scented with sandalwood and housing Buddhist sutras alongside manuscripts of the Seventy-Two Arts."
+    },
+    "env_hints": {
+      "zh": [
+        "檀木经架",
+        "古老佛卷",
+        "扫地僧影"
+      ],
+      "en": [
+        "sandalwood sutra shelves",
+        "ancient scrolls",
+        "quiet sweeping monk"
+      ]
+    }
+  },
+  {
+    "id": "shaolin_damo",
+    "region": "shaolin",
+    "region_name": {
+      "zh": "少室山",
+      "en": "Mount Shaoshi"
+    },
+    "world_coord": {
+      "x": 3,
+      "y": 1
+    },
+    "has_port": false,
+    "is_hub": false,
+    "name": {
+      "zh": "少林寺·达摩院",
+      "en": "Shaolin · Bodhidharma Hall"
+    },
+    "coord": {
+      "x": 2,
+      "y": 0
+    },
+    "exits": {
+      "west": "shaolin_sutra"
+    },
+    "can_rest": true,
+    "rest_cost": 0,
+    "can_train": true,
+    "can_refill": false,
+    "desc": {
+      "zh": "少林高僧闭关参禅与钻研绝学之重地，石室清幽，蒲团整齐，壁上绘有达摩一苇渡江古图。",
+      "en": "The inner sanctum where senior Shaolin masters meditate and refine supreme martial arts, furnished with woven cushions beneath a mural of Bodhidharma crossing the Yangtze."
+    },
+    "env_hints": {
+      "zh": [
+        "参禅蒲团",
+        "达摩壁画",
+        "青石禅室"
+      ],
+      "en": [
+        "meditation cushions",
+        "Bodhidharma mural",
+        "quiet stone hall"
+      ]
+    }
+  },
+  {
+    "id": "shaolin_luohan",
+    "region": "shaolin",
+    "region_name": {
+      "zh": "少室山",
+      "en": "Mount Shaoshi"
+    },
+    "world_coord": {
+      "x": 3,
+      "y": 1
+    },
+    "has_port": false,
+    "is_hub": false,
+    "name": {
+      "zh": "少林寺·罗汉堂演武坪",
+      "en": "Shaolin · Arhat Hall Courtyard"
+    },
+    "coord": {
+      "x": 0,
+      "y": 1
+    },
+    "exits": {
+      "east": "shaolin"
+    },
+    "can_rest": false,
+    "rest_cost": null,
+    "can_train": true,
+    "can_refill": false,
+    "desc": {
+      "zh": "青砖铺地的宽广练武场，木人桩、石锁与齐眉棍架排列有序。众武僧晨昏在此演练罗汉拳与少林棍法，喝声震谷。",
+      "en": "A wide brick-paved training yard lined with wooden dummies, stone weights, and staff racks where warrior monks drill Arhat Fist and Shaolin Staff from dawn to dusk."
+    },
+    "env_hints": {
+      "zh": [
+        "十八木人",
+        "沉重石锁",
+        "齐眉棍架"
+      ],
+      "en": [
+        "wooden dummies",
+        "heavy stone locks",
+        "staff racks"
+      ]
+    }
+  },
+  {
+    "id": "shaolin_guest",
+    "region": "shaolin",
+    "region_name": {
+      "zh": "少室山",
+      "en": "Mount Shaoshi"
+    },
+    "world_coord": {
+      "x": 3,
+      "y": 1
+    },
+    "has_port": false,
+    "is_hub": false,
+    "name": {
+      "zh": "少林寺·知客禅房",
+      "en": "Shaolin · Guest Quarters"
+    },
+    "coord": {
+      "x": 2,
+      "y": 1
+    },
+    "exits": {
+      "west": "shaolin"
+    },
+    "can_rest": true,
+    "rest_cost": 0,
+    "can_train": true,
+    "can_refill": true,
+    "desc": {
+      "zh": "少林东厢清净素雅的客舍禅房，备有斋饭与清茶，供远道而来的江湖宾客挂单歇息。原著中任盈盈曾被安置于寺内禅院。",
+      "en": "Quiet, austere guest quarters in Shaolin's east wing offering vegetarian fare and clear tea to visiting guests. In the novel, Ren Yingying was once held within Shaolin's inner courtyard."
+    },
+    "env_hints": {
+      "zh": [
+        "素斋茶案",
+        "清幽禅榻",
+        "后院竹篱"
+      ],
+      "en": [
+        "vegetarian tea table",
+        "simple monk's cot",
+        "bamboo courtyard fence"
+      ]
+    }
+  },
+  {
+    "id": "shaolin_gate",
+    "region": "shaolin",
+    "region_name": {
+      "zh": "少室山",
+      "en": "Mount Shaoshi"
+    },
+    "world_coord": {
+      "x": 3,
+      "y": 1
+    },
+    "has_port": false,
+    "is_hub": false,
+    "name": {
+      "zh": "少室山·少林山门",
+      "en": "Mount Shaoshi · Shaolin Mountain Gate"
+    },
+    "coord": {
+      "x": 1,
+      "y": 2
+    },
+    "exits": {
+      "north": "shaolin",
+      "south": "shaolin_town"
+    },
+    "can_rest": false,
+    "rest_cost": null,
+    "can_train": false,
+    "can_refill": false,
+    "desc": {
+      "zh": "高耸古朴的少林山门牌坊，门前石阶宽阔，苍松翠柏掩映红墙。原著中任我行率众上山，正是在此与方证、左冷禅、冲虚三战定胜负。",
+      "en": "The towering mountain gate of Shaolin framed by red walls and ancient cypresses, where Ren Woxing and the orthodox masters famously fought their three-bout duel."
+    },
+    "env_hints": {
+      "zh": [
+        "少林匾额",
+        "山门石阶",
+        "苍松古柏"
+      ],
+      "en": [
+        "Shaolin gate plaque",
+        "broad stone steps",
+        "ancient cypresses"
+      ]
+    }
+  },
+  {
+    "id": "shaolin_town",
+    "region": "shaolin",
+    "region_name": {
+      "zh": "少室山",
+      "en": "Mount Shaoshi"
+    },
+    "world_coord": {
+      "x": 3,
+      "y": 1
+    },
+    "has_port": false,
+    "is_hub": false,
+    "name": {
+      "zh": "少室山下·登封集镇",
+      "en": "Mount Shaoshi · Dengfeng Market Town"
+    },
+    "coord": {
+      "x": 1,
+      "y": 3
+    },
+    "exits": {
+      "north": "shaolin_gate"
+    },
+    "can_rest": true,
+    "rest_cost": 3,
+    "can_train": false,
+    "can_refill": true,
+    "desc": {
+      "zh": "少室山脚下的登封市集，客栈、茶肆与铁匠铺一应俱全。每逢少林大事，各路正邪江湖人物皆汇集于此打探风声。",
+      "en": "Dengfeng market town at the foot of Mount Shaoshi, equipped with inns, teahouses, and smithies where both orthodox and unorthodox Jianghu travelers gather for news."
+    },
+    "env_hints": {
+      "zh": [
+        "山脚客栈",
+        "茶肆酒帘",
+        "商旅市集"
+      ],
+      "en": [
+        "foothill inn",
+        "teahouse pennant",
+        "travelers' market"
+      ]
+    }
+  }
+]

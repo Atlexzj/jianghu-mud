@@ -1,0 +1,46 @@
+[
+  {
+    "id": "palace",
+    "region": "palace",
+    "region_name": {
+      "zh": "皇城深宫",
+      "en": "Imperial Forbidden Palace"
+    },
+    "world_coord": {
+      "x": 2,
+      "y": 0
+    },
+    "has_port": false,
+    "is_hub": true,
+    "requires_flag": "palace_unlocked",
+    "name": {
+      "zh": "皇城·深宫大内秘殿",
+      "en": "Imperial Palace · Inner Sanctum"
+    },
+    "coord": {
+      "x": 2,
+      "y": 0
+    },
+    "exits": {},
+    "can_rest": false,
+    "rest_cost": null,
+    "can_train": false,
+    "can_refill": false,
+    "desc": {
+      "zh": "重重宫墙最深处的幽暗秘殿，香烟缭绕，静得令人窒息。《葵花宝典》创始人、已活数百年的“人间半仙”大太监黄裳端坐其间，冷眼操弄着正魔江湖百年棋局。",
+      "en": "A hushed, incense-shrouded sanctum deep within the Imperial Palace. Here sits Huang Shang—creator of the Sunflower Manual, a centuries-old demi-immortal grand eunuch pulling the strings of the entire Jianghu."
+    },
+    "env_hints": {
+      "zh": [
+        "紫禁金砖",
+        "百年古卷",
+        "半仙威压"
+      ],
+      "en": [
+        "imperial floor tiles",
+        "centuries-old scrolls",
+        "demi-immortal aura"
+      ]
+    }
+  }
+]

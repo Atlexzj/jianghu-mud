@@ -1,0 +1,492 @@
+[
+  {
+    "id": "hengyang",
+    "region": "hengyang",
+    "region_name": {
+      "zh": "衡阳",
+      "en": "Hengyang"
+    },
+    "world_coord": {
+      "x": 3,
+      "y": 3
+    },
+    "has_port": true,
+    "is_hub": true,
+    "name": {
+      "zh": "衡阳城·回雁楼",
+      "en": "Hengyang · Returning Geese Pavilion"
+    },
+    "coord": {
+      "x": 1,
+      "y": 1
+    },
+    "exits": {
+      "north": "liu_manor",
+      "east": "hengyang_dojo",
+      "west": "hengyang_street",
+      "south": "hengyang_wharf"
+    },
+    "can_rest": true,
+    "rest_cost": 4,
+    "can_train": true,
+    "can_refill": true,
+    "desc": {
+      "zh": "衡阳城内最负盛名的酒楼，临近湘江渡口。楼内宾客满座、酒香四溢，二楼偶有江湖客独酌论剑，湘江帆影往来如织。",
+      "en": "Hengyang's famed riverside tavern near the Xiang River wharf, bustling with travelers, local diners, and wandering swordsmen drinking over river views."
+    },
+    "env_hints": {
+      "zh": [
+        "二楼酒桌",
+        "湘江渡口",
+        "临江酒旗"
+      ],
+      "en": [
+        "upstairs wine tables",
+        "Xiang River wharf",
+        "riverside tavern pennant"
+      ]
+    },
+    "crisis_node": "golden_basin",
+    "crisis_desc": {
+      "zh": "衡阳城内最负盛名的酒楼，临近湘江渡口。各派群豪为观礼刘正风金盆洗手大会齐聚于此，二楼隐隐传来酒令与拔刀声。",
+      "en": "Hengyang's famed tavern near the Xiang River wharf, packed with martial artists arriving for Liu Zhengfeng's retirement ceremony."
+    },
+    "crisis_env_hints": {
+      "zh": [
+        "二楼酒桌",
+        "湘江渡口",
+        "衡山群豪"
+      ],
+      "en": [
+        "upstairs wine tables",
+        "Xiang River wharf",
+        "gathering heroes"
+      ]
+    }
+  },
+  {
+    "id": "liu_manor",
+    "region": "hengyang",
+    "region_name": {
+      "zh": "衡阳",
+      "en": "Hengyang"
+    },
+    "world_coord": {
+      "x": 3,
+      "y": 3
+    },
+    "has_port": false,
+    "is_hub": false,
+    "name": {
+      "zh": "衡阳·刘府大厅",
+      "en": "Hengyang · Liu Manor Hall"
+    },
+    "coord": {
+      "x": 1,
+      "y": 0
+    },
+    "exits": {
+      "south": "hengyang",
+      "east": "hengyang_valley"
+    },
+    "can_rest": false,
+    "rest_cost": null,
+    "can_train": false,
+    "can_refill": false,
+    "desc": {
+      "zh": "衡山派刘正风府邸正厅，窗明几净，茶烟袅袅。案上陈列着古琴玉箫与曲谱茶盏，刘正风正静心品茗论音，一派雅士清幽气象。",
+      "en": "The serene main hall of Liu Zhengfeng's manor, filled with gentle tea aroma, guqin scores, and bamboo flutes in peaceful hospitality."
+    },
+    "env_hints": {
+      "zh": [
+        "古琴玉箫",
+        "雅致茶案",
+        "清幽回廊"
+      ],
+      "en": [
+        "guqin and jade flute",
+        "refined tea table",
+        "tranquil veranda"
+      ]
+    },
+    "crisis_node": "golden_basin",
+    "crisis_desc": {
+      "zh": "衡山派刘正风府邸正厅，案上已摆好金盆与清泉，红绸高悬。嵩山派手持五岳盟主令旗虎视眈眈，一场血雨腥风一触即发。",
+      "en": "The grand hall of Liu Zhengfeng's manor, where the golden basin sits ready while Songshan enforcers glare with the Five Mountains Alliance banner."
+    },
+    "crisis_env_hints": {
+      "zh": [
+        "金盆清泉",
+        "五岳令旗",
+        "琴箫暗韵"
+      ],
+      "en": [
+        "golden basin",
+        "Alliance banner",
+        "faint zither and flute"
+      ]
+    }
+  },
+  {
+    "id": "hengyang_dojo",
+    "region": "hengyang",
+    "region_name": {
+      "zh": "衡阳",
+      "en": "Hengyang"
+    },
+    "world_coord": {
+      "x": 3,
+      "y": 3
+    },
+    "has_port": false,
+    "is_hub": false,
+    "name": {
+      "zh": "衡阳·湘南忠义武馆",
+      "en": "Hengyang · Xiangnan Zhongyi Martial Hall"
+    },
+    "coord": {
+      "x": 2,
+      "y": 1
+    },
+    "exits": {
+      "west": "hengyang",
+      "south": "hengyang_escort"
+    },
+    "can_rest": true,
+    "rest_cost": 0,
+    "can_train": true,
+    "can_refill": false,
+    "desc": {
+      "zh": "衡阳城东的湘南忠义武馆，石坪宽阔，木剑竹刀整齐陈列，周教头常在此指点往来武人根基功夫。",
+      "en": "Xiangnan Zhongyi Martial Hall in eastern Hengyang, featuring a wide stone yard where Instructor Zhou teaches foundational arts."
+    },
+    "env_hints": {
+      "zh": [
+        "演武石坪",
+        "木剑架",
+        "忠义匾额"
+      ],
+      "en": [
+        "stone courtyard",
+        "wooden sword rack",
+        "loyalty plaque"
+      ]
+    }
+  },
+  {
+    "id": "hengyang_street",
+    "region": "hengyang",
+    "region_name": {
+      "zh": "衡阳",
+      "en": "Hengyang"
+    },
+    "world_coord": {
+      "x": 3,
+      "y": 3
+    },
+    "has_port": false,
+    "is_hub": false,
+    "name": {
+      "zh": "衡阳城·潇湘正街",
+      "en": "Hengyang · Xiaoxiang Main Street"
+    },
+    "coord": {
+      "x": 0,
+      "y": 1
+    },
+    "exits": {
+      "east": "hengyang",
+      "north": "hengyang_inn",
+      "south": "hengyang_pharmacy"
+    },
+    "can_rest": false,
+    "rest_cost": null,
+    "can_train": false,
+    "can_refill": false,
+    "desc": {
+      "zh": "衡阳城中南北贯通的繁华长街，茶楼酒肆比肩而立，街上常可见背负长剑的衡山派弟子与来自湘江沿岸的商旅。",
+      "en": "Hengyang's lively main thoroughfare lined with teahouses and shops, frequented by sword-bearing Mount Heng disciples and merchants from along the Xiang River."
+    },
+    "env_hints": {
+      "zh": [
+        "湘南石街",
+        "茶肆酒旗",
+        "往来剑客"
+      ],
+      "en": [
+        "southern stone street",
+        "tavern pennants",
+        "passing swordsmen"
+      ]
+    }
+  },
+  {
+    "id": "hengyang_inn",
+    "region": "hengyang",
+    "region_name": {
+      "zh": "衡阳",
+      "en": "Hengyang"
+    },
+    "world_coord": {
+      "x": 3,
+      "y": 3
+    },
+    "has_port": false,
+    "is_hub": false,
+    "name": {
+      "zh": "衡阳城·南岳客栈",
+      "en": "Hengyang · Nanyue Inn"
+    },
+    "coord": {
+      "x": 0,
+      "y": 0
+    },
+    "exits": {
+      "south": "hengyang_street"
+    },
+    "can_rest": true,
+    "rest_cost": 3,
+    "can_train": true,
+    "can_refill": true,
+    "desc": {
+      "zh": "潇湘街北端的宽敞客栈，竹楼雅致，后院清静。赴衡阳观礼或朝拜南岳的香客与武林中人多在此投宿。",
+      "en": "A spacious, airy inn at the north end of Xiaoxiang Street with a quiet rear courtyard, housing pilgrims and martial artists visiting Hengyang."
+    },
+    "env_hints": {
+      "zh": [
+        "竹制雅间",
+        "茶水铜壶",
+        "清静后院"
+      ],
+      "en": [
+        "bamboo guest rooms",
+        "copper tea kettle",
+        "quiet back courtyard"
+      ]
+    }
+  },
+  {
+    "id": "hengyang_pharmacy",
+    "region": "hengyang",
+    "region_name": {
+      "zh": "衡阳",
+      "en": "Hengyang"
+    },
+    "world_coord": {
+      "x": 3,
+      "y": 3
+    },
+    "has_port": false,
+    "is_hub": false,
+    "name": {
+      "zh": "衡阳城·济民药堂",
+      "en": "Hengyang · Jimin Apothecary"
+    },
+    "coord": {
+      "x": 0,
+      "y": 2
+    },
+    "exits": {
+      "north": "hengyang_street",
+      "south": "hengyang_yamen"
+    },
+    "can_rest": false,
+    "rest_cost": null,
+    "can_train": false,
+    "can_refill": false,
+    "desc": {
+      "zh": "衡阳城老字号药堂，专采衡山七十二峰野生草药，门前晾晒着成排药材，掌柜精通外伤接骨与解毒汤剂。",
+      "en": "A well-known apothecary gathering wild herbs from the seventy-two peaks of Mount Heng, specializing in trauma salves and detoxifying brews."
+    },
+    "env_hints": {
+      "zh": [
+        "衡山草药",
+        "药碾石臼",
+        "青瓷药罐"
+      ],
+      "en": [
+        "Mount Heng herbs",
+        "herb grinder",
+        "celadon medicine jars"
+      ]
+    }
+  },
+  {
+    "id": "hengyang_wharf",
+    "region": "hengyang",
+    "region_name": {
+      "zh": "衡阳",
+      "en": "Hengyang"
+    },
+    "world_coord": {
+      "x": 3,
+      "y": 3
+    },
+    "has_port": true,
+    "is_hub": false,
+    "name": {
+      "zh": "衡阳·湘江渡口",
+      "en": "Hengyang · Xiang River Wharf"
+    },
+    "coord": {
+      "x": 1,
+      "y": 2
+    },
+    "exits": {
+      "north": "hengyang"
+    },
+    "can_rest": false,
+    "rest_cost": null,
+    "can_train": false,
+    "can_refill": true,
+    "desc": {
+      "zh": "回雁楼南侧的湘江古渡，江水碧绿如带，渡船与商船排满岸边。登舟顺流北上可直抵洞庭君山，东去则通江南水路。",
+      "en": "The ancient Xiang River ferry landing south of Returning Geese Pavilion. Emerald waters carry ferries north toward Dongting Lake and east into Jiangnan."
+    },
+    "env_hints": {
+      "zh": [
+        "湘江碧水",
+        "渡口木栈",
+        "篷船渔火"
+      ],
+      "en": [
+        "emerald Xiang waters",
+        "wooden pier",
+        "canopied riverboats"
+      ]
+    }
+  },
+  {
+    "id": "hengyang_valley",
+    "region": "hengyang",
+    "region_name": {
+      "zh": "衡阳",
+      "en": "Hengyang"
+    },
+    "world_coord": {
+      "x": 3,
+      "y": 3
+    },
+    "has_port": false,
+    "is_hub": false,
+    "name": {
+      "zh": "衡山·荒谷绝响坪",
+      "en": "Mount Heng · Secluded Echo Valley"
+    },
+    "coord": {
+      "x": 2,
+      "y": 0
+    },
+    "exits": {
+      "west": "liu_manor"
+    },
+    "can_rest": false,
+    "rest_cost": null,
+    "can_train": true,
+    "can_refill": true,
+    "desc": {
+      "zh": "衡阳城外群峰环抱的一处幽深荒谷，怪石嶙峋、松涛阵阵。原著中刘正风与曲洋身负重伤逃至此地，合奏一曲《笑傲江湖》后含笑而逝。",
+      "en": "A secluded mountain hollow ringed by crags and sighing pines outside Hengyang. In the novel, Liu Zhengfeng and Qu Yang fled here wounded and played 'Xiaoao Jianghu' one final time."
+    },
+    "env_hints": {
+      "zh": [
+        "嶙峋怪石",
+        "松涛山风",
+        "残琴断箫"
+      ],
+      "en": [
+        "jagged crags",
+        "sighing pines",
+        "echoes of zither and flute"
+      ]
+    }
+  },
+  {
+    "id": "hengyang_yamen",
+    "region": "hengyang",
+    "region_name": {
+      "zh": "衡阳",
+      "en": "Hengyang"
+    },
+    "name": {
+      "zh": "衡阳·衡阳县衙",
+      "en": "Hengyang · Hengyang Yamen"
+    },
+    "coord": {
+      "x": 0,
+      "y": 3
+    },
+    "exits": {
+      "north": "hengyang_pharmacy"
+    },
+    "can_rest": false,
+    "rest_cost": 0,
+    "can_train": false,
+    "can_refill": false,
+    "facility_type": "yamen",
+    "desc": {
+      "zh": "衡阳县衙青砖黑瓦，大堂威严肃穆，堂前仪门鼓亭齐全。衙门门口立着一面风吹日晒的悬赏告示牌，贴满湘南缉盗与江湖通缉榜文，每七日由刑房重贴新榜。",
+      "en": "Hengyang County Yamen rises in grey brick and dark tile with a solemn courtroom inside. Outside the entrance stands a weathered Bounty Noticeboard refreshed every 7 days with local warrants."
+    },
+    "env_hints": {
+      "zh": [
+        "鸣冤大鼓",
+        "门口悬赏告示",
+        "衙役班房"
+      ],
+      "en": [
+        "petition drum",
+        "entrance bounty noticeboard",
+        "constable quarters"
+      ]
+    },
+    "world_coord": {
+      "x": 3,
+      "y": 3
+    }
+  },
+  {
+    "id": "hengyang_escort",
+    "region": "hengyang",
+    "region_name": {
+      "zh": "衡阳",
+      "en": "Hengyang"
+    },
+    "name": {
+      "zh": "衡阳·湘江威远镖局",
+      "en": "Hengyang · Xiangjiang Weiyuan Escort Agency"
+    },
+    "coord": {
+      "x": 2,
+      "y": 2
+    },
+    "exits": {
+      "north": "hengyang_dojo"
+    },
+    "can_rest": true,
+    "rest_cost": 4,
+    "can_train": false,
+    "can_refill": true,
+    "facility_type": "escort",
+    "desc": {
+      "zh": "湘江威远镖局坐落衡阳城南，黑底金字“威远”大旗迎风招展。院中停着数辆铁箍镖车，堂前木牌挂着护镖与寻镖委托，总镖头正核对南北水陆镖单。",
+      "en": "Xiangjiang Weiyuan Escort Agency flies black-and-gold banners over iron-bound wagons. Escort and cargo-recovery commissions hang on the courtyard board under the Chief Escort Master's eye."
+    },
+    "env_hints": {
+      "zh": [
+        "威远金字镖旗",
+        "铁箍镖车",
+        "镖务榜牌"
+      ],
+      "en": [
+        "Weiyuan escort banner",
+        "iron-bound wagons",
+        "escort commission board"
+      ]
+    },
+    "world_coord": {
+      "x": 3,
+      "y": 3
+    }
+  }
+]

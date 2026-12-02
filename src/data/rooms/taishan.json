@@ -1,0 +1,276 @@
+[
+  {
+    "id": "taishan",
+    "region": "taishan",
+    "region_name": {
+      "zh": "东岳泰山",
+      "en": "Mount Tai"
+    },
+    "world_coord": {
+      "x": 5,
+      "y": 1
+    },
+    "has_port": false,
+    "is_hub": true,
+    "name": {
+      "zh": "东岳泰山·玉皇顶松风观",
+      "en": "Mount Tai · Jade Emperor Peak"
+    },
+    "coord": {
+      "x": 1,
+      "y": 1
+    },
+    "exits": {
+      "north": "taishan_sunrise",
+      "west": "taishan_bixia",
+      "east": "taishan_stele",
+      "south": "taishan_18bends"
+    },
+    "can_rest": true,
+    "rest_cost": 0,
+    "can_train": true,
+    "can_refill": true,
+    "desc": {
+      "zh": "五岳之尊东岳泰山极顶，云梯十八盘险峻入云。泰山派掌门天门道人性烈如火、嫉恶如仇，门人多在玉皇顶演练奇险厚重的十八盘剑法与岱宗如何。",
+      "en": "Summit of Eastern Mount Tai above the treacherous Eighteen Bends, where fiery Taoist Tianmen leads the Mount Tai Sect in steep, exacting swordsmanship."
+    },
+    "env_hints": {
+      "zh": [
+        "十八盘石阶",
+        "玉皇顶道观",
+        "摩崖石刻"
+      ],
+      "en": [
+        "Eighteen Bends steps",
+        "Jade Emperor Abbey",
+        "cliff inscriptions"
+      ]
+    }
+  },
+  {
+    "id": "taishan_sunrise",
+    "region": "taishan",
+    "region_name": {
+      "zh": "东岳泰山",
+      "en": "Mount Tai"
+    },
+    "world_coord": {
+      "x": 5,
+      "y": 1
+    },
+    "has_port": false,
+    "is_hub": false,
+    "name": {
+      "zh": "东岳泰山·日观峰剑台",
+      "en": "Mount Tai · Sunrise Peak Sword Terrace"
+    },
+    "coord": {
+      "x": 1,
+      "y": 0
+    },
+    "exits": {
+      "south": "taishan"
+    },
+    "can_rest": false,
+    "rest_cost": null,
+    "can_train": true,
+    "can_refill": false,
+    "desc": {
+      "zh": "玉皇顶北侧凌空突出的日观峰石台，东望云海苍茫、朝日初升，泰山派高人常在此迎风练剑，体悟岱宗如何之峻拔剑意。",
+      "en": "A jutting stone terrace north of Jade Emperor Peak overlooking the eastern sea of clouds, where Mount Tai masters drill their lofty sword forms at dawn."
+    },
+    "env_hints": {
+      "zh": [
+        "观日石台",
+        "云海劲风",
+        "泰山崖松"
+      ],
+      "en": [
+        "sunrise stone terrace",
+        "cloud-swept wind",
+        "cliffside pines"
+      ]
+    }
+  },
+  {
+    "id": "taishan_bixia",
+    "region": "taishan",
+    "region_name": {
+      "zh": "东岳泰山",
+      "en": "Mount Tai"
+    },
+    "world_coord": {
+      "x": 5,
+      "y": 1
+    },
+    "has_port": false,
+    "is_hub": false,
+    "name": {
+      "zh": "东岳泰山·碧霞祠静室",
+      "en": "Mount Tai · Bixia Temple Quarters"
+    },
+    "coord": {
+      "x": 0,
+      "y": 1
+    },
+    "exits": {
+      "east": "taishan"
+    },
+    "can_rest": true,
+    "rest_cost": 0,
+    "can_train": true,
+    "can_refill": true,
+    "desc": {
+      "zh": "泰山顶香火鼎盛的碧霞古祠偏院，铁瓦红墙，院内备有清茶素斋与暖榻，可避山顶寒风。",
+      "en": "The quiet side courtyard of Mount Tai's iron-tiled Bixia Temple, sheltering guests from the summit chill with hot tea and warm beds."
+    },
+    "env_hints": {
+      "zh": [
+        "铁瓦红墙",
+        "香炉青烟",
+        "避风静舍"
+      ],
+      "en": [
+        "iron tiles and red walls",
+        "incense smoke",
+        "sheltered guest room"
+      ]
+    }
+  },
+  {
+    "id": "taishan_stele",
+    "region": "taishan",
+    "region_name": {
+      "zh": "东岳泰山",
+      "en": "Mount Tai"
+    },
+    "world_coord": {
+      "x": 5,
+      "y": 1
+    },
+    "has_port": false,
+    "is_hub": false,
+    "name": {
+      "zh": "东岳泰山·无字碑崖坪",
+      "en": "Mount Tai · Wordless Stele Terrace"
+    },
+    "coord": {
+      "x": 2,
+      "y": 1
+    },
+    "exits": {
+      "west": "taishan"
+    },
+    "can_rest": true,
+    "rest_cost": 0,
+    "can_train": true,
+    "can_refill": false,
+    "desc": {
+      "zh": "玉皇顶东侧巍然矗立的巨型无字石碑旁，四周摩崖题刻琳琅满目，泰山派长老常在此论剑议事。",
+      "en": "A windswept cliffside terrace beside the towering ancient Wordless Stele and cliffside inscriptions, where Mount Tai elders gather to debate swordsmanship."
+    },
+    "env_hints": {
+      "zh": [
+        "巨型无字碑",
+        "摩崖石刻",
+        "石凳茶案"
+      ],
+      "en": [
+        "towering Wordless Stele",
+        "cliff inscriptions",
+        "stone benches"
+      ]
+    }
+  },
+  {
+    "id": "taishan_18bends",
+    "region": "taishan",
+    "region_name": {
+      "zh": "东岳泰山",
+      "en": "Mount Tai"
+    },
+    "world_coord": {
+      "x": 5,
+      "y": 1
+    },
+    "has_port": false,
+    "is_hub": false,
+    "name": {
+      "zh": "东岳泰山·十八盘南天门",
+      "en": "Mount Tai · Eighteen Bends & South Gate"
+    },
+    "coord": {
+      "x": 1,
+      "y": 2
+    },
+    "exits": {
+      "north": "taishan",
+      "south": "taishan_town"
+    },
+    "can_rest": false,
+    "rest_cost": null,
+    "can_train": false,
+    "can_refill": false,
+    "desc": {
+      "zh": "紧十八盘、慢十八盘，千余级陡峭石阶直插南天门云端。泰山派成名绝技「泰山十八盘」便脱胎于此地险峻地势。",
+      "en": "Over a thousand steep stone steps climbing through the Eighteen Bends to South Heaven Gate—the rugged terrain that inspired Mount Tai's signature sword style."
+    },
+    "env_hints": {
+      "zh": [
+        "十八盘云梯",
+        "南天门石坊",
+        "绝壁铁索"
+      ],
+      "en": [
+        "Eighteen Bends stairs",
+        "South Heaven Gate",
+        "cliffside chains"
+      ]
+    }
+  },
+  {
+    "id": "taishan_town",
+    "region": "taishan",
+    "region_name": {
+      "zh": "东岳泰山",
+      "en": "Mount Tai"
+    },
+    "world_coord": {
+      "x": 5,
+      "y": 1
+    },
+    "has_port": false,
+    "is_hub": false,
+    "name": {
+      "zh": "泰安城·岱庙集市",
+      "en": "Tai'an · Dai Temple Market"
+    },
+    "coord": {
+      "x": 1,
+      "y": 3
+    },
+    "exits": {
+      "north": "taishan_18bends"
+    },
+    "can_rest": true,
+    "rest_cost": 3,
+    "can_train": false,
+    "can_refill": true,
+    "desc": {
+      "zh": "泰山南麓泰安府的热闹市集，紧邻岱庙红墙，客栈、茶楼、药铺与香烛店鳞次栉比。",
+      "en": "The bustling market of Tai'an beside the red walls of Dai Temple at Mount Tai's southern foot, full of inns, teahouses, and apothecaries."
+    },
+    "env_hints": {
+      "zh": [
+        "岱庙红墙",
+        "泰安客栈",
+        "香客集市"
+      ],
+      "en": [
+        "Dai Temple walls",
+        "Tai'an inn",
+        "pilgrim market"
+      ]
+    }
+  }
+]

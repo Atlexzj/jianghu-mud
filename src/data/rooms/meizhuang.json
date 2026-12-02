@@ -1,0 +1,458 @@
+[
+  {
+    "id": "meizhuang",
+    "region": "meizhuang",
+    "region_name": {
+      "zh": "杭州西湖",
+      "en": "West Lake, Hangzhou"
+    },
+    "world_coord": {
+      "x": 5,
+      "y": 3
+    },
+    "has_port": true,
+    "is_hub": true,
+    "name": {
+      "zh": "杭州·西湖梅庄",
+      "en": "Hangzhou · West Lake Plum Manor"
+    },
+    "coord": {
+      "x": 1,
+      "y": 1
+    },
+    "exits": {
+      "north": "meizhuang_dungeon",
+      "west": "meizhuang_garden",
+      "east": "meizhuang_gate",
+      "south": "hangzhou_wharf"
+    },
+    "can_rest": true,
+    "rest_cost": 4,
+    "can_train": true,
+    "can_refill": true,
+    "desc": {
+      "zh": "西湖孤山脚下的雅致梅庄，江南四友以琴棋书画自娱。殊不知庄下深深的西湖水牢之中，正囚禁着日月神教前教主任我行。",
+      "en": "Plum Manor beside West Lake, tended by the Four Friends of Jiangnan—concealing the submerged dungeon where former leader Ren Woxing is imprisoned."
+    },
+    "env_hints": {
+      "zh": [
+        "孤山梅林",
+        "西湖水牢密道",
+        "琴棋书画厅"
+      ],
+      "en": [
+        "plum grove",
+        "hidden dungeon entrance",
+        "Four Arts pavilion"
+      ]
+    }
+  },
+  {
+    "id": "meizhuang_dungeon",
+    "region": "meizhuang",
+    "region_name": {
+      "zh": "杭州西湖",
+      "en": "West Lake, Hangzhou"
+    },
+    "world_coord": {
+      "x": 5,
+      "y": 3
+    },
+    "has_port": false,
+    "is_hub": false,
+    "name": {
+      "zh": "梅庄·西湖底黑牢",
+      "en": "Plum Manor · West Lake Dungeon"
+    },
+    "coord": {
+      "x": 1,
+      "y": 0
+    },
+    "exits": {
+      "south": "meizhuang"
+    },
+    "can_rest": false,
+    "rest_cost": null,
+    "can_train": true,
+    "can_refill": false,
+    "desc": {
+      "zh": "穿过梅庄密道与数道精铁闸门方能抵达的湖底地牢，四周寒湿幽暗，铁链沉重，当年任我行便被东方不败囚禁于此整整十二载。",
+      "en": "A damp, pitch-dark subterranean cell beneath West Lake reached past heavy iron gates. Here Ren Woxing was imprisoned in chains by Dongfang Bubai for twelve years."
+    },
+    "env_hints": {
+      "zh": [
+        "精铁牢门",
+        "沉重铁链",
+        "石壁吸星刻字"
+      ],
+      "en": [
+        "heavy iron bars",
+        "thick chains",
+        "carved Star-Absorbing notes"
+      ]
+    }
+  },
+  {
+    "id": "meizhuang_garden",
+    "region": "meizhuang",
+    "region_name": {
+      "zh": "杭州西湖",
+      "en": "West Lake, Hangzhou"
+    },
+    "world_coord": {
+      "x": 5,
+      "y": 3
+    },
+    "has_port": false,
+    "is_hub": false,
+    "name": {
+      "zh": "梅庄·孤山梅林琴亭",
+      "en": "Plum Manor · Lone Hill Plum Grove"
+    },
+    "coord": {
+      "x": 0,
+      "y": 1
+    },
+    "exits": {
+      "east": "meizhuang"
+    },
+    "can_rest": true,
+    "rest_cost": 0,
+    "can_train": true,
+    "can_refill": true,
+    "desc": {
+      "zh": "孤山背阴处一片疏影横斜的百亩梅林，林间掩映着几座雅致亭轩，石桌上摆着七弦琴、棋盘与砚台，正是江南四友隐居雅集之地。",
+      "en": "A fragrant grove of plum trees on Lone Hill sheltering elegant pavilions equipped with a seven-string guqin, go board, and inkstones—the retreat of the Four Friends of Jiangnan."
+    },
+    "env_hints": {
+      "zh": [
+        "孤山寒梅",
+        "石桌棋局",
+        "湖畔琴亭"
+      ],
+      "en": [
+        "winter plum blossoms",
+        "stone go table",
+        "lakeside guqin pavilion"
+      ]
+    }
+  },
+  {
+    "id": "meizhuang_gate",
+    "region": "meizhuang",
+    "region_name": {
+      "zh": "杭州西湖",
+      "en": "West Lake, Hangzhou"
+    },
+    "world_coord": {
+      "x": 5,
+      "y": 3
+    },
+    "has_port": false,
+    "is_hub": false,
+    "name": {
+      "zh": "梅庄·朱红大门",
+      "en": "Plum Manor · Vermilion Gate"
+    },
+    "coord": {
+      "x": 2,
+      "y": 1
+    },
+    "exits": {
+      "west": "meizhuang"
+    },
+    "can_rest": false,
+    "rest_cost": null,
+    "can_train": false,
+    "can_refill": false,
+    "desc": {
+      "zh": "梅庄高墙外的朱漆大门，门上钉着碗口大的铜钉，门匾题着「梅庄」二字，素日紧闭谢客，由护院丁坚与施令威严密把守。",
+      "en": "The tall vermilion gate of Plum Manor studded with brass bosses, normally shut tight to outsiders under the watchful eyes of Ding Jian and Shi Lingwei."
+    },
+    "env_hints": {
+      "zh": [
+        "铜钉朱门",
+        "梅庄石匾",
+        "青石甬道"
+      ],
+      "en": [
+        "brass-studded gate",
+        "Plum Manor plaque",
+        "flagstone approach"
+      ]
+    }
+  },
+  {
+    "id": "hangzhou_wharf",
+    "region": "meizhuang",
+    "region_name": {
+      "zh": "杭州西湖",
+      "en": "West Lake, Hangzhou"
+    },
+    "world_coord": {
+      "x": 5,
+      "y": 3
+    },
+    "has_port": true,
+    "is_hub": false,
+    "name": {
+      "zh": "杭州·西湖孤山码头",
+      "en": "Hangzhou · West Lake Wharf"
+    },
+    "coord": {
+      "x": 1,
+      "y": 2
+    },
+    "exits": {
+      "north": "meizhuang",
+      "east": "hangzhou_street"
+    },
+    "can_rest": false,
+    "rest_cost": null,
+    "can_train": false,
+    "can_refill": true,
+    "desc": {
+      "zh": "西湖孤山脚下的雅致石砌码头，画舫游船轻摇于烟波之上，远眺雷峰塔影与苏堤春柳。由此既可入杭州城，亦可乘船北上或南下。",
+      "en": "A graceful stone wharf at the foot of Lone Hill where painted boats bob on misty West Lake, linking Plum Manor with Hangzhou city and regional waterways."
+    },
+    "env_hints": {
+      "zh": [
+        "西湖画舫",
+        "垂柳石岸",
+        "烟波湖水"
+      ],
+      "en": [
+        "painted lake boats",
+        "willow-lined pier",
+        "misty lake water"
+      ]
+    }
+  },
+  {
+    "id": "hangzhou_street",
+    "region": "meizhuang",
+    "region_name": {
+      "zh": "杭州西湖",
+      "en": "West Lake, Hangzhou"
+    },
+    "world_coord": {
+      "x": 5,
+      "y": 3
+    },
+    "has_port": false,
+    "is_hub": false,
+    "name": {
+      "zh": "杭州城·清河坊大街",
+      "en": "Hangzhou · Qinghefang Avenue"
+    },
+    "coord": {
+      "x": 2,
+      "y": 2
+    },
+    "exits": {
+      "west": "hangzhou_wharf",
+      "east": "hangzhou_inn",
+      "south": "hangzhou_pharmacy"
+    },
+    "can_rest": false,
+    "rest_cost": null,
+    "can_train": false,
+    "can_refill": false,
+    "desc": {
+      "zh": "江南名都杭州最繁华的商业长街，丝绸店、扇庄、龙井茶行与评弹茶楼鳞次栉比，游人如织，一派富庶风流气象。",
+      "en": "Hangzhou's famed commercial street packed with silk emporiums, fan makers, Longjing tea shops, and bustling crowds."
+    },
+    "env_hints": {
+      "zh": [
+        "丝绸老店",
+        "龙井茶肆",
+        "江南石街"
+      ],
+      "en": [
+        "silk emporiums",
+        "Longjing tea shops",
+        "Jiangnan stone street"
+      ]
+    }
+  },
+  {
+    "id": "hangzhou_inn",
+    "region": "meizhuang",
+    "region_name": {
+      "zh": "杭州西湖",
+      "en": "West Lake, Hangzhou"
+    },
+    "world_coord": {
+      "x": 5,
+      "y": 3
+    },
+    "has_port": false,
+    "is_hub": false,
+    "name": {
+      "zh": "杭州城·西湖楼外客栈",
+      "en": "Hangzhou · Lakeside Pavilion Inn"
+    },
+    "coord": {
+      "x": 3,
+      "y": 2
+    },
+    "exits": {
+      "west": "hangzhou_street",
+      "south": "hangzhou_yamen"
+    },
+    "can_rest": true,
+    "rest_cost": 4,
+    "can_train": true,
+    "can_refill": true,
+    "desc": {
+      "zh": "临近西湖的名楼客栈，楼上凭栏可赏湖光山色，厨下擅烹西湖醋鱼与东坡肉，乃是江南豪商与侠客最爱下榻之处。",
+      "en": "A renowned lakeside inn offering balcony views over West Lake, fragrant Jiangnan cuisine, and comfortable upstairs rooms."
+    },
+    "env_hints": {
+      "zh": [
+        "临湖画栏",
+        "江南佳肴",
+        "雅致客房"
+      ],
+      "en": [
+        "lakeside balcony",
+        "Jiangnan delicacies",
+        "refined guest rooms"
+      ]
+    }
+  },
+  {
+    "id": "hangzhou_pharmacy",
+    "region": "meizhuang",
+    "region_name": {
+      "zh": "杭州西湖",
+      "en": "West Lake, Hangzhou"
+    },
+    "world_coord": {
+      "x": 5,
+      "y": 3
+    },
+    "has_port": false,
+    "is_hub": false,
+    "name": {
+      "zh": "杭州城·江南国药堂",
+      "en": "Hangzhou · Jiangnan Apothecary"
+    },
+    "coord": {
+      "x": 2,
+      "y": 3
+    },
+    "exits": {
+      "north": "hangzhou_street",
+      "west": "hangzhou_escort"
+    },
+    "can_rest": false,
+    "rest_cost": null,
+    "can_train": false,
+    "can_refill": false,
+    "desc": {
+      "zh": "清河坊南侧的百年大药堂，雕梁画栋，药材道地，专营江南名贵成药与金创伤膏。",
+      "en": "A century-old apothecary south of Qinghefang renowned for fine Jiangnan herbs and restorative ointments."
+    },
+    "env_hints": {
+      "zh": [
+        "雕花药柜",
+        "地道药材",
+        "铜制药碾"
+      ],
+      "en": [
+        "carved herb cabinets",
+        "choice herbs",
+        "bronze mortar"
+      ]
+    }
+  },
+  {
+    "id": "hangzhou_yamen",
+    "region": "meizhuang",
+    "region_name": {
+      "zh": "杭州",
+      "en": "Hangzhou"
+    },
+    "name": {
+      "zh": "杭州·杭州府衙",
+      "en": "Hangzhou · Hangzhou Yamen"
+    },
+    "coord": {
+      "x": 3,
+      "y": 3
+    },
+    "exits": {
+      "north": "hangzhou_inn"
+    },
+    "can_rest": false,
+    "rest_cost": 0,
+    "can_train": false,
+    "can_refill": false,
+    "facility_type": "yamen",
+    "desc": {
+      "zh": "杭州府衙粉墙黛瓦，官堂清肃，堂外照壁镌刻戒石铭。大门左侧的悬赏告示牌上贴着江南缉捕水寇、追查盗案的官府榜文，每七日更换新单。",
+      "en": "Hangzhou Prefectural Yamen pairs whitewashed walls with a stern magistrate's hall. To the left of the gate, the Bounty Noticeboard posts Jiangnan warrants and water-bandit bounties refreshed every 7 days."
+    },
+    "env_hints": {
+      "zh": [
+        "戒石铭照壁",
+        "门口悬赏告示",
+        "府衙公堂"
+      ],
+      "en": [
+        "admonition screen wall",
+        "entrance bounty noticeboard",
+        "magistrate hall"
+      ]
+    },
+    "world_coord": {
+      "x": 5,
+      "y": 3
+    }
+  },
+  {
+    "id": "hangzhou_escort",
+    "region": "meizhuang",
+    "region_name": {
+      "zh": "杭州",
+      "en": "Hangzhou"
+    },
+    "name": {
+      "zh": "杭州·钱塘龙门镖局",
+      "en": "Hangzhou · Qiantang Longmen Escort Agency"
+    },
+    "coord": {
+      "x": 1,
+      "y": 3
+    },
+    "exits": {
+      "east": "hangzhou_pharmacy"
+    },
+    "can_rest": true,
+    "rest_cost": 4,
+    "can_train": false,
+    "can_refill": true,
+    "facility_type": "escort",
+    "desc": {
+      "zh": "钱塘龙门镖局临近江南繁华商街，院中骡马嘶鸣、红漆镖箱叠放整齐。堂前挂着护镖与寻镖的悬红榜文，总镖头常在此延请江湖好手押运江南名货。",
+      "en": "Qiantang Longmen Escort Agency buzzes with mules and stacked crimson cargo chests near Hangzhou's market. Escort and lost-cargo contracts are posted by the hall for skilled Jianghu hands."
+    },
+    "env_hints": {
+      "zh": [
+        "龙门镖旗",
+        "红漆镖箱",
+        "镖务榜牌"
+      ],
+      "en": [
+        "Longmen escort banner",
+        "red cargo chests",
+        "escort commission board"
+      ]
+    },
+    "world_coord": {
+      "x": 5,
+      "y": 3
+    }
+  }
+]

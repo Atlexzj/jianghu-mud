@@ -1,0 +1,387 @@
+[
+  {
+    "id": "huashan",
+    "region": "huashan",
+    "region_name": {
+      "zh": "华山",
+      "en": "Mount Hua"
+    },
+    "world_coord": {
+      "x": 1,
+      "y": 1
+    },
+    "has_port": false,
+    "is_hub": true,
+    "name": {
+      "zh": "华山·玉女峰正气堂",
+      "en": "Mount Hua · Upright Qi Hall"
+    },
+    "coord": {
+      "x": 1,
+      "y": 2
+    },
+    "exits": {
+      "north": "siguo_cliff",
+      "west": "huashan_sword_court",
+      "east": "huashan_youju",
+      "south": "huashan_trail"
+    },
+    "can_rest": true,
+    "rest_cost": 0,
+    "can_train": true,
+    "can_refill": true,
+    "desc": {
+      "zh": "华山派掌门“君子剑”岳不群所居的正气堂，云海翻涌，松风猎猎。堂中礼法森严，却暗藏剑气两宗旧怨与夺谱暗流。",
+      "en": "Upright Qi Hall atop Mount Hua, home to 'Gentleman Sword' Yue Buqun. Amid sea-of-clouds vistas lie old sect schisms and hidden ambitions."
+    },
+    "env_hints": {
+      "zh": [
+        "正气堂匾",
+        "青松云海",
+        "演武剑坪"
+      ],
+      "en": [
+        "Upright Qi plaque",
+        "cloud-veiled pines",
+        "sword terrace"
+      ]
+    }
+  },
+  {
+    "id": "siguo_cliff",
+    "region": "huashan",
+    "region_name": {
+      "zh": "华山",
+      "en": "Mount Hua"
+    },
+    "world_coord": {
+      "x": 1,
+      "y": 1
+    },
+    "has_port": false,
+    "is_hub": false,
+    "name": {
+      "zh": "华山·思过崖",
+      "en": "Mount Hua · Repentance Cliff"
+    },
+    "coord": {
+      "x": 1,
+      "y": 1
+    },
+    "exits": {
+      "south": "huashan",
+      "north": "huashan_cave",
+      "east": "huashan_waterfall"
+    },
+    "can_rest": true,
+    "rest_cost": 0,
+    "can_train": true,
+    "can_refill": false,
+    "desc": {
+      "zh": "华山绝壁之上一处人迹罕至的孤崖，寒风凛冽，四周尽是光秃秃的峭壁与几株迎风孤松，向为华山派罚弟子面壁思过之处。",
+      "en": "A lonely, windswept cliff high on Mount Hua ringed by bare rock walls and solitary pines, used by the Mount Hua Sect for solitary reflection."
+    },
+    "env_hints": {
+      "zh": [
+        "孤崖寒风",
+        "光秃石壁",
+        "枯松野草"
+      ],
+      "en": [
+        "biting cliff wind",
+        "bare rock wall",
+        "gnarled cliff pines"
+      ]
+    },
+    "unlocked_flag": "siguo_cave_found",
+    "unlocked_desc": {
+      "zh": "华山绝壁之上的孤崖，后方石壁裂缝已被拨开，露出一座幽深秘洞。崖畔寒风呼啸，一位白须飘然的隐世剑客负手而立。",
+      "en": "The lonely cliff of Mount Hua. The crevice in the rear rock wall now stands open to a hidden cavern, and a white-bearded hermit swordsman stands calmly in the wind."
+    },
+    "unlocked_env_hints": {
+      "zh": [
+        "石壁剑招",
+        "孤崖寒风",
+        "幽深秘洞"
+      ],
+      "en": [
+        "carved cave walls",
+        "biting cliff wind",
+        "hidden cavern"
+      ]
+    }
+  },
+  {
+    "id": "huashan_cave",
+    "region": "huashan",
+    "region_name": {
+      "zh": "华山",
+      "en": "Mount Hua"
+    },
+    "world_coord": {
+      "x": 1,
+      "y": 1
+    },
+    "has_port": false,
+    "is_hub": false,
+    "name": {
+      "zh": "华山·思过崖秘洞",
+      "en": "Mount Hua · Repentance Cliff Secret Cave"
+    },
+    "coord": {
+      "x": 1,
+      "y": 0
+    },
+    "exits": {
+      "south": "siguo_cliff"
+    },
+    "can_rest": true,
+    "rest_cost": 0,
+    "can_train": true,
+    "can_refill": false,
+    "desc": {
+      "zh": "思过崖石壁之后隐秘幽深的山洞，洞壁上纵横交错刻满了五岳各派失传剑招与魔教十长老破解之法，地上散落着数具百年枯骨。",
+      "en": "A deep hidden cavern behind Repentance Cliff whose stone walls are covered in carved sword forms of all Five Mountains sects and the counter-moves left by the ten Demon Cult elders."
+    },
+    "env_hints": {
+      "zh": [
+        "石壁剑刻",
+        "百年枯骨",
+        "幽暗火折"
+      ],
+      "en": [
+        "carved sword diagrams",
+        "centuries-old skeletons",
+        "flickering flintlight"
+      ]
+    },
+    "requires_flag": "siguo_cave_found",
+    "hidden_until_unlocked": true
+  },
+  {
+    "id": "huashan_waterfall",
+    "region": "huashan",
+    "region_name": {
+      "zh": "华山",
+      "en": "Mount Hua"
+    },
+    "world_coord": {
+      "x": 1,
+      "y": 1
+    },
+    "has_port": false,
+    "is_hub": false,
+    "name": {
+      "zh": "华山·玉女峰瀑布",
+      "en": "Mount Hua · Jade Maiden Waterfall"
+    },
+    "coord": {
+      "x": 2,
+      "y": 1
+    },
+    "exits": {
+      "west": "siguo_cliff"
+    },
+    "can_rest": true,
+    "rest_cost": 0,
+    "can_train": true,
+    "can_refill": true,
+    "desc": {
+      "zh": "玉女峰东侧飞流直下的山涧瀑布，水雾蒙蒙、清冽甘甜。令狐冲与岳灵珊年少时常在此处溪畔切磋，共创「冲灵剑法」。",
+      "en": "A sparkling cascade plunging down the eastern slope of Jade Maiden Peak. Mist cools the mossy stones where young Linghu Chong and Yue Lingshan once sparred and invented their playful sword routine."
+    },
+    "env_hints": {
+      "zh": [
+        "飞瀑深潭",
+        "青苔溪石",
+        "山涧清泉"
+      ],
+      "en": [
+        "cascading waterfall",
+        "mossy stream rocks",
+        "clear mountain spring"
+      ]
+    }
+  },
+  {
+    "id": "huashan_sword_court",
+    "region": "huashan",
+    "region_name": {
+      "zh": "华山",
+      "en": "Mount Hua"
+    },
+    "world_coord": {
+      "x": 1,
+      "y": 1
+    },
+    "has_port": false,
+    "is_hub": false,
+    "name": {
+      "zh": "华山·演武剑坪",
+      "en": "Mount Hua · Sword Training Terrace"
+    },
+    "coord": {
+      "x": 0,
+      "y": 2
+    },
+    "exits": {
+      "east": "huashan"
+    },
+    "can_rest": false,
+    "rest_cost": null,
+    "can_train": true,
+    "can_refill": false,
+    "desc": {
+      "zh": "正气堂西侧临崖而建的宽阔石坪，四周青松环绕，木剑架整齐排列。每日清晨华山弟子皆在此修习华山剑法与紫霞心法。",
+      "en": "A broad stone terrace perched beside the cliff west of Upright Qi Hall, bordered by pines and practice sword racks where Mount Hua disciples drill every dawn."
+    },
+    "env_hints": {
+      "zh": [
+        "青松崖壁",
+        "练剑木架",
+        "演武石坪"
+      ],
+      "en": [
+        "cliffside pines",
+        "wooden sword racks",
+        "flagstone training court"
+      ]
+    }
+  },
+  {
+    "id": "huashan_youju",
+    "region": "huashan",
+    "region_name": {
+      "zh": "华山",
+      "en": "Mount Hua"
+    },
+    "world_coord": {
+      "x": 1,
+      "y": 1
+    },
+    "has_port": false,
+    "is_hub": false,
+    "name": {
+      "zh": "华山·有所不为轩",
+      "en": "Mount Hua · Restraint Pavilion"
+    },
+    "coord": {
+      "x": 2,
+      "y": 2
+    },
+    "exits": {
+      "west": "huashan"
+    },
+    "can_rest": true,
+    "rest_cost": 0,
+    "can_train": true,
+    "can_refill": true,
+    "desc": {
+      "zh": "岳不群与宁中则夫妇的雅致居所，书架上陈列着历代经史与剑谱抄本，窗明几净，茶香淡雅，透着一股名门正派的端方气度。",
+      "en": "The refined study and quarters of Yue Buqun and Ning Zhongze, lined with classical texts and sword treatises, exuding the austere dignity of an orthodox master."
+    },
+    "env_hints": {
+      "zh": [
+        "经史书架",
+        "君子墨宝",
+        "素雅茶案"
+      ],
+      "en": [
+        "classical bookshelves",
+        "calligraphy scrolls",
+        "simple tea table"
+      ]
+    }
+  },
+  {
+    "id": "huashan_trail",
+    "region": "huashan",
+    "region_name": {
+      "zh": "华山",
+      "en": "Mount Hua"
+    },
+    "world_coord": {
+      "x": 1,
+      "y": 1
+    },
+    "has_port": false,
+    "is_hub": false,
+    "name": {
+      "zh": "华山·千尺幢山道",
+      "en": "Mount Hua · Thousand-Foot Gorge Steps"
+    },
+    "coord": {
+      "x": 1,
+      "y": 3
+    },
+    "exits": {
+      "north": "huashan",
+      "south": "huashan_inn"
+    },
+    "can_rest": false,
+    "rest_cost": null,
+    "can_train": false,
+    "can_refill": false,
+    "desc": {
+      "zh": "陡峭如壁的华山登峰石阶，铁链悬于绝壁两侧，俯瞰云海翻涌，历来有「自古华山一条路」之险。",
+      "en": "Sheer stone steps carved into the cliffside with iron chains bolted to the rock, overlooking churning clouds along Mount Hua's famously perilous ascent."
+    },
+    "env_hints": {
+      "zh": [
+        "绝壁铁链",
+        "云海栈阶",
+        "苍劲崖松"
+      ],
+      "en": [
+        "cliffside iron chains",
+        "cloud-veiled steps",
+        "gnarled cliff pines"
+      ]
+    }
+  },
+  {
+    "id": "huashan_inn",
+    "region": "huashan",
+    "region_name": {
+      "zh": "华山",
+      "en": "Mount Hua"
+    },
+    "world_coord": {
+      "x": 1,
+      "y": 1
+    },
+    "has_port": false,
+    "is_hub": false,
+    "name": {
+      "zh": "华阴镇·华山脚客栈",
+      "en": "Huayin Town · Foothill Inn"
+    },
+    "coord": {
+      "x": 1,
+      "y": 4
+    },
+    "exits": {
+      "north": "huashan_trail"
+    },
+    "can_rest": true,
+    "rest_cost": 3,
+    "can_train": true,
+    "can_refill": true,
+    "desc": {
+      "zh": "华山脚下华阴集镇的迎客栈房，专供登山香客与来访华山的江湖客歇息补给，院中拴着几匹健马，炉火终日不熄。",
+      "en": "A welcoming inn in Huayin Town at the foot of Mount Hua, offering hot food, fresh water, and lodging for pilgrims and visiting martial artists."
+    },
+    "env_hints": {
+      "zh": [
+        "山脚马厩",
+        "热汤炉灶",
+        "粗布客床"
+      ],
+      "en": [
+        "foothill stables",
+        "steaming hearth",
+        "simple guest beds"
+      ]
+    }
+  }
+]

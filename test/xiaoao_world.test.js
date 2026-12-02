@@ -1001,7 +1001,7 @@ test("Town Martial Halls expansion: Fuzhou, Hengyang, and Luoyang dojos teach Ti
     }
 
     // Verify no dojo was added to villages/wilderness/sect strongholds/private manors
-    const rawRooms = JSON.parse(fs.readFileSync(path.join(REPO_ROOT, "src/data/rooms.json"), "utf8"));
+    const rawRooms = fs.readdirSync(path.join(REPO_ROOT, "src/data/rooms")).filter((f) => f.endsWith(".json")).flatMap((f) => JSON.parse(fs.readFileSync(path.join(REPO_ROOT, "src/data/rooms", f), "utf8")));
     const dojoRooms = rawRooms.filter((r) => r.id.includes("dojo")).map((r) => r.id).sort();
     assert.deepEqual(dojoRooms, ["dojo", "fuzhou_dojo", "hengyang_dojo", "luoyang_dojo"]);
   } finally {
@@ -2466,20 +2466,21 @@ test("Sect outside-sect Jianghu trials (sect mission): outer skill lv>=15 hard g
 test("Non-lethal stealth completion (--tactic stealth): recover Lost Cargo without killing lair bandit + universal NPC stealth contest", () => {
   const tmpDir = fs.mkdtempSync(path.join(os.tmpdir(), "llmd-stealth-"));
   try {
-    // Use Shushan Sword Immortal (high effective dodge/dex) or boost dodge to verify stealth path
     const created = runCli(["save", "new", "st1", "--name", "楚长生", "--sect", "蜀山峨嵋", "--lang", "zh"], tmpDir);
     assert.equal(created.ok, true);
 
+    const playerPath = path.join(tmpDir, ".llmd", "saves", "st1", "player.json");
+    const worldPath = path.join(tmpDir, ".llmd", "saves", "st1", "world.json");
+
     // 1. Universal stealth check works against non-kill static NPC (granny_zhang in alley)
-    runCli(["go", "south"], tmpDir); // square -> alley (or wherever granny_zhang is; let's go fly/look)
-    const savePath = path.join(tmpDir, ".llmd", "saves", "st1", "player.json");
-    const pData = JSON.parse(fs.readFileSync(savePath, "utf8"));
+    const pData = JSON.parse(fs.readFileSync(playerPath, "utf8"));
     pData.room_id = "alley";
     pData.skills = pData.skills || {};
+    pData.skills.basic_dodge = { level: 80, exp: 0 };
     pData.skills.light_steps = { level: 80, exp: 0 };
-    pData.equipped = pData.equipped || {};
-    pData.equipped.dodge = "light_steps";
-    fs.writeFileSync(savePath, JSON.stringify(pData, null, 2));
+    pData.enabled = pData.enabled || {};
+    pData.enabled.dodge = "light_steps";
+    fs.writeFileSync(playerPath, JSON.stringify(pData, null, 2));
 
     const staticStealth = runCli(["check", "--skill", "dodge", "--target", "granny_zhang", "--tactic", "stealth"], tmpDir);
     assert.equal(staticStealth.ok, true, "stealth check should be allowed on non-kill NPCs");
@@ -2487,67 +2488,72 @@ test("Non-lethal stealth completion (--tactic stealth): recover Lost Cargo witho
     assert.equal(staticStealth.data.diff, "contested");
     assert.equal(staticStealth.data.stop_and_await_player, true);
 
-    // 2. Clear Qingshui exit gate flag, fly to Fuzhou Fuwei Escort Agency, and accept a recover task
-    const wGatePath = path.join(tmpDir, ".llmd", "saves", "st1", "world.json");
-    const wGate = JSON.parse(fs.readFileSync(wGatePath, "utf8"));
-    wGate.npcs.bandit_boss.alive = false;
-    fs.writeFileSync(wGatePath, JSON.stringify(wGate, null, 2));
-    const fly = runCli(["go", "fly", "fuzhou_fuwei"], tmpDir);
-    assert.equal(fly.ok, true);
-    const listRes = runCli(["story", "board", "list"], tmpDir);
-    assert.equal(listRes.ok, true);
-    const recoverTask = listRes.data.tasks.find((t) => t.category === "recover");
-    assert.ok(recoverTask, "expected a recover task on Fuwei board");
+    // 2. Unlock Qingshui gate & find a recover task across the 4 escort agencies
+    const wGate = JSON.parse(fs.readFileSync(worldPath, "utf8"));
+    wGate.flags.boss_defeated = true;
+    fs.writeFileSync(worldPath, JSON.stringify(wGate, null, 2));
 
-    const acc = runCli(["story", "board", "accept", recoverTask.instance_id], tmpDir);
+    let recoverTask = null;
+    for (const agencyRoom of ["fuzhou", "hengyang_escort", "luoyang_escort", "hangzhou_escort"]) {
+      const pTmp = JSON.parse(fs.readFileSync(playerPath, "utf8"));
+      pTmp.room_id = agencyRoom;
+      fs.writeFileSync(playerPath, JSON.stringify(pTmp, null, 2));
+      const listRes = runCli(["story", "board", "list"], tmpDir);
+      assert.equal(listRes.ok, true);
+      const found = listRes.data.board.tasks.find((task) => task.category === "recover");
+      if (found) {
+        recoverTask = found;
+        break;
+      }
+    }
+    assert.ok(recoverTask, "expected a recover task across escort agencies");
+
+    const acc = runCli(["story", "board", "accept", recoverTask.task_id], tmpDir);
     assert.equal(acc.ok, true);
     assert.ok(acc.data.reference_commands?.stealth_bypass, "accept should include stealth_bypass reference command");
-    const sceneId = acc.data.task.lair_scene_id;
-    const banditId = acc.data.task.bandit_npc_id;
+    const sceneId = acc.data.lair_scene_id;
+    const banditId = acc.data.bandit_npc_id;
 
     // Enter Bandit Lair -> move south to hideout
-    const enter = runCli(["story", "scene", "enter", sceneId], tmpDir);
-    assert.equal(enter.ok, true);
-    const south = runCli(["go", "south"], tmpDir);
-    assert.equal(south.ok, true);
+    assert.equal(runCli(["story", "scene", "enter", sceneId], tmpDir).ok, true);
+    assert.equal(runCli(["go", "south"], tmpDir).ok, true);
 
-    // Search before stealth/kill is blocked and hints stealth
+    // Search before stealth/kill is blocked and hints --tactic stealth
     const blockedSearch = runCli(["look", "--search"], tmpDir);
     assert.equal(blockedSearch.ok, true);
-    assert.equal(blockedSearch.data.board_search.blocked, true);
-    assert.match(blockedSearch.data.board_search.narrative, /--tactic stealth/);
+    assert.equal(blockedSearch.data.found_secret, false);
+    assert.match(blockedSearch.data.note, /--tactic stealth/);
 
-    // Perform stealth check against bandit guard (with lv80 dodge + Shushan attrs, guaranteed pass unless nat 1)
+    // Perform stealth check against bandit guard
     let stealthRes = runCli(["check", "--skill", "dodge", "--target", banditId, "--tactic", "stealth"], tmpDir);
     assert.equal(stealthRes.ok, true);
     if (stealthRes.data.outcome === "FUMBLE") {
-      // Edge case: nat 1; reset alerted in world.json and retry once
-      const wPath = path.join(tmpDir, ".llmd", "saves", "st1", "world.json");
-      const wData = JSON.parse(fs.readFileSync(wPath, "utf8"));
+      const wData = JSON.parse(fs.readFileSync(worldPath, "utf8"));
       wData.npcs[banditId].alerted = false;
-      fs.writeFileSync(wPath, JSON.stringify(wData, null, 2));
+      fs.writeFileSync(worldPath, JSON.stringify(wData, null, 2));
       stealthRes = runCli(["check", "--skill", "dodge", "--target", banditId, "--tactic", "stealth"], tmpDir);
     }
     assert.ok(stealthRes.data.outcome === "SUCCESS" || stealthRes.data.outcome === "CRITICAL_SUCCESS", "expected stealth pass");
     assert.ok(stealthRes.events.some((e) => e.type === "BOARD_LAIR_STEALTH_BYPASSED"), "expected BOARD_LAIR_STEALTH_BYPASSED event");
 
     // Verify bandit is STILL ALIVE
-    const worldJson = JSON.parse(fs.readFileSync(path.join(tmpDir, ".llmd", "saves", "st1", "world.json"), "utf8"));
+    const worldJson = JSON.parse(fs.readFileSync(worldPath, "utf8"));
     assert.equal(worldJson.npcs[banditId].alive, true, "bandit should remain alive after stealth bypass");
 
     // Now look --search recovers Lost Cargo without killing the bandit!
     const found = runCli(["look", "--search"], tmpDir);
     assert.equal(found.ok, true);
-    assert.equal(found.data.board_search.found_cargo, true);
-    assert.equal(found.data.board_search.stealth_recovered, true);
+    assert.equal(found.data.found_secret, true);
+    assert.equal(found.data.discovery.found_cargo, true);
+    assert.equal(found.data.discovery.stealth_recovered, true);
 
-    // Leave lair -> complete task at Fuwei Escort Agency -> rewards settled & lair deleted
-    const leave = runCli(["go", "leave"], tmpDir);
-    assert.equal(leave.ok, true);
-    const done = runCli(["story", "board", "complete", recoverTask.instance_id], tmpDir);
+    // Leave lair -> complete task at issuing Escort Agency -> rewards settled & lair deleted
+    assert.equal(runCli(["go", "leave"], tmpDir).ok, true);
+    const done = runCli(["story", "board", "complete", recoverTask.task_id], tmpDir);
     assert.equal(done.ok, true);
     assert.ok(done.data.rewards.silver > 0);
-    assert.equal(done.data.lair_cleaned, true);
+    const wAfter = JSON.parse(fs.readFileSync(worldPath, "utf8"));
+    assert.equal(wAfter.temp_scenes?.[sceneId], undefined, "Bandit Lair scene should be removed after completion");
   } finally {
     fs.rmSync(tmpDir, { recursive: true, force: true });
   }

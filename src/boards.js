@@ -886,7 +886,7 @@ export function acceptBoardTask(save, room, taskId, rng, lang = "zh") {
         lang === "en"
           ? `STOP HERE and hand control back to the player! Describe taking the commission and the rumor of the Bandit Lair outside town. Do NOT auto-enter (${lair.lair_scene_id}), auto-fight, or auto-search until the player chooses to.`
           : `【立刻停步交还玩家】已接下寻镖委托并生成城外临时贼窝（${lair.lair_scene_id}）。请先向玩家交代接镖情景与贼窝线索，等玩家亲自决定是否动身前往！严禁在本回合替玩家自动进贼窝、战斗或搜索！`,
-      reference_commands: { enter_lair: `story scene enter ${lair.lair_scene_id}`, leave_lair: "go leave" },
+      reference_commands: { enter_lair: `story scene enter ${lair.lair_scene_id}`, stealth_bypass: `check --skill dodge --target ${lair.bandit_npc_id} --tactic stealth`, leave_lair: "go leave" },
     };
   } else if (record.category === "escort") {
     const roll = rng && typeof rng.next === "function" ? rng.next() : Math.random();
