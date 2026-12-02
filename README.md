@@ -80,6 +80,7 @@ Your journey begins in Qingshui Town / 故事从清水镇的 9 处地点展开�
 - **Spoiler-Free Secret Landmarks / 隐秘武学圣地门禁与防剧透**：**Repentance Cliff Secret Cave & Feng Qingyang** (`思过崖秘洞 / 风清扬`) and **Xiangyang Lane Old House** (`向阳巷老宅`) remain hidden with zero DM spoilers until unlocked via quiet searching (`look --search`), drinking with high-affinity Linghu Chong on Repentance Cliff, or Fuzhou/Hengyang canon rescue paths.
 - **Full *Xiaoao Jianghu* Canon Hard Hooks / 《笑傲江湖》全本核心剧情硬钩子**：Added 9 canon hard hooks and cross-arc ripples covering **Huiyan Pavilion Yilin rescue**, **Hengyang Lin Pingzhi rescue**, **Day 105 Linghu Chong Repentance Cliff penance**, **Luoyang Green Bamboo Lane Qin bond**, **Plum Manor Ren Woxing jailbreak**, **Shaolin Temple siege & Three Duels**, **Northern Hengshan Abbess Dingxian entrustment**, and **Black Wood Cliff joint assault on Dongfang Bubai**.
 - **DM Dynamic Temporary Roadside Sandboxes (`story scene`) / DM 半路临时箱庭权限**：DMs can spin up multi-room temporary sandboxes on the fly (`story scene create|list|enter|close`, supporting 3-room roadside presets or up to 12 custom JSON rooms) for on-the-road canon scenes like Yaowang Temple or Wubagang, with full map rendering, NPC relocation, `go leave` exit, and clean teardown.
+- **DM Canon Playbook (`game_play/xiaoao_canon_playbook.md`) / 《笑傲江湖》十幕剧情编年与分叉手账**：A concise, spoiler-safe 10-act DM knowledge-base companion coupled into `game_master.md` and workspace entrypoints, mapping canon beats, roadside `story scene` anchors, IF branches, and hard hooks.
 
 ---
 

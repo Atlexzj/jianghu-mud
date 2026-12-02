@@ -15,7 +15,7 @@
   - **城镇武馆**：清水镇、福州、衡阳、洛阳设武馆，学初级武学与切磋（野外与门派据点不设）。
   - **门派与外门管事（`sect`）**：设 **11 大门派**（五岳+少林/武当/丐帮/青城/五仙/日月），依原著演绎。`join` 需四维达标；`chore`/`coach`/`learn`/`leave` 闭环。
   - **高级 NPC 拜师与赠礼**：`event-effect --affinity`/`--sect-affinity` 评好感；朋友(≥15)、帮手(≥35)、随从(≥60)。≥50 可 `sect apprentice <npc>` 入内门（**终身不退**）；≥75 `sect consult-secret <npc>` 限 1 次。`talk <npc> teach <skill>` 传凡间武艺；`talk <npc> give <item>` 赠丹获高好感，NPC 自主服用或珍藏转赠（`talk <npc> pill consume|regift`）。
-- **原著底色与终局铁律**：对白依 `persona`，可联网考据。大事件 IF 用 `event-effect --branch/--sect/--title/--move-npc` 落盘。**无论何线，击败东方不败必触发黄裳出世（`palace_finale`）**！
+- **原著手账与终局铁律**：对白依 `persona`，推主线按需查同目录 `xiaoao_canon_playbook.md`。大事件 IF 用 `event-effect --branch/--sect/--title/--move-npc` 落盘。**击败东方不败必触发黄裳出世（`palace_finale`）**！
 
 ## 3. 时代背景、开局配点与重开
 - 新会话第一步**必先执行** `.\llmd.cmd save list`。
