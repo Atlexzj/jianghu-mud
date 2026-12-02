@@ -2329,3 +2329,63 @@ test("City Yamen bounty boards & Escort Agencies (护镖/寻镖): local Yamen di
     fs.rmSync(tmpDir, { recursive: true, force: true });
   }
 });
+
+test("21-sided Jianghu Story Encounter Die (d21): 21 canon NPCs, stance/affinity GM guidance, live room presence & auto-restore", () => {
+  const tmpDir = fs.mkdtempSync(path.join(os.tmpdir(), "llmd-d21-"));
+  try {
+    runCli(["save", "new", "d21a", "--name", "游侠儿", "--attrs", "20,20,20,20", "--lang", "zh"], tmpDir);
+    const playerPath = path.join(tmpDir, ".llmd/saves/d21a/player.json");
+    const worldPath = path.join(tmpDir, ".llmd/saves/d21a/world.json");
+
+    // Set player to Fuzhou street as a Huashan disciple with high affinity to Linghu Chong
+    const p = JSON.parse(fs.readFileSync(playerPath, "utf8"));
+    p.room_id = "fuzhou_street";
+    p.sect = "huashan";
+    fs.writeFileSync(playerPath, JSON.stringify(p, null, 2));
+
+    const w = JSON.parse(fs.readFileSync(worldPath, "utf8"));
+    w.npcs.linghu_chong.affinity = 40;
+    fs.writeFileSync(worldPath, JSON.stringify(w, null, 2));
+
+    // 1. Inspect 21-face table
+    const tbl = runCli(["story", "encounter", "table"], tmpDir);
+    assert.equal(tbl.ok, true);
+    assert.equal(tbl.data.die, "d21");
+    assert.equal(tbl.data.faces.length, 21);
+    assert.equal(tbl.data.faces[0].npc_id, "linghu_chong");
+    assert.equal(tbl.data.faces[20].npc_id, "zuo_lengchan");
+
+    // 2. Roll face 1 (Linghu Chong) -> appears in fuzhou_street with stance_tier = close
+    const r1 = runCli(["story", "encounter", "roll", "--source", "yamen", "--roll", "1"], tmpDir);
+    assert.equal(r1.ok, true);
+    assert.equal(r1.data.encounter.roll, 1);
+    assert.equal(r1.data.encounter.npc_id, "linghu_chong");
+    assert.equal(r1.data.encounter.gm_guidance.faction_relation, "same_sect");
+    assert.equal(r1.data.encounter.gm_guidance.stance_tier, "close");
+
+    // Verify Linghu Chong is now physically present in fuzhou_street for live interaction
+    const lookRes = runCli(["look"], tmpDir);
+    assert.ok(lookRes.data.npcs.some((n) => n.id === "linghu_chong"), "Rolled story NPC must appear in current room");
+
+    // 3. Leave room (go east to fuzhou) -> Linghu Chong automatically returns to his original room (hengyang)
+    assert.equal(runCli(["go", "east"], tmpDir).ok, true);
+    const wAfterLeave = JSON.parse(fs.readFileSync(worldPath, "utf8"));
+    assert.equal(wAfterLeave.npcs.linghu_chong.room_id, "hengyang", "Story NPC must auto-restore to original room when player leaves");
+    assert.equal(wAfterLeave.active_encounter, null);
+
+    // 4. Roll face 21 (Zuo Lengchan) against a Huashan disciple -> opposing_camp & hostile/wary stance
+    const r21 = runCli(["story", "encounter", "roll", "--source", "escort", "--roll", "21"], tmpDir);
+    assert.equal(r21.ok, true);
+    assert.equal(r21.data.encounter.npc_id, "zuo_lengchan");
+    assert.equal(r21.data.encounter.gm_guidance.faction_relation, "opposing_camp");
+    assert.equal(r21.data.encounter.gm_guidance.stance_tier, "hostile");
+
+    // 5. Random unforced d21 roll works cleanly
+    const rRand = runCli(["story", "encounter", "roll", "--source", "sect_quest"], tmpDir);
+    assert.equal(rRand.ok, true);
+    assert.ok(rRand.data.encounter.roll >= 1 && rRand.data.encounter.roll <= 21);
+    assert.ok(rRand.data.encounter.gm_guidance.directive.length > 0);
+  } finally {
+    fs.rmSync(tmpDir, { recursive: true, force: true });
+  }
+});

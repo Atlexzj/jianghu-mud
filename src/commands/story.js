@@ -4,6 +4,7 @@ import { buildContext, buildHud, maybeGmHint } from "../presenter.js";
 import { addInvItem } from "../inventory.js";
 import { withDynamicWorldData } from "../data.js";
 import { closeTempScene, createTempScene, ensureTempScenes, enterTempScene } from "../scenes.js";
+import { clearActiveEncounter, D21_ENCOUNTER_TABLE, rollD21Encounter } from "../encounter_d21.js";
 import {
   abandonBoardTask,
   acceptBoardTask,
@@ -701,9 +702,89 @@ export function handleStory({ args, flags, save, worldData, config, rng, activeS
     );
   }
 
+  if (sub === "encounter") {
+    const action = (args[1] || "roll").trim().toLowerCase();
+
+    if (action === "table") {
+      return buildSuccessEnvelope({
+        activeSlot,
+        lang,
+        hud: buildHud(save, worldData),
+        context: buildContext(save, worldData),
+        data: {
+          action: "encounter_table",
+          die: "d21",
+          faces: D21_ENCOUNTER_TABLE.map((e) => {
+            const tpl = worldData.npcsById?.[e.npc_id];
+            return {
+              face: e.face,
+              npc_id: e.npc_id,
+              name: tpl ? (tpl.name[lang] ?? tpl.name.zh) : e.npc_id,
+              faction: e.faction,
+              alignment: e.alignment,
+            };
+          }),
+        },
+      });
+    }
+
+    if (action === "clear") {
+      const cleared = clearActiveEncounter(save);
+      save.player.turn_count = (save.player.turn_count ?? 0) + 1;
+      persistSave(activeSlot, save, ["meta", "player", "world"]);
+      return buildSuccessEnvelope({
+        activeSlot,
+        lang,
+        hud: buildHud(save, worldData),
+        context: buildContext(save, worldData),
+        data: {
+          action: "encounter_clear",
+          cleared: Boolean(cleared),
+          ...(cleared ? { npc_id: cleared.npc_id, restored_room_id: cleared.original_room_id } : {}),
+        },
+      });
+    }
+
+    if (action === "roll") {
+      const taskSource = String(flags.source || flags.task || "jianghu_task").trim();
+      const forcedRoll = flags.roll !== undefined ? flags.roll : null;
+      const encounter = rollD21Encounter(save, worldData, rng, { taskSource, forcedRoll, lang });
+      save.player.turn_count = (save.player.turn_count ?? 0) + 1;
+      persistSave(activeSlot, save, ["meta", "player", "world"]);
+      return buildSuccessEnvelope({
+        activeSlot,
+        lang,
+        hud: buildHud(save, worldData),
+        context: buildContext(save, worldData),
+        events: [
+          {
+            type: "D21_STORY_ENCOUNTER",
+            die: "d21",
+            roll: encounter.roll,
+            npc_id: encounter.npc_id,
+            npc_name: encounter.npc_name,
+            stance_tier: encounter.gm_guidance.stance_tier,
+            detail: encounter.gm_guidance.directive,
+          },
+        ],
+        data: {
+          action: "encounter_roll",
+          encounter,
+        },
+        gmHint: maybeGmHint(save.player, config, { lang }),
+      });
+    }
+
+    throw new SoftError(
+      ERROR_CODES.INVALID_ARGS,
+      `Invalid story encounter action '${action}'.`,
+      "Use: story encounter <roll|table|clear> [--source <yamen|escort|sect>] [--roll <1-21>]"
+    );
+  }
+
   throw new SoftError(
     ERROR_CODES.INVALID_ARGS,
     `Invalid story subcommand '${sub}'.`,
-    "Use: story <query|advance|record|clue|item|quest|scene|board|ending>"
+    "Use: story <query|advance|record|clue|item|quest|scene|board|encounter|ending>"
   );
 }

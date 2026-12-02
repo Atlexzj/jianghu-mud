@@ -12,6 +12,7 @@ import {
   SECT_SECRET_AFFINITY_MIN,
   SECTS,
 } from "../sects.js";
+import { abandonSectMission, acceptSectMission, checkOuterSkillMasteryGate, completeSectMission, ensureSectMissionState, generateSectMissions } from "../sect_missions.js";
 import { isShushanImmortal } from "../shushan.js";
 import { isNpcVisible } from "../secrets.js";
 import { persistSave } from "../storage.js";
@@ -477,11 +478,86 @@ export function handleSect({ args, save, worldData, config, rng, activeSlot }) {
       pool_size: secretList.length,
       secret_granted_permanently_used: true,
     };
+  } else if (sub === "mission") {
+    const action = (args[1] || "list").trim().toLowerCase();
+    const playerSectId = save.player.sect;
+    const playerSect = playerSectId ? SECTS[playerSectId] : null;
+    const mState = ensureSectMissionState(save);
+
+    if (action === "list") {
+      if (!playerSect) {
+        throw new SoftError(
+          ERROR_CODES.INVALID_ACTION,
+          "You have not joined a sect yet.",
+          "Join a sect first via 'sect join' at a sect headquarters."
+        );
+      }
+      const gate = checkOuterSkillMasteryGate(save, playerSect, worldData, lang);
+      const board = generateSectMissions(save, playerSect, lang);
+      data = {
+        subcommand: "mission_list",
+        in_sect_hq: save.player.room_id === playerSect.room_id,
+        gate,
+        board,
+        active_mission: mState.active,
+        completed_count: mState.completed_count,
+      };
+    } else if (action === "accept") {
+      if (!playerSect) {
+        throw new SoftError(
+          ERROR_CODES.INVALID_ACTION,
+          "You must join a sect before taking sect Jianghu trials.",
+          "Join a sect first via 'sect join'."
+        );
+      }
+      if (save.player.room_id !== playerSect.room_id) {
+        throw new SoftError(
+          ERROR_CODES.ACTION_FORBIDDEN_IN_ROOM,
+          `You must be at ${playerSect.name[lang] ?? playerSect.name.zh} (${playerSect.room_id}) to accept sect Jianghu trials.`,
+          `Return to ${playerSect.room_id} and run: sect mission accept <mission_id>`
+        );
+      }
+      const missionId = String(args[2] || "").trim();
+      if (!missionId) {
+        throw new SoftError(
+          ERROR_CODES.INVALID_ARGS,
+          "Missing mission_id for sect mission accept.",
+          "Use: sect mission accept <mission_id>"
+        );
+      }
+      const res = acceptSectMission(save, playerSect, missionId, worldData, lang);
+      mutated = true;
+      data = {
+        subcommand: "mission_accept",
+        ...res,
+      };
+    } else if (action === "complete") {
+      const room = worldData.roomsById?.[save.player.room_id];
+      const res = completeSectMission(save, room, rng, worldData, lang);
+      mutated = true;
+      data = {
+        subcommand: "mission_complete",
+        ...res,
+      };
+    } else if (action === "abandon") {
+      const res = abandonSectMission(save);
+      mutated = true;
+      data = {
+        subcommand: "mission_abandon",
+        ...res,
+      };
+    } else {
+      throw new SoftError(
+        ERROR_CODES.INVALID_ARGS,
+        `Invalid sect mission action '${action}'.`,
+        "Use: sect mission <list|accept|complete|abandon> [mission_id]"
+      );
+    }
   } else {
     throw new SoftError(
       ERROR_CODES.INVALID_ARGS,
       `Unknown sect subcommand '${sub}'.`,
-      "Use: sect <info|join|chore|coach|learn|leave|apprentice|consult-secret>"
+      "Use: sect <info|join|chore|coach|learn|leave|apprentice|consult-secret|mission>"
     );
   }
 

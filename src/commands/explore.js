@@ -18,6 +18,8 @@ import { findInvItem, hasInvItem } from "../inventory.js";
 import { writeMapSvg } from "../map.js";
 import { isNpcVisible, isRoomUnlocked, isRoomVisible } from "../secrets.js";
 import { getBoardSummaryForRoom, handleBoardRoomSearch, onEscortArriveCity } from "../boards.js";
+import { clearActiveEncounter } from "../encounter_d21.js";
+import { markSectMissionCityArrival } from "../sect_missions.js";
 import { withDynamicWorldData } from "../data.js";
 import { buildContext, buildHud, maybeGmHint } from "../presenter.js";
 import {
@@ -390,6 +392,7 @@ function handleSwordFlight({ targetRoomId, save, worldData, config, activeSlot }
     ])
   );
   player.room_id = targetRoomId;
+  clearActiveEncounter(save);
   syncCompanionsToRoom(save, targetRoomId);
   if (!player.explored_rooms.includes(targetRoomId)) {
     player.explored_rooms.push(targetRoomId);
@@ -399,6 +402,8 @@ function handleSwordFlight({ targetRoomId, save, worldData, config, activeSlot }
   const toRoom = worldData.roomsById[targetRoomId];
   const escortArrival = onEscortArriveCity(save, toRoom, worldData, null, lang);
   events.push(...escortArrival.events);
+  const sectArr = markSectMissionCityArrival(save, toRoom, lang);
+  if (sectArr) events.push(sectArr);
   const nextWorldData = withDynamicWorldData(worldData, save);
 
   player.turn_count = (player.turn_count ?? 0) + 1;
@@ -590,6 +595,7 @@ function handleWorldTravel({ targetRoomId, modeArg, save, worldData, config, rng
   const storySync = syncWorldStoryOnTimeAdvance(save, { rng, lang });
 
   player.room_id = targetRoomId;
+  clearActiveEncounter(save);
   syncCompanionsToRoom(save, targetRoomId);
   if (!player.explored_rooms.includes(targetRoomId)) {
     player.explored_rooms.push(targetRoomId);
@@ -597,7 +603,10 @@ function handleWorldTravel({ targetRoomId, modeArg, save, worldData, config, rng
 
   const escortArrival = onEscortArriveCity(save, toRoom, worldData, rng, lang);
   events.push(...escortArrival.events);
+  const sectArr = markSectMissionCityArrival(save, toRoom, lang);
+  if (sectArr) events.push(sectArr);
   const nextWorldData = withDynamicWorldData(worldData, save);
+
 
   const lifeRes = evaluateMortalLifespan(save, { rng, lang });
   let worldEnding = null;
@@ -689,6 +698,7 @@ export function handleGo({ args, flags = {}, save, worldData, config, rng, activ
     }
     const anchorId = curRoom.anchor_room_id;
     save.player.room_id = anchorId;
+    clearActiveEncounter(save);
     syncCompanionsToRoom(save, anchorId);
     if (!save.player.explored_rooms.includes(anchorId)) {
       save.player.explored_rooms.push(anchorId);
@@ -749,6 +759,7 @@ export function handleGo({ args, flags = {}, save, worldData, config, rng, activ
   }
 
   save.player.room_id = nextRoomId;
+  clearActiveEncounter(save);
   syncCompanionsToRoom(save, nextRoomId);
   if (!save.player.explored_rooms.includes(nextRoomId)) {
     save.player.explored_rooms.push(nextRoomId);
