@@ -513,7 +513,7 @@
       "zh": "曲洋",
       "en": "Qu Yang"
     },
-    "room_id": "liu_manor",
+    "room_id": "hengyang_valley",
     "allowed_modes": [
       "spar"
     ],
@@ -545,7 +545,7 @@
       "zh": "费彬",
       "en": "Fei Bin"
     },
-    "room_id": "songshan",
+    "room_id": "songshan_hall",
     "allowed_modes": [
       "kill"
     ],
@@ -673,7 +673,8 @@
       "dugu_nine_swords",
       "taishan_shiba_sword",
       "taxue_dodge"
-    ]
+    ],
+    "requires_flag": "siguo_cave_found"
   },
   {
     "id": "ren_yingying",
@@ -817,7 +818,7 @@
       "zh": "任我行",
       "en": "Ren Woxing"
     },
-    "room_id": "meizhuang",
+    "room_id": "meizhuang_dungeon",
     "allowed_modes": [
       "spar",
       "kill"
@@ -862,7 +863,7 @@
       "zh": "左冷禅",
       "en": "Zuo Lengchan"
     },
-    "room_id": "songshan",
+    "room_id": "songshan_junji",
     "allowed_modes": [
       "kill"
     ],
@@ -951,7 +952,7 @@
       "zh": "东方不败",
       "en": "Dongfang Bubai"
     },
-    "room_id": "heimuya",
+    "room_id": "heimuya_garden",
     "allowed_modes": [
       "kill"
     ],
@@ -1327,7 +1328,7 @@
       "zh": "方生大师",
       "en": "Master Fangsheng"
     },
-    "room_id": "shaolin",
+    "room_id": "shaolin_damo",
     "sect_id": "shaolin",
     "allowed_modes": [
       "spar"
@@ -1768,6 +1769,42 @@
     },
     "rewards": null,
     "respawn_shichen": null,
+    "rumor_scope": "jianghu_rumor"
+  },
+  {
+    "id": "mu_gaofeng",
+    "name": {
+      "zh": "木高峰（塞外头陀）",
+      "en": "Mu Gaofeng (Frontier Hunchback)"
+    },
+    "room_id": "hengyang_street",
+    "allowed_modes": [
+      "kill"
+    ],
+    "effective_level": 33,
+    "hp_max": 370,
+    "neili_max": 240,
+    "weapon_atk": 16,
+    "default_jiali": 14,
+    "jiali_reserve_neili": 25,
+    "merchant_items": [],
+    "voice": {
+      "zh": "驼背怪笑、阴狠贪婪，自称塞外奇人，暗中觊觎林家《辟邪剑谱》",
+      "en": "Hunchbacked frontier rogue with a sinister cackle, coveting the Lin family's Bixie Sword Manual."
+    },
+    "rewards": {
+      "exp": 180,
+      "potential": 150,
+      "silver": 65
+    },
+    "respawn_shichen": null,
+    "teaches_skills": [],
+    "persona": {
+      "obsession": "从余沧海口中虎口夺食，挟持林平之逼问出《辟邪剑谱》下落",
+      "bottom_line": "欺软怕硬、唯利是图，遇强手则阴毒偷袭或挟质脱身",
+      "speech_style": "怪笑连连、阴阳怪气，动辄以驼背毒掌相胁",
+      "key_ties": "与余沧海明争暗斗；在衡阳城挟持过落难的林平之"
+    },
     "rumor_scope": "jianghu_rumor"
   }
 ]

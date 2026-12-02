@@ -16,6 +16,7 @@ import { addInvItem, hasInvItem } from "../inventory.js";
 import { addMemoryEntry } from "../memories.js";
 import { buildContext, buildHud, maybeGmHint } from "../presenter.js";
 import { isShushanImmortal, revealImmortalToRoomNpcs, SHUSHAN_SPELLS } from "../shushan.js";
+import { isNpcVisible } from "../secrets.js";
 import { persistSave } from "../storage.js";
 import { advanceStoryNode, ensureStoryDb, finalizeWorldEnding, triggerKuihuaFounderEmergence } from "../story_db.js";
 import { advanceTime, KE_PER_SHICHEN } from "../time.js";
@@ -81,6 +82,27 @@ function handleVictory({ save, npcState, npcTpl, combat, worldData, config, lang
       rewards,
       detail: note,
     });
+  } else if (npcTpl.id === "mu_gaofeng") {
+    save.world.flags.lin_pingzhi_rescued = true;
+    save.world.flags.xiangyang_lane_unlocked = true;
+    if (save.world.npcs?.lin_pingzhi) {
+      save.world.npcs.lin_pingzhi.affinity = (save.world.npcs.lin_pingzhi.affinity ?? 0) + 25;
+    }
+    const note = lang === "en"
+      ? "Defeated Frontier Hunchback Mu Gaofeng and rescued Lin Pingzhi, who gratefully reveals the secret of the Xiangyang Lane Old House."
+      : "击退塞外头陀木高峰救下林平之，林平之感激涕零，悄声道出福州向阳巷老宅之秘！";
+    addMemoryEntry(save, "player", note, { pin: false, config, lang });
+  } else if (npcTpl.id === "tian_boguang") {
+    save.world.flags.huiyan_yilin_saved = true;
+    for (const [nid, delta] of [["yilin", 25], ["dingxian", 15], ["linghu_chong", 15]]) {
+      if (save.world.npcs?.[nid]) {
+        save.world.npcs[nid].affinity = (save.world.npcs[nid].affinity ?? 0) + delta;
+      }
+    }
+    const note = lang === "en"
+      ? "Defeated Tian Boguang at Huiyan Pavilion and protected Hengshan nun Yilin, earning praise across Hengyang."
+      : "于衡阳回雁楼力挫万里独行田伯光、护下恒山小师太仪琳，一时传为江湖佳话！";
+    addMemoryEntry(save, "player", note, { pin: false, config, lang });
   } else if (npcTpl.id === "yu_canghai") {
     save.world.flags.fuwei_saved = true;
     const atFuzhou = save.player.room_id === "fuzhou";
@@ -136,6 +158,9 @@ function handleVictory({ save, npcState, npcTpl, combat, worldData, config, lang
     addMemoryEntry(save, "player", note, { pin: false, config, lang });
   } else if (npcTpl.id === "zuo_lengchan") {
     save.world.flags.songshan_cleared = true;
+    if (save.world.flags.shaolin_siege_started && !save.world.flags.shaolin_three_duels) {
+      save.world.flags.shaolin_three_duels = true;
+    }
     const note = lang === "en"
       ? "Defeated Zuo Lengchan at Mount Song Fengchan Platform, thwarting his Five Mountains merger."
       : "于嵩山封禅台击败左冷禅，粉碎五岳并派图谋。";
@@ -202,7 +227,7 @@ export function handleFight({ args, flags, save, worldData, config, rng, activeS
 
   const npcState = save.world.npcs?.[npcId];
   const npcTpl = worldData.npcsById[npcId];
-  if (!npcState || !npcTpl || !npcState.alive || npcState.room_id !== player.room_id) {
+  if (!npcState || !npcTpl || !npcState.alive || npcState.room_id !== player.room_id || !isNpcVisible(npcTpl, save)) {
     throw new SoftError(
       ERROR_CODES.ENTITY_NOT_FOUND,
       `NPC '${npcId}' is not present here.`,
@@ -422,16 +447,34 @@ export function handleFight({ args, flags, save, worldData, config, rng, activeS
     if (npcId === "yue_buqun" && fl.fuwei_saved) {
       combat.if_eff_penalty = 4;
       ifModifiers.push("fuwei_saved: Yue Buqun failed to obtain the Bixie Manual (-4 eff)");
-    } else if (npcId === "zuo_lengchan" && fl.liu_qu_saved) {
-      combat.if_eff_penalty = 3;
-      ifModifiers.push("liu_qu_saved: Hengshan stood firm after Liu Zhengfeng survived (-3 eff)");
-    } else if (npcId === "dongfang_bubai" && fl.meizhuang_cleared) {
-      combat.if_eff_penalty = 4;
-      const chip = Math.floor(npcState.hp_max * 0.15);
-      npcState.hp = Math.max(1, npcState.hp - chip);
-      ifModifiers.push(`meizhuang_cleared: Ren Woxing & Xiang Wentian flank Dongfang Bubai (-4 eff, -${chip} HP)`);
+    } else if (npcId === "zuo_lengchan") {
+      let penalty = 0;
+      if (fl.liu_qu_saved) {
+        penalty += 3;
+        ifModifiers.push("liu_qu_saved: Hengshan stood firm after Liu Zhengfeng survived (-3 eff)");
+      }
+      if (fl.hengshan_abbot_entrust) {
+        penalty += 2;
+        ifModifiers.push("hengshan_abbot_entrust: Northern Hengshan unites against Songshan hegemony (-2 eff)");
+      }
+      if (penalty > 0) combat.if_eff_penalty = penalty;
+    } else if (npcId === "dongfang_bubai") {
+      let penalty = 0;
+      if (fl.meizhuang_cleared || fl.ren_woxing_freed) {
+        penalty += 4;
+        const chip = Math.floor(npcState.hp_max * 0.15);
+        npcState.hp = Math.max(1, npcState.hp - chip);
+        ifModifiers.push(`meizhuang_cleared: Ren Woxing & Xiang Wentian flank Dongfang Bubai (-4 eff, -${chip} HP)`);
+      }
+      if (fl.heimuya_assault) {
+        penalty += 2;
+        const chip2 = Math.floor(npcState.hp_max * 0.10);
+        npcState.hp = Math.max(1, npcState.hp - chip2);
+        ifModifiers.push(`heimuya_assault: Joint assault on Black Wood Cliff disrupts Dongfang Bubai (-2 eff, -${chip2} HP)`);
+      }
+      if (penalty > 0) combat.if_eff_penalty = penalty;
     } else if (npcId === "huang_shang") {
-      const broken = ["fuwei_saved", "liu_qu_saved", "yue_exposed", "songshan_cleared"].filter((k) => fl[k]);
+      const broken = ["fuwei_saved", "liu_qu_saved", "yue_exposed", "songshan_cleared", "shaolin_three_duels"].filter((k) => fl[k]);
       if (broken.length > 0) {
         combat.if_eff_penalty = broken.length * 2;
         const hpCut = Math.floor(npcState.hp_max * broken.length * 0.08);

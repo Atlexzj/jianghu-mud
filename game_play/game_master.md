@@ -31,4 +31,5 @@
 - **存档/语言**：`save <list|new|load|copy|delete|reset>`、`lang <zh|en>`
 - **移动/状态**：`look [id]`、`go <dir|travel|fly>`、`status`、`bag`
 - **养成/门派**：`train`、`enable`、`jiali`、`rest`、`exert`、`sect <info|join|chore|coach|learn|leave|apprentice|consult-secret>`
-- **交互/剧情**：`use`、`take`、`trade`、`talk`、`fight`、`check`、`event-effect`、`memory add`、`story <query|advance|record|clue|item|quest|ending>`、`guide`
+- **交互/剧情**：`use`、`take`、`trade`、`talk`、`fight`、`check`、`event-effect`、`memory add`、`story <query|advance|record|clue|item|quest|scene|ending>`、`guide`
+- 隐秘点与临时箱庭：思过崖秘洞/风清扬与向阳巷老宅禁提前剧透；半路剧情可用 `story scene <create|enter|close>` 建临时箱庭。

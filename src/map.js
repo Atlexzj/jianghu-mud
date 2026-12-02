@@ -31,43 +31,87 @@ function isQingshuiRoom(room) {
   return !room?.region || room.region === "qingshui";
 }
 
-function renderWorldAsciiMap(worldData, explored, currentRoomId, lang = "zh") {
-  const cur = worldData.roomsById[currentRoomId];
-  const label = (id) => {
-    const r = worldData.roomsById[id];
-    if (!r) return "[?]";
-    if (!explored.has(id)) return "[?]";
-    const name = r.name[lang] ?? r.name.zh;
-    return id === currentRoomId ? `[*${name}*]` : `[${name}]`;
-  };
+function renderRegionAsciiMap(worldData, explored, currentRoom, lang = "zh") {
+  const regionId = currentRoom.region;
+  const regionRooms = worldData.rooms.filter((r) => r.region === regionId && (!r.hidden_until_unlocked || explored.has(r.id)));
+  const grid = new Map();
+  for (const r of regionRooms) {
+    grid.set(`${r.coord.x},${r.coord.y}`, r);
+  }
+
+  const minX = Math.min(...regionRooms.map((r) => r.coord.x));
+  const maxX = Math.max(...regionRooms.map((r) => r.coord.x));
+  const minY = Math.min(...regionRooms.map((r) => r.coord.y));
+  const maxY = Math.max(...regionRooms.map((r) => r.coord.y));
+
+  function cellLabel(x, y) {
+    const room = grid.get(`${x},${y}`);
+    if (!room) return "";
+    if (!explored.has(room.id)) return "[?]";
+    const name = room.name[lang] ?? room.name.zh;
+    return room.id === currentRoom.id ? `[*${name}*]` : `[${name}]`;
+  }
+
+  const colWidths = [];
+  for (let x = minX; x <= maxX; x += 1) {
+    let maxW = 3;
+    for (let y = minY; y <= maxY; y += 1) {
+      const lbl = cellLabel(x, y);
+      if (lbl) maxW = Math.max(maxW, displayWidth(lbl));
+    }
+    colWidths.push(maxW);
+  }
+
+  const regionTitle = currentRoom.region_name?.[lang] ?? currentRoom.region_name?.zh ?? regionId;
+  const curName = currentRoom.name?.[lang] ?? currentRoom.name?.zh ?? currentRoom.id;
   const header =
     lang === "en"
-      ? `=== Xiaoao Jianghu World Map (Current: ${cur?.name?.en ?? currentRoomId}) ===`
-      : `=== 《笑傲江湖》大江湖舆图（当前：${cur?.name?.zh ?? currentRoomId}）===`;
-  const lines = [
-    header,
-    `                  ${label("palace")} --- ${label("beiyue_hengshan")} --- ${label("heimuya")} --- ${label("taishan")}`,
-    `                      |             |`,
-    `  ${label("siguo_cliff")} - ${label("huashan")} --- ${label("luoyang")}(${label("luoyang_dojo")}) --- ${label("shaolin")}`,
-    `                      |             |`,
-    `                 ${label("road")} --- ${label("songshan")} --- ${label("meizhuang")}`,
-    `                      |             |`,
-    `                 ${label("qingcheng")} --- ${label("wudang")} --- ${label("hengyang")}(${label("hengyang_dojo")}) - ${label("liu_manor")}`,
-    `                               |             |`,
-    `                          ${label("wuduling")} --- ${label("junshan")} --- ${label("fuzhou")}(${label("fuzhou_dojo")}) - ${label("xiangyang_lane")}`,
-  ];
+      ? `=== ${regionTitle} Region Map (Current: ${curName}) ===`
+      : `=== ${regionTitle}箱庭舆图（当前：${curName}）===`;
+
+  const lines = [header];
+  for (let y = minY; y <= maxY; y += 1) {
+    const rowParts = [];
+    for (let x = minX; x <= maxX; x += 1) {
+      const colIdx = x - minX;
+      rowParts.push(centerPad(cellLabel(x, y), colWidths[colIdx]));
+      if (x < maxX) {
+        const room = grid.get(`${x},${y}`);
+        const eastRoom = grid.get(`${x + 1},${y}`);
+        const linkedEast = Boolean(room && eastRoom && room.exits?.east === eastRoom.id);
+        rowParts.push(linkedEast ? " - " : "   ");
+      }
+    }
+    lines.push(rowParts.join("").trimEnd());
+
+    if (y < maxY) {
+      const connParts = [];
+      for (let x = minX; x <= maxX; x += 1) {
+        const colIdx = x - minX;
+        const room = grid.get(`${x},${y}`);
+        const southRoom = grid.get(`${x},${y + 1}`);
+        const linkedSouth = Boolean(room && southRoom && room.exits?.south === southRoom.id);
+        connParts.push(centerPad(linkedSouth ? "|" : "", colWidths[colIdx]));
+        if (x < maxX) {
+          connParts.push("   ");
+        }
+      }
+      lines.push(connParts.join("").trimEnd());
+    }
+  }
+
   return lines.join("\n");
 }
 
 /**
  * Render the 5-line Qingshui Town ASCII map when inside Qingshui Town,
- * or the Xiaoao Jianghu Grand Map when traveling the wider Jianghu.
+ * or the local sandbox region ASCII map when exploring any Jianghu region.
  */
 export function renderAsciiMap(worldData, exploredRooms, currentRoomId, lang = "zh") {
   const explored = new Set(exploredRooms || []);
   const currentRoom = worldData.roomsById[currentRoomId];
   if (currentRoom && !isQingshuiRoom(currentRoom)) {
-    return renderWorldAsciiMap(worldData, explored, currentRoomId, lang);
+    return renderRegionAsciiMap(worldData, explored, currentRoom, lang);
   }
 
   const grid = new Map();
@@ -190,7 +234,7 @@ function wrapLabel(text, maxLen = 11) {
 }
 
 /**
- * Render Xuan-paper ink-wash SVG map (dynamically scopes to Qingshui Town or Grand Jianghu map).
+ * Render Xuan-paper ink-wash SVG map (dynamically scopes to Qingshui Town or the current Jianghu region sandbox).
  */
 export function renderSvgMap(worldData, exploredRooms, currentRoomId, lang = "zh") {
   const explored = new Set(exploredRooms || []);
@@ -199,16 +243,16 @@ export function renderSvgMap(worldData, exploredRooms, currentRoomId, lang = "zh
 
   const visibleRooms = inQingshui
     ? worldData.rooms.filter((r) => isQingshuiRoom(r))
-    : worldData.rooms.filter((r) => !isQingshuiRoom(r) || r.id === "road");
+    : worldData.rooms.filter((r) => r.region === currentRoom.region && (!r.hidden_until_unlocked || explored.has(r.id)));
 
   const minX = Math.min(...visibleRooms.map((r) => r.coord.x));
   const minY = Math.min(...visibleRooms.map((r) => r.coord.y));
   const maxX = Math.max(...visibleRooms.map((r) => r.coord.x));
   const maxY = Math.max(...visibleRooms.map((r) => r.coord.y));
 
-  const boxW = 132;
+  const boxW = 148;
   const boxH = 62;
-  const colStep = 156;
+  const colStep = 176;
   const rowStep = 104;
   const originX = 40;
   const originY = 74;
@@ -270,8 +314,8 @@ export function renderSvgMap(worldData, exploredRooms, currentRoomId, lang = "zh
     const strokeW = isCurrent ? "3" : "1.8";
     const textFill = isCurrent ? "#a32919" : "#2b231b";
     const rawName = room.name[lang] ?? room.name.zh;
-    const lines = lang === "en" ? wrapLabel(rawName, 13) : [rawName];
-    const fontSize = lang === "en" ? (lines.length > 1 ? 11 : 12) : rawName.length > 7 ? 12 : 14;
+    const lines = lang === "en" ? wrapLabel(rawName, 16) : [rawName];
+    const fontSize = lang === "en" ? (lines.length > 1 ? 10.5 : 11.5) : rawName.length > 9 ? 11 : rawName.length > 7 ? 12 : 14;
 
     let textSvg;
     if (lines.length === 1) {
@@ -295,9 +339,12 @@ export function renderSvgMap(worldData, exploredRooms, currentRoomId, lang = "zh
     );
   }
 
+  const regionTitle = currentRoom?.region_name?.[lang] ?? currentRoom?.region_name?.zh ?? "";
   const title = inQingshui
     ? (lang === "en" ? "Qingshui Town Map" : "清水镇舆图")
-    : (lang === "en" ? "Xiaoao Jianghu World Map" : "《笑傲江湖》大江湖舆图");
+    : (lang === "en"
+        ? `Xiaoao Jianghu World Map · ${regionTitle}`
+        : `《笑傲江湖》大江湖舆图 · ${regionTitle}`);
   const legend = lang === "en" ? "Red: Current · Dashed ?: Unexplored" : "朱红：当前所在 · 虚线？：未探迷雾";
 
   return [

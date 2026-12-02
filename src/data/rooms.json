@@ -417,10 +417,11 @@
       "en": "Fuzhou · Fuwei Escort Agency"
     },
     "coord": {
-      "x": 5,
-      "y": 4
+      "x": 2,
+      "y": 1
     },
     "exits": {
+      "west": "fuzhou_street",
       "east": "xiangyang_lane",
       "south": "fuzhou_dojo"
     },
@@ -480,8 +481,8 @@
       "en": "Fuzhou · Xiangyang Lane Old House"
     },
     "coord": {
-      "x": 6,
-      "y": 4
+      "x": 3,
+      "y": 1
     },
     "exits": {
       "west": "fuzhou"
@@ -503,6 +504,740 @@
         "old shrine",
         "dusty roof rafters"
       ]
+    },
+    "requires_flag": "xiangyang_lane_unlocked",
+    "hidden_until_unlocked": true
+  },
+  {
+    "id": "fuzhou_dojo",
+    "region": "fuzhou",
+    "region_name": {
+      "zh": "福州",
+      "en": "Fuzhou"
+    },
+    "world_coord": {
+      "x": 5,
+      "y": 4
+    },
+    "has_port": false,
+    "is_hub": false,
+    "name": {
+      "zh": "福州·闽南威远武馆",
+      "en": "Fuzhou · Minnan Weiyuan Martial Hall"
+    },
+    "coord": {
+      "x": 2,
+      "y": 2
+    },
+    "exits": {
+      "north": "fuzhou"
+    },
+    "can_rest": true,
+    "rest_cost": 0,
+    "can_train": true,
+    "can_refill": false,
+    "desc": {
+      "zh": "福州城南的闽南威远武馆，院中立着梅花桩与铁沙袋，传授闽南短刀与南派桩功，可供江湖客切磋打坐与歇息。",
+      "en": "Minnan Weiyuan Martial Hall in southern Fuzhou, lined with plum-blossom posts and sandbags for training, sparring, and rest."
+    },
+    "env_hints": {
+      "zh": [
+        "梅花桩",
+        "铁沙袋",
+        "兵器架"
+      ],
+      "en": [
+        "plum-blossom posts",
+        "iron sandbags",
+        "weapon rack"
+      ]
+    }
+  },
+  {
+    "id": "fuzhou_street",
+    "region": "fuzhou",
+    "region_name": {
+      "zh": "福州",
+      "en": "Fuzhou"
+    },
+    "world_coord": {
+      "x": 5,
+      "y": 4
+    },
+    "has_port": false,
+    "is_hub": false,
+    "name": {
+      "zh": "福州·西街集市",
+      "en": "Fuzhou · West Street Market"
+    },
+    "coord": {
+      "x": 1,
+      "y": 1
+    },
+    "exits": {
+      "east": "fuzhou",
+      "west": "fuzhou_teahouse",
+      "north": "fuzhou_inn",
+      "south": "fuzhou_pharmacy"
+    },
+    "can_rest": false,
+    "rest_cost": null,
+    "can_train": false,
+    "can_refill": false,
+    "desc": {
+      "zh": "福州城内最热闹的青石长街，榕树成荫，绸缎庄、茶行与小吃摊鳞次栉比。往东便是威名远播的福威镖局，往西出城则通向官道茶馆。",
+      "en": "Fuzhou's bustling bluestone main street shaded by banyan trees, lined with silk shops, tea merchants, and snack stalls. Fuwei Escort Agency lies east, while the west gate leads toward the suburban teahouse."
+    },
+    "env_hints": {
+      "zh": [
+        "老榕树荫",
+        "闽南骑楼",
+        "往来商贩"
+      ],
+      "en": [
+        "old banyan shade",
+        "arcade storefronts",
+        "bustling peddlers"
+      ]
+    }
+  },
+  {
+    "id": "fuzhou_inn",
+    "region": "fuzhou",
+    "region_name": {
+      "zh": "福州",
+      "en": "Fuzhou"
+    },
+    "world_coord": {
+      "x": 5,
+      "y": 4
+    },
+    "has_port": false,
+    "is_hub": false,
+    "name": {
+      "zh": "福州·闽都客栈",
+      "en": "Fuzhou · Mindu Inn"
+    },
+    "coord": {
+      "x": 1,
+      "y": 0
+    },
+    "exits": {
+      "south": "fuzhou_street"
+    },
+    "can_rest": true,
+    "rest_cost": 4,
+    "can_train": true,
+    "can_refill": true,
+    "desc": {
+      "zh": "西街北侧的二层木楼客栈，门前挑着青布酒帘，大堂里飘着佛跳墙与老酒香气。南来北往的客商与镖师常在此歇脚打尖。",
+      "en": "A two-story timber inn north of West Street with a cloth pennant fluttering out front. Rich broth and aged wine scent the hall where traveling merchants and escort guards rest."
+    },
+    "env_hints": {
+      "zh": [
+        "二楼雅座",
+        "柜台茶缸",
+        "青布酒帘"
+      ],
+      "en": [
+        "upstairs booths",
+        "counter water jar",
+        "cloth tavern pennant"
+      ]
+    }
+  },
+  {
+    "id": "fuzhou_pharmacy",
+    "region": "fuzhou",
+    "region_name": {
+      "zh": "福州",
+      "en": "Fuzhou"
+    },
+    "world_coord": {
+      "x": 5,
+      "y": 4
+    },
+    "has_port": false,
+    "is_hub": false,
+    "name": {
+      "zh": "福州·济世药房",
+      "en": "Fuzhou · Jishi Apothecary"
+    },
+    "coord": {
+      "x": 1,
+      "y": 2
+    },
+    "exits": {
+      "north": "fuzhou_street",
+      "south": "fuzhou_wharf"
+    },
+    "can_rest": false,
+    "rest_cost": null,
+    "can_train": false,
+    "can_refill": false,
+    "desc": {
+      "zh": "福州城内老字号药铺，乌木药柜排满整面墙，空气中弥漫着当归、三七与金创药粉的苦香，专治刀伤跌打与岭南瘴气。",
+      "en": "A time-honored Fuzhou apothecary lined with ebony herb cabinets. The sharp scent of angelica, notoginseng, and wound salves fills the air."
+    },
+    "env_hints": {
+      "zh": [
+        "百子药柜",
+        "石碾药臼",
+        "晒药竹匾"
+      ],
+      "en": [
+        "herb cabinets",
+        "stone mortar",
+        "drying trays"
+      ]
+    }
+  },
+  {
+    "id": "fuzhou_wharf",
+    "region": "fuzhou",
+    "region_name": {
+      "zh": "福州",
+      "en": "Fuzhou"
+    },
+    "world_coord": {
+      "x": 5,
+      "y": 4
+    },
+    "has_port": true,
+    "is_hub": false,
+    "name": {
+      "zh": "福州·闽江码头",
+      "en": "Fuzhou · Min River Wharf"
+    },
+    "coord": {
+      "x": 1,
+      "y": 3
+    },
+    "exits": {
+      "north": "fuzhou_pharmacy"
+    },
+    "can_rest": false,
+    "rest_cost": null,
+    "can_train": false,
+    "can_refill": true,
+    "desc": {
+      "zh": "闽江之畔的繁忙水运码头，石阶直抵江面，数十艘福船与客舟泊在岸边。船夫号子此起彼伏，由此可乘船远赴江南与湘楚。",
+      "en": "A busy river wharf along the Min River where stone steps descend to dozens of Fujian junks and passenger boats, connecting Fuzhou by water to Jiangnan and Hunan."
+    },
+    "env_hints": {
+      "zh": [
+        "江畔石阶",
+        "缆绳木桩",
+        "福船帆影"
+      ],
+      "en": [
+        "riverside stone steps",
+        "mooring posts",
+        "junk sails"
+      ]
+    }
+  },
+  {
+    "id": "fuzhou_teahouse",
+    "region": "fuzhou",
+    "region_name": {
+      "zh": "福州",
+      "en": "Fuzhou"
+    },
+    "world_coord": {
+      "x": 5,
+      "y": 4
+    },
+    "has_port": false,
+    "is_hub": false,
+    "name": {
+      "zh": "福州·城外萨老头茶馆",
+      "en": "Fuzhou · Suburban Teahouse"
+    },
+    "coord": {
+      "x": 0,
+      "y": 1
+    },
+    "exits": {
+      "east": "fuzhou_street",
+      "south": "fuzhou_temple"
+    },
+    "can_rest": true,
+    "rest_cost": 1,
+    "can_train": false,
+    "can_refill": true,
+    "desc": {
+      "zh": "福州西门外官道旁的一间茅草小茶馆，摆着几张粗糙木桌与粗瓷大碗，专供过路行商与猎户歇脚喝茶。原著中林平之正是在此替茶馆少女出头，误杀余人彦而引爆灭门大祸。",
+      "en": "A humble thatched teahouse beside the post road outside Fuzhou's west gate, with rough wooden tables and coarse tea bowls. In the novel, Lin Pingzhi defended the disguised teahouse girl here, sparking the catastrophe of Fuwei Escort Agency."
+    },
+    "env_hints": {
+      "zh": [
+        "粗瓷茶碗",
+        "炉上瓦壶",
+        "官道马桩"
+      ],
+      "en": [
+        "coarse tea bowls",
+        "clay kettle on stove",
+        "roadside hitching post"
+      ]
+    }
+  },
+  {
+    "id": "fuzhou_temple",
+    "region": "fuzhou",
+    "region_name": {
+      "zh": "福州",
+      "en": "Fuzhou"
+    },
+    "world_coord": {
+      "x": 5,
+      "y": 4
+    },
+    "has_port": false,
+    "is_hub": false,
+    "name": {
+      "zh": "福州·城外荒野破庙",
+      "en": "Fuzhou · Outskirts Ruined Temple"
+    },
+    "coord": {
+      "x": 0,
+      "y": 2
+    },
+    "exits": {
+      "north": "fuzhou_teahouse"
+    },
+    "can_rest": false,
+    "rest_cost": null,
+    "can_train": true,
+    "can_refill": false,
+    "desc": {
+      "zh": "荒草丛生的一座塌顶野庙，断墙残垣间蛛网密布，供桌倾倒在地，阴风穿堂而过。原著中林震南夫妇惨遭青城派与木高峰逼问折磨，最终殒命于此。",
+      "en": "A collapsed wilderness temple choked with weeds and cobwebs, its altar overturned in the cold wind. In the novel, Lin Zhennan and his wife met their tragic end here under interrogation by Qingcheng and Mu Gaofeng."
+    },
+    "env_hints": {
+      "zh": [
+        "倾倒供桌",
+        "残破泥塑",
+        "冷风断墙"
+      ],
+      "en": [
+        "overturned altar",
+        "crumbling clay idol",
+        "windswept broken wall"
+      ]
+    }
+  },
+  {
+    "id": "luoyang",
+    "region": "luoyang",
+    "region_name": {
+      "zh": "洛阳",
+      "en": "Luoyang"
+    },
+    "world_coord": {
+      "x": 2,
+      "y": 1
+    },
+    "has_port": true,
+    "is_hub": true,
+    "name": {
+      "zh": "洛阳·绿竹巷",
+      "en": "Luoyang · Green Bamboo Lane"
+    },
+    "coord": {
+      "x": 2,
+      "y": 1
+    },
+    "exits": {
+      "west": "luoyang_street",
+      "north": "luoyang_wang_manor",
+      "east": "luoyang_wharf",
+      "south": "luoyang_dojo"
+    },
+    "can_rest": true,
+    "rest_cost": 3,
+    "can_train": true,
+    "can_refill": true,
+    "desc": {
+      "zh": "洛阳城东僻静竹巷，临近黄河漕运渡口。竹舍内琴声清越，日月神教圣姑任盈盈隐居于此，以《清心普善咒》抚平江湖戾气。",
+      "en": "A tranquil bamboo lane in eastern Luoyang near the Yellow River wharf. Inside the bamboo hut, Sun Moon Saintess Ren Yingying plays calming melodies."
+    },
+    "env_hints": {
+      "zh": [
+        "翠竹小舍",
+        "七弦古琴",
+        "黄河渡口"
+      ],
+      "en": [
+        "bamboo cottage",
+        "seven-string guqin",
+        "Yellow River wharf"
+      ]
+    }
+  },
+  {
+    "id": "luoyang_dojo",
+    "region": "luoyang",
+    "region_name": {
+      "zh": "洛阳",
+      "en": "Luoyang"
+    },
+    "world_coord": {
+      "x": 2,
+      "y": 1
+    },
+    "has_port": false,
+    "is_hub": false,
+    "name": {
+      "zh": "洛阳·河洛金刀武馆",
+      "en": "Luoyang · Heluo Golden-Blade Martial Hall"
+    },
+    "coord": {
+      "x": 2,
+      "y": 2
+    },
+    "exits": {
+      "north": "luoyang"
+    },
+    "can_rest": true,
+    "rest_cost": 0,
+    "can_train": true,
+    "can_refill": false,
+    "desc": {
+      "zh": "洛阳城内的河洛金刀武馆，中州武风鼎盛，场中石锁刀架齐备，王教头在此开馆授徒、以武会友。",
+      "en": "Heluo Golden-Blade Martial Hall in Luoyang, equipped with stone locks and blade racks where Instructor Wang trains travelers."
+    },
+    "env_hints": {
+      "zh": [
+        "石锁",
+        "金刀架",
+        "演武场"
+      ],
+      "en": [
+        "stone locks",
+        "blade rack",
+        "training yard"
+      ]
+    }
+  },
+  {
+    "id": "luoyang_street",
+    "region": "luoyang",
+    "region_name": {
+      "zh": "洛阳",
+      "en": "Luoyang"
+    },
+    "world_coord": {
+      "x": 2,
+      "y": 1
+    },
+    "has_port": false,
+    "is_hub": false,
+    "name": {
+      "zh": "洛阳·东市大街",
+      "en": "Luoyang · East Market Avenue"
+    },
+    "coord": {
+      "x": 1,
+      "y": 1
+    },
+    "exits": {
+      "east": "luoyang",
+      "west": "luoyang_yang_temple",
+      "north": "luoyang_inn",
+      "south": "luoyang_pharmacy"
+    },
+    "can_rest": false,
+    "rest_cost": null,
+    "can_train": false,
+    "can_refill": false,
+    "desc": {
+      "zh": "古都洛阳宽阔规整的青石通衢，车马喧阗，绸缎行、古玩铺与酒旗林立。往东转入清幽的绿竹巷，往西出城门则是荒凉的杨将军庙。",
+      "en": "A wide, stately bluestone avenue in ancient Luoyang bustling with carriages, silk shops, antique stalls, and tavern banners. Green Bamboo Lane lies east, and General Yang's Temple lies outside the west gate."
+    },
+    "env_hints": {
+      "zh": [
+        "古都牌坊",
+        "青石车辙",
+        "繁华商铺"
+      ],
+      "en": [
+        "ancient archway",
+        "wagon-rutted flagstones",
+        "lively shops"
+      ]
+    }
+  },
+  {
+    "id": "luoyang_inn",
+    "region": "luoyang",
+    "region_name": {
+      "zh": "洛阳",
+      "en": "Luoyang"
+    },
+    "world_coord": {
+      "x": 2,
+      "y": 1
+    },
+    "has_port": false,
+    "is_hub": false,
+    "name": {
+      "zh": "洛阳·迎宾客栈",
+      "en": "Luoyang · Yingbin Inn"
+    },
+    "coord": {
+      "x": 1,
+      "y": 0
+    },
+    "exits": {
+      "south": "luoyang_street"
+    },
+    "can_rest": true,
+    "rest_cost": 4,
+    "can_train": true,
+    "can_refill": true,
+    "desc": {
+      "zh": "洛阳城中规模宏大的三层客栈，后院马厩宽敞，大堂高悬牡丹屏风。中州各地的豪客、行商与赴会群侠多在此落脚。",
+      "en": "A grand three-story inn in central Luoyang with spacious stables and a peony screen in the hall, favored by merchants and wandering martial artists across the Central Plains."
+    },
+    "env_hints": {
+      "zh": [
+        "牡丹屏风",
+        "宽敞马厩",
+        "二楼客房"
+      ],
+      "en": [
+        "peony screen",
+        "spacious stables",
+        "upstairs guest rooms"
+      ]
+    }
+  },
+  {
+    "id": "luoyang_pharmacy",
+    "region": "luoyang",
+    "region_name": {
+      "zh": "洛阳",
+      "en": "Luoyang"
+    },
+    "world_coord": {
+      "x": 2,
+      "y": 1
+    },
+    "has_port": false,
+    "is_hub": false,
+    "name": {
+      "zh": "洛阳·河洛医馆",
+      "en": "Luoyang · Heluo Clinic & Apothecary"
+    },
+    "coord": {
+      "x": 1,
+      "y": 2
+    },
+    "exits": {
+      "north": "luoyang_street",
+      "south": "luoyang_teahouse"
+    },
+    "can_rest": false,
+    "rest_cost": null,
+    "can_train": false,
+    "can_refill": false,
+    "desc": {
+      "zh": "东市南侧颇具声望的老医馆，堂内悬挂「妙手回春」金字匾额，药童正忙着抓药煎汤，柜台备有各类伤药补剂。",
+      "en": "A respected apothecary and clinic south of East Market, hung with a gilded plaque and staffed by busy apprentices brewing tonics and wound remedies."
+    },
+    "env_hints": {
+      "zh": [
+        "悬壶金匾",
+        "煎药砂锅",
+        "乌木药橱"
+      ],
+      "en": [
+        "gilded clinic plaque",
+        "herbal decoction pots",
+        "ebony medicine chest"
+      ]
+    }
+  },
+  {
+    "id": "luoyang_teahouse",
+    "region": "luoyang",
+    "region_name": {
+      "zh": "洛阳",
+      "en": "Luoyang"
+    },
+    "world_coord": {
+      "x": 2,
+      "y": 1
+    },
+    "has_port": false,
+    "is_hub": false,
+    "name": {
+      "zh": "洛阳·洛水茶肆",
+      "en": "Luoyang · Luo River Teahouse"
+    },
+    "coord": {
+      "x": 1,
+      "y": 3
+    },
+    "exits": {
+      "north": "luoyang_pharmacy"
+    },
+    "can_rest": true,
+    "rest_cost": 1,
+    "can_train": false,
+    "can_refill": true,
+    "desc": {
+      "zh": "临近洛水桥头的一处热闹茶楼，说书人正拍案讲述中州武林逸闻，茶客三五成群，最适合打听洛阳城与江湖消息。",
+      "en": "A lively teahouse near the Luo River bridge where storytellers recount Central Plains martial lore over steaming pots of tea—ideal for gathering local news."
+    },
+    "env_hints": {
+      "zh": [
+        "说书木台",
+        "紫砂茶壶",
+        "临河花窗"
+      ],
+      "en": [
+        "storyteller's platform",
+        "clay teapots",
+        "riverfront lattice windows"
+      ]
+    }
+  },
+  {
+    "id": "luoyang_wang_manor",
+    "region": "luoyang",
+    "region_name": {
+      "zh": "洛阳",
+      "en": "Luoyang"
+    },
+    "world_coord": {
+      "x": 2,
+      "y": 1
+    },
+    "has_port": false,
+    "is_hub": false,
+    "name": {
+      "zh": "洛阳·金刀王家家宅",
+      "en": "Luoyang · Golden-Blade Wang Manor"
+    },
+    "coord": {
+      "x": 2,
+      "y": 0
+    },
+    "exits": {
+      "south": "luoyang"
+    },
+    "can_rest": true,
+    "rest_cost": 0,
+    "can_train": true,
+    "can_refill": true,
+    "desc": {
+      "zh": "「金刀无敌」王元霸的豪阔府邸，朱漆大门前立着一对汉白玉石狮，门匾金光耀眼。府内庭院深邃，家丁护院佩刀巡逻，乃林平之外祖家所在。",
+      "en": "The imposing residence of 'Invincible Golden-Blade' Wang Yuanba, guarded by white marble lions and armed retainers. Deep courtyards mark the seat of Lin Pingzhi's maternal clan."
+    },
+    "env_hints": {
+      "zh": [
+        "汉白玉狮",
+        "金刀匾额",
+        "深宅回廊"
+      ],
+      "en": [
+        "marble lions",
+        "Golden-Blade plaque",
+        "deep manor corridors"
+      ]
+    }
+  },
+  {
+    "id": "luoyang_wharf",
+    "region": "luoyang",
+    "region_name": {
+      "zh": "洛阳",
+      "en": "Luoyang"
+    },
+    "world_coord": {
+      "x": 2,
+      "y": 1
+    },
+    "has_port": true,
+    "is_hub": false,
+    "name": {
+      "zh": "洛阳·黄河孟津码头",
+      "en": "Luoyang · Yellow River Wharf"
+    },
+    "coord": {
+      "x": 3,
+      "y": 1
+    },
+    "exits": {
+      "west": "luoyang"
+    },
+    "can_rest": false,
+    "rest_cost": null,
+    "can_train": false,
+    "can_refill": true,
+    "desc": {
+      "zh": "洛阳城东通往黄河的官渡码头，江风猎猎，漕船与客舟往来不绝。脚夫扛包上下跳板，乘船可顺流东下或转赴江南。",
+      "en": "The bustling river wharf east of Luoyang connecting to the Yellow River, crowded with grain barges, passenger ferries, and porters hauling cargo along wooden gangplanks."
+    },
+    "env_hints": {
+      "zh": [
+        "黄河渡船",
+        "木板栈桥",
+        "货运栈房"
+      ],
+      "en": [
+        "river ferries",
+        "wooden gangplanks",
+        "cargo warehouse"
+      ]
+    }
+  },
+  {
+    "id": "luoyang_yang_temple",
+    "region": "luoyang",
+    "region_name": {
+      "zh": "洛阳",
+      "en": "Luoyang"
+    },
+    "world_coord": {
+      "x": 2,
+      "y": 1
+    },
+    "has_port": false,
+    "is_hub": false,
+    "name": {
+      "zh": "洛阳·城外杨将军庙",
+      "en": "Luoyang · General Yang's Temple"
+    },
+    "coord": {
+      "x": 0,
+      "y": 1
+    },
+    "exits": {
+      "east": "luoyang_street"
+    },
+    "can_rest": false,
+    "rest_cost": null,
+    "can_train": true,
+    "can_refill": false,
+    "desc": {
+      "zh": "洛阳城外荒坡上的一座残破古庙，斑驳的将军神像手持断矛，庙前古柏森然。夜深时常有江湖亡命之徒或隐秘人物在此暗中聚会。",
+      "en": "A weathered old temple on a barren slope outside Luoyang, its peeling statue of General Yang gripping a broken spear beneath dark cypresses—a frequent nocturnal rendezvous for Jianghu outlaws."
+    },
+    "env_hints": {
+      "zh": [
+        "断矛神像",
+        "森然古柏",
+        "残垣香炉"
+      ],
+      "en": [
+        "broken-spear idol",
+        "ancient cypresses",
+        "cracked incense burner"
+      ]
     }
   },
   {
@@ -523,12 +1258,14 @@
       "en": "Hengyang · Returning Geese Pavilion"
     },
     "coord": {
-      "x": 3,
-      "y": 3
+      "x": 1,
+      "y": 1
     },
     "exits": {
       "north": "liu_manor",
-      "east": "hengyang_dojo"
+      "east": "hengyang_dojo",
+      "west": "hengyang_street",
+      "south": "hengyang_wharf"
     },
     "can_rest": true,
     "rest_cost": 4,
@@ -586,11 +1323,12 @@
       "en": "Hengyang · Liu Manor Hall"
     },
     "coord": {
-      "x": 3,
-      "y": 2
+      "x": 1,
+      "y": 0
     },
     "exits": {
-      "south": "hengyang"
+      "south": "hengyang",
+      "east": "hengyang_valley"
     },
     "can_rest": false,
     "rest_cost": null,
@@ -631,6 +1369,278 @@
     }
   },
   {
+    "id": "hengyang_dojo",
+    "region": "hengyang",
+    "region_name": {
+      "zh": "衡阳",
+      "en": "Hengyang"
+    },
+    "world_coord": {
+      "x": 3,
+      "y": 3
+    },
+    "has_port": false,
+    "is_hub": false,
+    "name": {
+      "zh": "衡阳·湘南忠义武馆",
+      "en": "Hengyang · Xiangnan Zhongyi Martial Hall"
+    },
+    "coord": {
+      "x": 2,
+      "y": 1
+    },
+    "exits": {
+      "west": "hengyang"
+    },
+    "can_rest": true,
+    "rest_cost": 0,
+    "can_train": true,
+    "can_refill": false,
+    "desc": {
+      "zh": "衡阳城东的湘南忠义武馆，石坪宽阔，木剑竹刀整齐陈列，周教头常在此指点往来武人根基功夫。",
+      "en": "Xiangnan Zhongyi Martial Hall in eastern Hengyang, featuring a wide stone yard where Instructor Zhou teaches foundational arts."
+    },
+    "env_hints": {
+      "zh": [
+        "演武石坪",
+        "木剑架",
+        "忠义匾额"
+      ],
+      "en": [
+        "stone courtyard",
+        "wooden sword rack",
+        "loyalty plaque"
+      ]
+    }
+  },
+  {
+    "id": "hengyang_street",
+    "region": "hengyang",
+    "region_name": {
+      "zh": "衡阳",
+      "en": "Hengyang"
+    },
+    "world_coord": {
+      "x": 3,
+      "y": 3
+    },
+    "has_port": false,
+    "is_hub": false,
+    "name": {
+      "zh": "衡阳城·潇湘正街",
+      "en": "Hengyang · Xiaoxiang Main Street"
+    },
+    "coord": {
+      "x": 0,
+      "y": 1
+    },
+    "exits": {
+      "east": "hengyang",
+      "north": "hengyang_inn",
+      "south": "hengyang_pharmacy"
+    },
+    "can_rest": false,
+    "rest_cost": null,
+    "can_train": false,
+    "can_refill": false,
+    "desc": {
+      "zh": "衡阳城中南北贯通的繁华长街，茶楼酒肆比肩而立，街上常可见背负长剑的衡山派弟子与来自湘江沿岸的商旅。",
+      "en": "Hengyang's lively main thoroughfare lined with teahouses and shops, frequented by sword-bearing Mount Heng disciples and merchants from along the Xiang River."
+    },
+    "env_hints": {
+      "zh": [
+        "湘南石街",
+        "茶肆酒旗",
+        "往来剑客"
+      ],
+      "en": [
+        "southern stone street",
+        "tavern pennants",
+        "passing swordsmen"
+      ]
+    }
+  },
+  {
+    "id": "hengyang_inn",
+    "region": "hengyang",
+    "region_name": {
+      "zh": "衡阳",
+      "en": "Hengyang"
+    },
+    "world_coord": {
+      "x": 3,
+      "y": 3
+    },
+    "has_port": false,
+    "is_hub": false,
+    "name": {
+      "zh": "衡阳城·南岳客栈",
+      "en": "Hengyang · Nanyue Inn"
+    },
+    "coord": {
+      "x": 0,
+      "y": 0
+    },
+    "exits": {
+      "south": "hengyang_street"
+    },
+    "can_rest": true,
+    "rest_cost": 3,
+    "can_train": true,
+    "can_refill": true,
+    "desc": {
+      "zh": "潇湘街北端的宽敞客栈，竹楼雅致，后院清静。赴衡阳观礼或朝拜南岳的香客与武林中人多在此投宿。",
+      "en": "A spacious, airy inn at the north end of Xiaoxiang Street with a quiet rear courtyard, housing pilgrims and martial artists visiting Hengyang."
+    },
+    "env_hints": {
+      "zh": [
+        "竹制雅间",
+        "茶水铜壶",
+        "清静后院"
+      ],
+      "en": [
+        "bamboo guest rooms",
+        "copper tea kettle",
+        "quiet back courtyard"
+      ]
+    }
+  },
+  {
+    "id": "hengyang_pharmacy",
+    "region": "hengyang",
+    "region_name": {
+      "zh": "衡阳",
+      "en": "Hengyang"
+    },
+    "world_coord": {
+      "x": 3,
+      "y": 3
+    },
+    "has_port": false,
+    "is_hub": false,
+    "name": {
+      "zh": "衡阳城·济民药堂",
+      "en": "Hengyang · Jimin Apothecary"
+    },
+    "coord": {
+      "x": 0,
+      "y": 2
+    },
+    "exits": {
+      "north": "hengyang_street"
+    },
+    "can_rest": false,
+    "rest_cost": null,
+    "can_train": false,
+    "can_refill": false,
+    "desc": {
+      "zh": "衡阳城老字号药堂，专采衡山七十二峰野生草药，门前晾晒着成排药材，掌柜精通外伤接骨与解毒汤剂。",
+      "en": "A well-known apothecary gathering wild herbs from the seventy-two peaks of Mount Heng, specializing in trauma salves and detoxifying brews."
+    },
+    "env_hints": {
+      "zh": [
+        "衡山草药",
+        "药碾石臼",
+        "青瓷药罐"
+      ],
+      "en": [
+        "Mount Heng herbs",
+        "herb grinder",
+        "celadon medicine jars"
+      ]
+    }
+  },
+  {
+    "id": "hengyang_wharf",
+    "region": "hengyang",
+    "region_name": {
+      "zh": "衡阳",
+      "en": "Hengyang"
+    },
+    "world_coord": {
+      "x": 3,
+      "y": 3
+    },
+    "has_port": true,
+    "is_hub": false,
+    "name": {
+      "zh": "衡阳·湘江渡口",
+      "en": "Hengyang · Xiang River Wharf"
+    },
+    "coord": {
+      "x": 1,
+      "y": 2
+    },
+    "exits": {
+      "north": "hengyang"
+    },
+    "can_rest": false,
+    "rest_cost": null,
+    "can_train": false,
+    "can_refill": true,
+    "desc": {
+      "zh": "回雁楼南侧的湘江古渡，江水碧绿如带，渡船与商船排满岸边。登舟顺流北上可直抵洞庭君山，东去则通江南水路。",
+      "en": "The ancient Xiang River ferry landing south of Returning Geese Pavilion. Emerald waters carry ferries north toward Dongting Lake and east into Jiangnan."
+    },
+    "env_hints": {
+      "zh": [
+        "湘江碧水",
+        "渡口木栈",
+        "篷船渔火"
+      ],
+      "en": [
+        "emerald Xiang waters",
+        "wooden pier",
+        "canopied riverboats"
+      ]
+    }
+  },
+  {
+    "id": "hengyang_valley",
+    "region": "hengyang",
+    "region_name": {
+      "zh": "衡阳",
+      "en": "Hengyang"
+    },
+    "world_coord": {
+      "x": 3,
+      "y": 3
+    },
+    "has_port": false,
+    "is_hub": false,
+    "name": {
+      "zh": "衡山·荒谷绝响坪",
+      "en": "Mount Heng · Secluded Echo Valley"
+    },
+    "coord": {
+      "x": 2,
+      "y": 0
+    },
+    "exits": {
+      "west": "liu_manor"
+    },
+    "can_rest": false,
+    "rest_cost": null,
+    "can_train": true,
+    "can_refill": true,
+    "desc": {
+      "zh": "衡阳城外群峰环抱的一处幽深荒谷，怪石嶙峋、松涛阵阵。原著中刘正风与曲洋身负重伤逃至此地，合奏一曲《笑傲江湖》后含笑而逝。",
+      "en": "A secluded mountain hollow ringed by crags and sighing pines outside Hengyang. In the novel, Liu Zhengfeng and Qu Yang fled here wounded and played 'Xiaoao Jianghu' one final time."
+    },
+    "env_hints": {
+      "zh": [
+        "嶙峋怪石",
+        "松涛山风",
+        "残琴断箫"
+      ],
+      "en": [
+        "jagged crags",
+        "sighing pines",
+        "echoes of zither and flute"
+      ]
+    }
+  },
+  {
     "id": "huashan",
     "region": "huashan",
     "region_name": {
@@ -649,10 +1659,13 @@
     },
     "coord": {
       "x": 1,
-      "y": 1
+      "y": 2
     },
     "exits": {
-      "north": "siguo_cliff"
+      "north": "siguo_cliff",
+      "west": "huashan_sword_court",
+      "east": "huashan_youju",
+      "south": "huashan_trail"
     },
     "can_rest": true,
     "rest_cost": 0,
@@ -694,20 +1707,39 @@
     },
     "coord": {
       "x": 1,
-      "y": 0
+      "y": 1
     },
     "exits": {
-      "south": "huashan"
+      "south": "huashan",
+      "north": "huashan_cave",
+      "east": "huashan_waterfall"
     },
     "can_rest": true,
     "rest_cost": 0,
     "can_train": true,
     "can_refill": false,
     "desc": {
-      "zh": "华山绝顶孤崖，风雪凛冽。山洞石壁刻满魔教长老破尽五岳剑法的招式图谱，崖畔隐居着华山剑宗宿老风清扬。",
-      "en": "A windswept cliff high on Mount Hua. Inside the cave, stone walls bear carvings that counter all Five Mountains sword styles, watched over by hermit Feng Qingyang."
+      "zh": "华山绝壁之上一处人迹罕至的孤崖，寒风凛冽，四周尽是光秃秃的峭壁与几株迎风孤松，向为华山派罚弟子面壁思过之处。",
+      "en": "A lonely, windswept cliff high on Mount Hua ringed by bare rock walls and solitary pines, used by the Mount Hua Sect for solitary reflection."
     },
     "env_hints": {
+      "zh": [
+        "孤崖寒风",
+        "光秃石壁",
+        "枯松野草"
+      ],
+      "en": [
+        "biting cliff wind",
+        "bare rock wall",
+        "gnarled cliff pines"
+      ]
+    },
+    "unlocked_flag": "siguo_cave_found",
+    "unlocked_desc": {
+      "zh": "华山绝壁之上的孤崖，后方石壁裂缝已被拨开，露出一座幽深秘洞。崖畔寒风呼啸，一位白须飘然的隐世剑客负手而立。",
+      "en": "The lonely cliff of Mount Hua. The crevice in the rear rock wall now stands open to a hidden cavern, and a white-bearded hermit swordsman stands calmly in the wind."
+    },
+    "unlocked_env_hints": {
       "zh": [
         "石壁剑招",
         "孤崖寒风",
@@ -721,47 +1753,275 @@
     }
   },
   {
-    "id": "luoyang",
-    "region": "luoyang",
+    "id": "huashan_cave",
+    "region": "huashan",
     "region_name": {
-      "zh": "洛阳",
-      "en": "Luoyang"
+      "zh": "华山",
+      "en": "Mount Hua"
     },
     "world_coord": {
-      "x": 2,
+      "x": 1,
       "y": 1
     },
-    "has_port": true,
-    "is_hub": true,
+    "has_port": false,
+    "is_hub": false,
     "name": {
-      "zh": "洛阳·绿竹巷",
-      "en": "Luoyang · Green Bamboo Lane"
+      "zh": "华山·思过崖秘洞",
+      "en": "Mount Hua · Repentance Cliff Secret Cave"
+    },
+    "coord": {
+      "x": 1,
+      "y": 0
+    },
+    "exits": {
+      "south": "siguo_cliff"
+    },
+    "can_rest": true,
+    "rest_cost": 0,
+    "can_train": true,
+    "can_refill": false,
+    "desc": {
+      "zh": "思过崖石壁之后隐秘幽深的山洞，洞壁上纵横交错刻满了五岳各派失传剑招与魔教十长老破解之法，地上散落着数具百年枯骨。",
+      "en": "A deep hidden cavern behind Repentance Cliff whose stone walls are covered in carved sword forms of all Five Mountains sects and the counter-moves left by the ten Demon Cult elders."
+    },
+    "env_hints": {
+      "zh": [
+        "石壁剑刻",
+        "百年枯骨",
+        "幽暗火折"
+      ],
+      "en": [
+        "carved sword diagrams",
+        "centuries-old skeletons",
+        "flickering flintlight"
+      ]
+    },
+    "requires_flag": "siguo_cave_found",
+    "hidden_until_unlocked": true
+  },
+  {
+    "id": "huashan_waterfall",
+    "region": "huashan",
+    "region_name": {
+      "zh": "华山",
+      "en": "Mount Hua"
+    },
+    "world_coord": {
+      "x": 1,
+      "y": 1
+    },
+    "has_port": false,
+    "is_hub": false,
+    "name": {
+      "zh": "华山·玉女峰瀑布",
+      "en": "Mount Hua · Jade Maiden Waterfall"
     },
     "coord": {
       "x": 2,
       "y": 1
     },
     "exits": {
-      "south": "luoyang_dojo"
+      "west": "siguo_cliff"
+    },
+    "can_rest": true,
+    "rest_cost": 0,
+    "can_train": true,
+    "can_refill": true,
+    "desc": {
+      "zh": "玉女峰东侧飞流直下的山涧瀑布，水雾蒙蒙、清冽甘甜。令狐冲与岳灵珊年少时常在此处溪畔切磋，共创「冲灵剑法」。",
+      "en": "A sparkling cascade plunging down the eastern slope of Jade Maiden Peak. Mist cools the mossy stones where young Linghu Chong and Yue Lingshan once sparred and invented their playful sword routine."
+    },
+    "env_hints": {
+      "zh": [
+        "飞瀑深潭",
+        "青苔溪石",
+        "山涧清泉"
+      ],
+      "en": [
+        "cascading waterfall",
+        "mossy stream rocks",
+        "clear mountain spring"
+      ]
+    }
+  },
+  {
+    "id": "huashan_sword_court",
+    "region": "huashan",
+    "region_name": {
+      "zh": "华山",
+      "en": "Mount Hua"
+    },
+    "world_coord": {
+      "x": 1,
+      "y": 1
+    },
+    "has_port": false,
+    "is_hub": false,
+    "name": {
+      "zh": "华山·演武剑坪",
+      "en": "Mount Hua · Sword Training Terrace"
+    },
+    "coord": {
+      "x": 0,
+      "y": 2
+    },
+    "exits": {
+      "east": "huashan"
+    },
+    "can_rest": false,
+    "rest_cost": null,
+    "can_train": true,
+    "can_refill": false,
+    "desc": {
+      "zh": "正气堂西侧临崖而建的宽阔石坪，四周青松环绕，木剑架整齐排列。每日清晨华山弟子皆在此修习华山剑法与紫霞心法。",
+      "en": "A broad stone terrace perched beside the cliff west of Upright Qi Hall, bordered by pines and practice sword racks where Mount Hua disciples drill every dawn."
+    },
+    "env_hints": {
+      "zh": [
+        "青松崖壁",
+        "练剑木架",
+        "演武石坪"
+      ],
+      "en": [
+        "cliffside pines",
+        "wooden sword racks",
+        "flagstone training court"
+      ]
+    }
+  },
+  {
+    "id": "huashan_youju",
+    "region": "huashan",
+    "region_name": {
+      "zh": "华山",
+      "en": "Mount Hua"
+    },
+    "world_coord": {
+      "x": 1,
+      "y": 1
+    },
+    "has_port": false,
+    "is_hub": false,
+    "name": {
+      "zh": "华山·有所不为轩",
+      "en": "Mount Hua · Restraint Pavilion"
+    },
+    "coord": {
+      "x": 2,
+      "y": 2
+    },
+    "exits": {
+      "west": "huashan"
+    },
+    "can_rest": true,
+    "rest_cost": 0,
+    "can_train": true,
+    "can_refill": true,
+    "desc": {
+      "zh": "岳不群与宁中则夫妇的雅致居所，书架上陈列着历代经史与剑谱抄本，窗明几净，茶香淡雅，透着一股名门正派的端方气度。",
+      "en": "The refined study and quarters of Yue Buqun and Ning Zhongze, lined with classical texts and sword treatises, exuding the austere dignity of an orthodox master."
+    },
+    "env_hints": {
+      "zh": [
+        "经史书架",
+        "君子墨宝",
+        "素雅茶案"
+      ],
+      "en": [
+        "classical bookshelves",
+        "calligraphy scrolls",
+        "simple tea table"
+      ]
+    }
+  },
+  {
+    "id": "huashan_trail",
+    "region": "huashan",
+    "region_name": {
+      "zh": "华山",
+      "en": "Mount Hua"
+    },
+    "world_coord": {
+      "x": 1,
+      "y": 1
+    },
+    "has_port": false,
+    "is_hub": false,
+    "name": {
+      "zh": "华山·千尺幢山道",
+      "en": "Mount Hua · Thousand-Foot Gorge Steps"
+    },
+    "coord": {
+      "x": 1,
+      "y": 3
+    },
+    "exits": {
+      "north": "huashan",
+      "south": "huashan_inn"
+    },
+    "can_rest": false,
+    "rest_cost": null,
+    "can_train": false,
+    "can_refill": false,
+    "desc": {
+      "zh": "陡峭如壁的华山登峰石阶，铁链悬于绝壁两侧，俯瞰云海翻涌，历来有「自古华山一条路」之险。",
+      "en": "Sheer stone steps carved into the cliffside with iron chains bolted to the rock, overlooking churning clouds along Mount Hua's famously perilous ascent."
+    },
+    "env_hints": {
+      "zh": [
+        "绝壁铁链",
+        "云海栈阶",
+        "苍劲崖松"
+      ],
+      "en": [
+        "cliffside iron chains",
+        "cloud-veiled steps",
+        "gnarled cliff pines"
+      ]
+    }
+  },
+  {
+    "id": "huashan_inn",
+    "region": "huashan",
+    "region_name": {
+      "zh": "华山",
+      "en": "Mount Hua"
+    },
+    "world_coord": {
+      "x": 1,
+      "y": 1
+    },
+    "has_port": false,
+    "is_hub": false,
+    "name": {
+      "zh": "华阴镇·华山脚客栈",
+      "en": "Huayin Town · Foothill Inn"
+    },
+    "coord": {
+      "x": 1,
+      "y": 4
+    },
+    "exits": {
+      "north": "huashan_trail"
     },
     "can_rest": true,
     "rest_cost": 3,
     "can_train": true,
     "can_refill": true,
     "desc": {
-      "zh": "洛阳城东僻静竹巷，临近黄河漕运渡口。竹舍内琴声清越，日月神教圣姑任盈盈隐居于此，以《清心普善咒》抚平江湖戾气。",
-      "en": "A tranquil bamboo lane in eastern Luoyang near the Yellow River wharf. Inside the bamboo hut, Sun Moon Saintess Ren Yingying plays calming melodies."
+      "zh": "华山脚下华阴集镇的迎客栈房，专供登山香客与来访华山的江湖客歇息补给，院中拴着几匹健马，炉火终日不熄。",
+      "en": "A welcoming inn in Huayin Town at the foot of Mount Hua, offering hot food, fresh water, and lodging for pilgrims and visiting martial artists."
     },
     "env_hints": {
       "zh": [
-        "翠竹小舍",
-        "七弦古琴",
-        "黄河渡口"
+        "山脚马厩",
+        "热汤炉灶",
+        "粗布客床"
       ],
       "en": [
-        "bamboo cottage",
-        "seven-string guqin",
-        "Yellow River wharf"
+        "foothill stables",
+        "steaming hearth",
+        "simple guest beds"
       ]
     }
   },
@@ -783,10 +2043,15 @@
       "en": "Mount Shaoshi · Shaolin Temple"
     },
     "coord": {
-      "x": 3,
+      "x": 1,
       "y": 1
     },
-    "exits": {},
+    "exits": {
+      "north": "shaolin_sutra",
+      "west": "shaolin_luohan",
+      "east": "shaolin_guest",
+      "south": "shaolin_gate"
+    },
     "can_rest": true,
     "rest_cost": 0,
     "can_train": true,
@@ -809,6 +2074,278 @@
     }
   },
   {
+    "id": "shaolin_sutra",
+    "region": "shaolin",
+    "region_name": {
+      "zh": "少室山",
+      "en": "Mount Shaoshi"
+    },
+    "world_coord": {
+      "x": 3,
+      "y": 1
+    },
+    "has_port": false,
+    "is_hub": false,
+    "name": {
+      "zh": "少林寺·藏经阁",
+      "en": "Shaolin · Sutra Pavilion"
+    },
+    "coord": {
+      "x": 1,
+      "y": 0
+    },
+    "exits": {
+      "south": "shaolin",
+      "east": "shaolin_damo"
+    },
+    "can_rest": false,
+    "rest_cost": null,
+    "can_train": true,
+    "can_refill": false,
+    "desc": {
+      "zh": "少林寺后院庄严肃穆的双层古阁，檀香袅袅，书架间珍藏着无数佛经与少林七十二绝技抄本，更隐有《易筋经》传承之秘。",
+      "en": "The solemn two-story pavilion behind Shaolin's main hall, scented with sandalwood and housing Buddhist sutras alongside manuscripts of the Seventy-Two Arts."
+    },
+    "env_hints": {
+      "zh": [
+        "檀木经架",
+        "古老佛卷",
+        "扫地僧影"
+      ],
+      "en": [
+        "sandalwood sutra shelves",
+        "ancient scrolls",
+        "quiet sweeping monk"
+      ]
+    }
+  },
+  {
+    "id": "shaolin_damo",
+    "region": "shaolin",
+    "region_name": {
+      "zh": "少室山",
+      "en": "Mount Shaoshi"
+    },
+    "world_coord": {
+      "x": 3,
+      "y": 1
+    },
+    "has_port": false,
+    "is_hub": false,
+    "name": {
+      "zh": "少林寺·达摩院",
+      "en": "Shaolin · Bodhidharma Hall"
+    },
+    "coord": {
+      "x": 2,
+      "y": 0
+    },
+    "exits": {
+      "west": "shaolin_sutra"
+    },
+    "can_rest": true,
+    "rest_cost": 0,
+    "can_train": true,
+    "can_refill": false,
+    "desc": {
+      "zh": "少林高僧闭关参禅与钻研绝学之重地，石室清幽，蒲团整齐，壁上绘有达摩一苇渡江古图。",
+      "en": "The inner sanctum where senior Shaolin masters meditate and refine supreme martial arts, furnished with woven cushions beneath a mural of Bodhidharma crossing the Yangtze."
+    },
+    "env_hints": {
+      "zh": [
+        "参禅蒲团",
+        "达摩壁画",
+        "青石禅室"
+      ],
+      "en": [
+        "meditation cushions",
+        "Bodhidharma mural",
+        "quiet stone hall"
+      ]
+    }
+  },
+  {
+    "id": "shaolin_luohan",
+    "region": "shaolin",
+    "region_name": {
+      "zh": "少室山",
+      "en": "Mount Shaoshi"
+    },
+    "world_coord": {
+      "x": 3,
+      "y": 1
+    },
+    "has_port": false,
+    "is_hub": false,
+    "name": {
+      "zh": "少林寺·罗汉堂演武坪",
+      "en": "Shaolin · Arhat Hall Courtyard"
+    },
+    "coord": {
+      "x": 0,
+      "y": 1
+    },
+    "exits": {
+      "east": "shaolin"
+    },
+    "can_rest": false,
+    "rest_cost": null,
+    "can_train": true,
+    "can_refill": false,
+    "desc": {
+      "zh": "青砖铺地的宽广练武场，木人桩、石锁与齐眉棍架排列有序。众武僧晨昏在此演练罗汉拳与少林棍法，喝声震谷。",
+      "en": "A wide brick-paved training yard lined with wooden dummies, stone weights, and staff racks where warrior monks drill Arhat Fist and Shaolin Staff from dawn to dusk."
+    },
+    "env_hints": {
+      "zh": [
+        "十八木人",
+        "沉重石锁",
+        "齐眉棍架"
+      ],
+      "en": [
+        "wooden dummies",
+        "heavy stone locks",
+        "staff racks"
+      ]
+    }
+  },
+  {
+    "id": "shaolin_guest",
+    "region": "shaolin",
+    "region_name": {
+      "zh": "少室山",
+      "en": "Mount Shaoshi"
+    },
+    "world_coord": {
+      "x": 3,
+      "y": 1
+    },
+    "has_port": false,
+    "is_hub": false,
+    "name": {
+      "zh": "少林寺·知客禅房",
+      "en": "Shaolin · Guest Quarters"
+    },
+    "coord": {
+      "x": 2,
+      "y": 1
+    },
+    "exits": {
+      "west": "shaolin"
+    },
+    "can_rest": true,
+    "rest_cost": 0,
+    "can_train": true,
+    "can_refill": true,
+    "desc": {
+      "zh": "少林东厢清净素雅的客舍禅房，备有斋饭与清茶，供远道而来的江湖宾客挂单歇息。原著中任盈盈曾被安置于寺内禅院。",
+      "en": "Quiet, austere guest quarters in Shaolin's east wing offering vegetarian fare and clear tea to visiting guests. In the novel, Ren Yingying was once held within Shaolin's inner courtyard."
+    },
+    "env_hints": {
+      "zh": [
+        "素斋茶案",
+        "清幽禅榻",
+        "后院竹篱"
+      ],
+      "en": [
+        "vegetarian tea table",
+        "simple monk's cot",
+        "bamboo courtyard fence"
+      ]
+    }
+  },
+  {
+    "id": "shaolin_gate",
+    "region": "shaolin",
+    "region_name": {
+      "zh": "少室山",
+      "en": "Mount Shaoshi"
+    },
+    "world_coord": {
+      "x": 3,
+      "y": 1
+    },
+    "has_port": false,
+    "is_hub": false,
+    "name": {
+      "zh": "少室山·少林山门",
+      "en": "Mount Shaoshi · Shaolin Mountain Gate"
+    },
+    "coord": {
+      "x": 1,
+      "y": 2
+    },
+    "exits": {
+      "north": "shaolin",
+      "south": "shaolin_town"
+    },
+    "can_rest": false,
+    "rest_cost": null,
+    "can_train": false,
+    "can_refill": false,
+    "desc": {
+      "zh": "高耸古朴的少林山门牌坊，门前石阶宽阔，苍松翠柏掩映红墙。原著中任我行率众上山，正是在此与方证、左冷禅、冲虚三战定胜负。",
+      "en": "The towering mountain gate of Shaolin framed by red walls and ancient cypresses, where Ren Woxing and the orthodox masters famously fought their three-bout duel."
+    },
+    "env_hints": {
+      "zh": [
+        "少林匾额",
+        "山门石阶",
+        "苍松古柏"
+      ],
+      "en": [
+        "Shaolin gate plaque",
+        "broad stone steps",
+        "ancient cypresses"
+      ]
+    }
+  },
+  {
+    "id": "shaolin_town",
+    "region": "shaolin",
+    "region_name": {
+      "zh": "少室山",
+      "en": "Mount Shaoshi"
+    },
+    "world_coord": {
+      "x": 3,
+      "y": 1
+    },
+    "has_port": false,
+    "is_hub": false,
+    "name": {
+      "zh": "少室山下·登封集镇",
+      "en": "Mount Shaoshi · Dengfeng Market Town"
+    },
+    "coord": {
+      "x": 1,
+      "y": 3
+    },
+    "exits": {
+      "north": "shaolin_gate"
+    },
+    "can_rest": true,
+    "rest_cost": 3,
+    "can_train": false,
+    "can_refill": true,
+    "desc": {
+      "zh": "少室山脚下的登封市集，客栈、茶肆与铁匠铺一应俱全。每逢少林大事，各路正邪江湖人物皆汇集于此打探风声。",
+      "en": "Dengfeng market town at the foot of Mount Shaoshi, equipped with inns, teahouses, and smithies where both orthodox and unorthodox Jianghu travelers gather for news."
+    },
+    "env_hints": {
+      "zh": [
+        "山脚客栈",
+        "茶肆酒帘",
+        "商旅市集"
+      ],
+      "en": [
+        "foothill inn",
+        "teahouse pennant",
+        "travelers' market"
+      ]
+    }
+  },
+  {
     "id": "songshan",
     "region": "songshan",
     "region_name": {
@@ -826,10 +2363,15 @@
       "en": "Mount Song · Fengchan Platform"
     },
     "coord": {
-      "x": 3,
-      "y": 2
+      "x": 1,
+      "y": 1
     },
-    "exits": {},
+    "exits": {
+      "north": "songshan_junji",
+      "west": "songshan_cliff",
+      "east": "songshan_hall",
+      "south": "songshan_path"
+    },
     "can_rest": true,
     "rest_cost": 0,
     "can_train": true,
@@ -846,6 +2388,232 @@
       "en": [
         "Fengchan stone stage",
         "Five Mountains banner"
+      ]
+    }
+  },
+  {
+    "id": "songshan_junji",
+    "region": "songshan",
+    "region_name": {
+      "zh": "嵩山",
+      "en": "Mount Song"
+    },
+    "world_coord": {
+      "x": 3,
+      "y": 2
+    },
+    "has_port": false,
+    "is_hub": false,
+    "name": {
+      "zh": "嵩山·峻极禅院",
+      "en": "Mount Song · Junji Monastery"
+    },
+    "coord": {
+      "x": 1,
+      "y": 0
+    },
+    "exits": {
+      "south": "songshan"
+    },
+    "can_rest": true,
+    "rest_cost": 0,
+    "can_train": true,
+    "can_refill": true,
+    "desc": {
+      "zh": "嵩山太室山顶的宏伟禅院，实为左冷禅执掌嵩山派的总坛正殿。殿内寒气森森，高悬「五岳盟主」巨匾。",
+      "en": "The grand monastery atop Mount Song serving as Zuo Lengchan's main headquarters, chillingly austere beneath a massive 'Five Mountains Alliance Chief' plaque."
+    },
+    "env_hints": {
+      "zh": [
+        "盟主巨匾",
+        "寒冰铁座",
+        "森严守卫"
+      ],
+      "en": [
+        "Alliance Chief plaque",
+        "cold iron throne",
+        "stern guards"
+      ]
+    }
+  },
+  {
+    "id": "songshan_cliff",
+    "region": "songshan",
+    "region_name": {
+      "zh": "嵩山",
+      "en": "Mount Song"
+    },
+    "world_coord": {
+      "x": 3,
+      "y": 2
+    },
+    "has_port": false,
+    "is_hub": false,
+    "name": {
+      "zh": "嵩山·胜观峰剑坪",
+      "en": "Mount Song · Shengguan Sword Terrace"
+    },
+    "coord": {
+      "x": 0,
+      "y": 1
+    },
+    "exits": {
+      "east": "songshan"
+    },
+    "can_rest": false,
+    "rest_cost": null,
+    "can_train": true,
+    "can_refill": false,
+    "desc": {
+      "zh": "胜观峰旁地势险峻的练武石坪，嵩山派弟子每日在此演练大嵩阳神掌与嵩山快剑，劲风卷落松针。",
+      "en": "A windswept stone training terrace beside Shengguan Peak where Songshan disciples drill Great Songyang Palm and Songshan Swordplay."
+    },
+    "env_hints": {
+      "zh": [
+        "演武石坪",
+        "断崖劲松",
+        "兵器铁架"
+      ],
+      "en": [
+        "flagstone terrace",
+        "cliffside pines",
+        "iron weapon racks"
+      ]
+    }
+  },
+  {
+    "id": "songshan_hall",
+    "region": "songshan",
+    "region_name": {
+      "zh": "嵩山",
+      "en": "Mount Song"
+    },
+    "world_coord": {
+      "x": 3,
+      "y": 2
+    },
+    "has_port": false,
+    "is_hub": false,
+    "name": {
+      "zh": "嵩山·太保议事厅",
+      "en": "Mount Song · Enforcers' Council Hall"
+    },
+    "coord": {
+      "x": 2,
+      "y": 1
+    },
+    "exits": {
+      "west": "songshan"
+    },
+    "can_rest": true,
+    "rest_cost": 0,
+    "can_train": false,
+    "can_refill": false,
+    "desc": {
+      "zh": "嵩山十三太保密议五岳并派与江湖机密之偏殿，案上摊着五岳各派舆图与密信，气氛肃杀。",
+      "en": "The side council hall where the Thirteen Enforcers of Songshan plot the Five Mountains merger over maps and coded dispatches."
+    },
+    "env_hints": {
+      "zh": [
+        "五岳舆图",
+        "密信烛台",
+        "太师交椅"
+      ],
+      "en": [
+        "Five Mountains map",
+        "wax-sealed letters",
+        "council chairs"
+      ]
+    }
+  },
+  {
+    "id": "songshan_path",
+    "region": "songshan",
+    "region_name": {
+      "zh": "嵩山",
+      "en": "Mount Song"
+    },
+    "world_coord": {
+      "x": 3,
+      "y": 2
+    },
+    "has_port": false,
+    "is_hub": false,
+    "name": {
+      "zh": "嵩山·中岳石道",
+      "en": "Mount Song · Central Peak Stone Road"
+    },
+    "coord": {
+      "x": 1,
+      "y": 2
+    },
+    "exits": {
+      "north": "songshan",
+      "south": "songshan_inn"
+    },
+    "can_rest": false,
+    "rest_cost": null,
+    "can_train": false,
+    "can_refill": false,
+    "desc": {
+      "zh": "蜿蜒上山的宽阔青石古道，沿途立着历代封禅石碑，嵩山派巡山弟子佩剑往来盘查。",
+      "en": "A broad ancient stone ascent lined with imperial fengshan steles and patrolled by sword-bearing Songshan sentries."
+    },
+    "env_hints": {
+      "zh": [
+        "封禅古碑",
+        "盘山石阶",
+        "巡山哨岗"
+      ],
+      "en": [
+        "ancient steles",
+        "winding stone steps",
+        "patrol checkpoint"
+      ]
+    }
+  },
+  {
+    "id": "songshan_inn",
+    "region": "songshan",
+    "region_name": {
+      "zh": "嵩山",
+      "en": "Mount Song"
+    },
+    "world_coord": {
+      "x": 3,
+      "y": 2
+    },
+    "has_port": false,
+    "is_hub": false,
+    "name": {
+      "zh": "嵩山脚·中岳驿栈",
+      "en": "Mount Song · Foothill Post Inn"
+    },
+    "coord": {
+      "x": 1,
+      "y": 3
+    },
+    "exits": {
+      "north": "songshan_path"
+    },
+    "can_rest": true,
+    "rest_cost": 3,
+    "can_train": true,
+    "can_refill": true,
+    "desc": {
+      "zh": "嵩山脚下的大驿栈，每逢五岳大会便人满为患。大堂茶水热饭充足，马厩里拴满各派宾客的坐骑。",
+      "en": "A bustling post inn at the foot of Mount Song packed whenever the Five Mountains convene, offering hot meals, lodging, and stables."
+    },
+    "env_hints": {
+      "zh": [
+        "驿栈大堂",
+        "宾客马厩",
+        "热茶水缸"
+      ],
+      "en": [
+        "inn common room",
+        "guest stables",
+        "hot tea urn"
       ]
     }
   },
@@ -867,10 +2635,15 @@
       "en": "Hangzhou · West Lake Plum Manor"
     },
     "coord": {
-      "x": 5,
-      "y": 3
+      "x": 1,
+      "y": 1
     },
-    "exits": {},
+    "exits": {
+      "north": "meizhuang_dungeon",
+      "west": "meizhuang_garden",
+      "east": "meizhuang_gate",
+      "south": "hangzhou_wharf"
+    },
     "can_rest": true,
     "rest_cost": 4,
     "can_train": true,
@@ -893,6 +2666,324 @@
     }
   },
   {
+    "id": "meizhuang_dungeon",
+    "region": "meizhuang",
+    "region_name": {
+      "zh": "杭州西湖",
+      "en": "West Lake, Hangzhou"
+    },
+    "world_coord": {
+      "x": 5,
+      "y": 3
+    },
+    "has_port": false,
+    "is_hub": false,
+    "name": {
+      "zh": "梅庄·西湖底黑牢",
+      "en": "Plum Manor · West Lake Dungeon"
+    },
+    "coord": {
+      "x": 1,
+      "y": 0
+    },
+    "exits": {
+      "south": "meizhuang"
+    },
+    "can_rest": false,
+    "rest_cost": null,
+    "can_train": true,
+    "can_refill": false,
+    "desc": {
+      "zh": "穿过梅庄密道与数道精铁闸门方能抵达的湖底地牢，四周寒湿幽暗，铁链沉重，当年任我行便被东方不败囚禁于此整整十二载。",
+      "en": "A damp, pitch-dark subterranean cell beneath West Lake reached past heavy iron gates. Here Ren Woxing was imprisoned in chains by Dongfang Bubai for twelve years."
+    },
+    "env_hints": {
+      "zh": [
+        "精铁牢门",
+        "沉重铁链",
+        "石壁吸星刻字"
+      ],
+      "en": [
+        "heavy iron bars",
+        "thick chains",
+        "carved Star-Absorbing notes"
+      ]
+    }
+  },
+  {
+    "id": "meizhuang_garden",
+    "region": "meizhuang",
+    "region_name": {
+      "zh": "杭州西湖",
+      "en": "West Lake, Hangzhou"
+    },
+    "world_coord": {
+      "x": 5,
+      "y": 3
+    },
+    "has_port": false,
+    "is_hub": false,
+    "name": {
+      "zh": "梅庄·孤山梅林琴亭",
+      "en": "Plum Manor · Lone Hill Plum Grove"
+    },
+    "coord": {
+      "x": 0,
+      "y": 1
+    },
+    "exits": {
+      "east": "meizhuang"
+    },
+    "can_rest": true,
+    "rest_cost": 0,
+    "can_train": true,
+    "can_refill": true,
+    "desc": {
+      "zh": "孤山背阴处一片疏影横斜的百亩梅林，林间掩映着几座雅致亭轩，石桌上摆着七弦琴、棋盘与砚台，正是江南四友隐居雅集之地。",
+      "en": "A fragrant grove of plum trees on Lone Hill sheltering elegant pavilions equipped with a seven-string guqin, go board, and inkstones—the retreat of the Four Friends of Jiangnan."
+    },
+    "env_hints": {
+      "zh": [
+        "孤山寒梅",
+        "石桌棋局",
+        "湖畔琴亭"
+      ],
+      "en": [
+        "winter plum blossoms",
+        "stone go table",
+        "lakeside guqin pavilion"
+      ]
+    }
+  },
+  {
+    "id": "meizhuang_gate",
+    "region": "meizhuang",
+    "region_name": {
+      "zh": "杭州西湖",
+      "en": "West Lake, Hangzhou"
+    },
+    "world_coord": {
+      "x": 5,
+      "y": 3
+    },
+    "has_port": false,
+    "is_hub": false,
+    "name": {
+      "zh": "梅庄·朱红大门",
+      "en": "Plum Manor · Vermilion Gate"
+    },
+    "coord": {
+      "x": 2,
+      "y": 1
+    },
+    "exits": {
+      "west": "meizhuang"
+    },
+    "can_rest": false,
+    "rest_cost": null,
+    "can_train": false,
+    "can_refill": false,
+    "desc": {
+      "zh": "梅庄高墙外的朱漆大门，门上钉着碗口大的铜钉，门匾题着「梅庄」二字，素日紧闭谢客，由护院丁坚与施令威严密把守。",
+      "en": "The tall vermilion gate of Plum Manor studded with brass bosses, normally shut tight to outsiders under the watchful eyes of Ding Jian and Shi Lingwei."
+    },
+    "env_hints": {
+      "zh": [
+        "铜钉朱门",
+        "梅庄石匾",
+        "青石甬道"
+      ],
+      "en": [
+        "brass-studded gate",
+        "Plum Manor plaque",
+        "flagstone approach"
+      ]
+    }
+  },
+  {
+    "id": "hangzhou_wharf",
+    "region": "meizhuang",
+    "region_name": {
+      "zh": "杭州西湖",
+      "en": "West Lake, Hangzhou"
+    },
+    "world_coord": {
+      "x": 5,
+      "y": 3
+    },
+    "has_port": true,
+    "is_hub": false,
+    "name": {
+      "zh": "杭州·西湖孤山码头",
+      "en": "Hangzhou · West Lake Wharf"
+    },
+    "coord": {
+      "x": 1,
+      "y": 2
+    },
+    "exits": {
+      "north": "meizhuang",
+      "east": "hangzhou_street"
+    },
+    "can_rest": false,
+    "rest_cost": null,
+    "can_train": false,
+    "can_refill": true,
+    "desc": {
+      "zh": "西湖孤山脚下的雅致石砌码头，画舫游船轻摇于烟波之上，远眺雷峰塔影与苏堤春柳。由此既可入杭州城，亦可乘船北上或南下。",
+      "en": "A graceful stone wharf at the foot of Lone Hill where painted boats bob on misty West Lake, linking Plum Manor with Hangzhou city and regional waterways."
+    },
+    "env_hints": {
+      "zh": [
+        "西湖画舫",
+        "垂柳石岸",
+        "烟波湖水"
+      ],
+      "en": [
+        "painted lake boats",
+        "willow-lined pier",
+        "misty lake water"
+      ]
+    }
+  },
+  {
+    "id": "hangzhou_street",
+    "region": "meizhuang",
+    "region_name": {
+      "zh": "杭州西湖",
+      "en": "West Lake, Hangzhou"
+    },
+    "world_coord": {
+      "x": 5,
+      "y": 3
+    },
+    "has_port": false,
+    "is_hub": false,
+    "name": {
+      "zh": "杭州城·清河坊大街",
+      "en": "Hangzhou · Qinghefang Avenue"
+    },
+    "coord": {
+      "x": 2,
+      "y": 2
+    },
+    "exits": {
+      "west": "hangzhou_wharf",
+      "east": "hangzhou_inn",
+      "south": "hangzhou_pharmacy"
+    },
+    "can_rest": false,
+    "rest_cost": null,
+    "can_train": false,
+    "can_refill": false,
+    "desc": {
+      "zh": "江南名都杭州最繁华的商业长街，丝绸店、扇庄、龙井茶行与评弹茶楼鳞次栉比，游人如织，一派富庶风流气象。",
+      "en": "Hangzhou's famed commercial street packed with silk emporiums, fan makers, Longjing tea shops, and bustling crowds."
+    },
+    "env_hints": {
+      "zh": [
+        "丝绸老店",
+        "龙井茶肆",
+        "江南石街"
+      ],
+      "en": [
+        "silk emporiums",
+        "Longjing tea shops",
+        "Jiangnan stone street"
+      ]
+    }
+  },
+  {
+    "id": "hangzhou_inn",
+    "region": "meizhuang",
+    "region_name": {
+      "zh": "杭州西湖",
+      "en": "West Lake, Hangzhou"
+    },
+    "world_coord": {
+      "x": 5,
+      "y": 3
+    },
+    "has_port": false,
+    "is_hub": false,
+    "name": {
+      "zh": "杭州城·西湖楼外客栈",
+      "en": "Hangzhou · Lakeside Pavilion Inn"
+    },
+    "coord": {
+      "x": 3,
+      "y": 2
+    },
+    "exits": {
+      "west": "hangzhou_street"
+    },
+    "can_rest": true,
+    "rest_cost": 4,
+    "can_train": true,
+    "can_refill": true,
+    "desc": {
+      "zh": "临近西湖的名楼客栈，楼上凭栏可赏湖光山色，厨下擅烹西湖醋鱼与东坡肉，乃是江南豪商与侠客最爱下榻之处。",
+      "en": "A renowned lakeside inn offering balcony views over West Lake, fragrant Jiangnan cuisine, and comfortable upstairs rooms."
+    },
+    "env_hints": {
+      "zh": [
+        "临湖画栏",
+        "江南佳肴",
+        "雅致客房"
+      ],
+      "en": [
+        "lakeside balcony",
+        "Jiangnan delicacies",
+        "refined guest rooms"
+      ]
+    }
+  },
+  {
+    "id": "hangzhou_pharmacy",
+    "region": "meizhuang",
+    "region_name": {
+      "zh": "杭州西湖",
+      "en": "West Lake, Hangzhou"
+    },
+    "world_coord": {
+      "x": 5,
+      "y": 3
+    },
+    "has_port": false,
+    "is_hub": false,
+    "name": {
+      "zh": "杭州城·江南国药堂",
+      "en": "Hangzhou · Jiangnan Apothecary"
+    },
+    "coord": {
+      "x": 2,
+      "y": 3
+    },
+    "exits": {
+      "north": "hangzhou_street"
+    },
+    "can_rest": false,
+    "rest_cost": null,
+    "can_train": false,
+    "can_refill": false,
+    "desc": {
+      "zh": "清河坊南侧的百年大药堂，雕梁画栋，药材道地，专营江南名贵成药与金创伤膏。",
+      "en": "A century-old apothecary south of Qinghefang renowned for fine Jiangnan herbs and restorative ointments."
+    },
+    "env_hints": {
+      "zh": [
+        "雕花药柜",
+        "地道药材",
+        "铜制药碾"
+      ],
+      "en": [
+        "carved herb cabinets",
+        "choice herbs",
+        "bronze mortar"
+      ]
+    }
+  },
+  {
     "id": "heimuya",
     "region": "heimuya",
     "region_name": {
@@ -910,10 +3001,15 @@
       "en": "Black Wood Cliff · Hall of Virtue"
     },
     "coord": {
-      "x": 4,
-      "y": 0
+      "x": 1,
+      "y": 1
     },
-    "exits": {},
+    "exits": {
+      "north": "heimuya_garden",
+      "west": "heimuya_hall",
+      "east": "heimuya_chamber",
+      "south": "heimuya_basket"
+    },
     "can_rest": false,
     "rest_cost": null,
     "can_train": false,
@@ -932,6 +3028,1922 @@
         "cliffside winch basket",
         "crimson embroidery curtains",
         "Hall of Virtue"
+      ]
+    }
+  },
+  {
+    "id": "heimuya_garden",
+    "region": "heimuya",
+    "region_name": {
+      "zh": "黑木崖",
+      "en": "Black Wood Cliff"
+    },
+    "world_coord": {
+      "x": 4,
+      "y": 0
+    },
+    "has_port": false,
+    "is_hub": false,
+    "name": {
+      "zh": "黑木崖·后山绣花小园",
+      "en": "Black Wood Cliff · Rear Embroidery Garden"
+    },
+    "coord": {
+      "x": 1,
+      "y": 0
+    },
+    "exits": {
+      "south": "heimuya"
+    },
+    "can_rest": false,
+    "rest_cost": null,
+    "can_train": true,
+    "can_refill": true,
+    "desc": {
+      "zh": "成德殿后一处粉墙花影、脂粉幽香的精致小花园，亭台水榭间垂着大红锦帷。原著中东方不败隐居于此刺绣，以一根绣花针独战令狐冲、任我行、向问天三大高手。",
+      "en": "A perfumed, walled garden behind the Hall of Virtue draped in crimson silk curtains. Here Dongfang Bubai lived in seclusion with an embroidery needle, famously fighting Linghu Chong, Ren Woxing, and Xiang Wentian at once."
+    },
+    "env_hints": {
+      "zh": [
+        "大红锦帷",
+        "绣花绷架",
+        "假山花亭"
+      ],
+      "en": [
+        "crimson silk curtains",
+        "embroidery frame",
+        "rockery pavilion"
+      ]
+    }
+  },
+  {
+    "id": "heimuya_hall",
+    "region": "heimuya",
+    "region_name": {
+      "zh": "黑木崖",
+      "en": "Black Wood Cliff"
+    },
+    "world_coord": {
+      "x": 4,
+      "y": 0
+    },
+    "has_port": false,
+    "is_hub": false,
+    "name": {
+      "zh": "黑木崖·青龙堂分坛",
+      "en": "Black Wood Cliff · Azure Dragon Hall"
+    },
+    "coord": {
+      "x": 0,
+      "y": 1
+    },
+    "exits": {
+      "east": "heimuya"
+    },
+    "can_rest": false,
+    "rest_cost": null,
+    "can_train": true,
+    "can_refill": false,
+    "desc": {
+      "zh": "日月神教崖上重兵驻守的堂口，厅内悬着日月圣火旗，兵器架上寒光凛凛，教众巡逻森严。",
+      "en": "A heavily garrisoned Sun-Moon Sect branch hall beneath blazing sun-and-moon banners, lined with razor-sharp weapon racks."
+    },
+    "env_hints": {
+      "zh": [
+        "日月圣旗",
+        "寒光兵架",
+        "神教哨岗"
+      ],
+      "en": [
+        "Sun-Moon banners",
+        "gleaming weapon racks",
+        "sect sentries"
+      ]
+    }
+  },
+  {
+    "id": "heimuya_chamber",
+    "region": "heimuya",
+    "region_name": {
+      "zh": "黑木崖",
+      "en": "Black Wood Cliff"
+    },
+    "world_coord": {
+      "x": 4,
+      "y": 0
+    },
+    "has_port": false,
+    "is_hub": false,
+    "name": {
+      "zh": "黑木崖·神教偏殿静室",
+      "en": "Black Wood Cliff · Side Sanctum"
+    },
+    "coord": {
+      "x": 2,
+      "y": 1
+    },
+    "exits": {
+      "west": "heimuya"
+    },
+    "can_rest": true,
+    "rest_cost": 0,
+    "can_train": true,
+    "can_refill": true,
+    "desc": {
+      "zh": "成德殿东侧供教中香主与长老议事歇息的幽静石殿，熏炉青烟袅袅，屏风后隐有密道暗格。",
+      "en": "A quiet stone side chamber east of the Hall of Virtue used by sect elders for rest and private counsel."
+    },
+    "env_hints": {
+      "zh": [
+        "青铜熏炉",
+        "漆金屏风",
+        "石榻茶案"
+      ],
+      "en": [
+        "bronze censer",
+        "lacquered screen",
+        "stone couch and tea table"
+      ]
+    }
+  },
+  {
+    "id": "heimuya_basket",
+    "region": "heimuya",
+    "region_name": {
+      "zh": "黑木崖",
+      "en": "Black Wood Cliff"
+    },
+    "world_coord": {
+      "x": 4,
+      "y": 0
+    },
+    "has_port": false,
+    "is_hub": false,
+    "name": {
+      "zh": "黑木崖·悬崖绞盘吊篮",
+      "en": "Black Wood Cliff · Cliffside Winch Basket"
+    },
+    "coord": {
+      "x": 1,
+      "y": 2
+    },
+    "exits": {
+      "north": "heimuya",
+      "south": "heimuya_foot"
+    },
+    "can_rest": false,
+    "rest_cost": null,
+    "can_train": false,
+    "can_refill": false,
+    "desc": {
+      "zh": "千尺绝壁之上唯一的登崖险道，粗大铁索牵引着一只大竹篮悬空升降。山风呼啸，俯瞰深渊令人心惊胆战。",
+      "en": "The sole perilous ascent up the thousand-foot sheer cliff: a large wicker basket hoisted by thick iron cables over a dizzying abyss."
+    },
+    "env_hints": {
+      "zh": [
+        "铁索绞盘",
+        "悬空竹篮",
+        "千尺绝壁"
+      ],
+      "en": [
+        "iron winch cables",
+        "hanging wicker basket",
+        "sheer cliffside"
+      ]
+    }
+  },
+  {
+    "id": "heimuya_foot",
+    "region": "heimuya",
+    "region_name": {
+      "zh": "黑木崖",
+      "en": "Black Wood Cliff"
+    },
+    "world_coord": {
+      "x": 4,
+      "y": 0
+    },
+    "has_port": false,
+    "is_hub": false,
+    "name": {
+      "zh": "黑木崖下·平定州集镇",
+      "en": "Black Wood Cliff · Pingding Foothill Town"
+    },
+    "coord": {
+      "x": 1,
+      "y": 3
+    },
+    "exits": {
+      "north": "heimuya_basket",
+      "east": "heimuya_wharf"
+    },
+    "can_rest": true,
+    "rest_cost": 3,
+    "can_train": false,
+    "can_refill": true,
+    "desc": {
+      "zh": "黑木崖脚下的平定州边镇，客栈与酒肆里三教九流混杂，暗中遍布日月神教眼线，亦是江湖客登崖前最后的落脚补给地。",
+      "en": "The frontier town of Pingding beneath Black Wood Cliff, filled with inns, taverns, and discreet Sun-Moon Sect lookouts—the last supply stop before ascending the cliff."
+    },
+    "env_hints": {
+      "zh": [
+        "边镇客栈",
+        "暗哨酒肆",
+        "马匹草料"
+      ],
+      "en": [
+        "frontier inn",
+        "watchful tavern",
+        "horse fodder"
+      ]
+    }
+  },
+  {
+    "id": "heimuya_wharf",
+    "region": "heimuya",
+    "region_name": {
+      "zh": "黑木崖",
+      "en": "Black Wood Cliff"
+    },
+    "world_coord": {
+      "x": 4,
+      "y": 0
+    },
+    "has_port": true,
+    "is_hub": false,
+    "name": {
+      "zh": "黑木崖·汾水渡口",
+      "en": "Black Wood Cliff · Fen River Wharf"
+    },
+    "coord": {
+      "x": 2,
+      "y": 3
+    },
+    "exits": {
+      "west": "heimuya_foot"
+    },
+    "can_rest": false,
+    "rest_cost": null,
+    "can_train": false,
+    "can_refill": true,
+    "desc": {
+      "zh": "平定州东侧通往河道的水运渡口，泊着日月神教的快船与商舟，水路四通八达。",
+      "en": "The river landing east of Pingding Town moored with swift Sun-Moon Sect cutters and merchant boats."
+    },
+    "env_hints": {
+      "zh": [
+        "神教快船",
+        "河畔栈桥",
+        "渡口灯笼"
+      ],
+      "en": [
+        "sect swift boats",
+        "river jetty",
+        "wharf lanterns"
+      ]
+    }
+  },
+  {
+    "id": "wudang",
+    "region": "wudang",
+    "region_name": {
+      "zh": "武当山",
+      "en": "Mount Wudang"
+    },
+    "world_coord": {
+      "x": 2,
+      "y": 3
+    },
+    "has_port": false,
+    "is_hub": true,
+    "name": {
+      "zh": "武当山·紫霄宫",
+      "en": "Mount Wudang · Zixiao Palace"
+    },
+    "coord": {
+      "x": 1,
+      "y": 1
+    },
+    "exits": {
+      "north": "wudang_jinding",
+      "west": "wudang_court",
+      "east": "wudang_pill_room",
+      "south": "wudang_gate"
+    },
+    "can_rest": true,
+    "rest_cost": 0,
+    "can_train": true,
+    "can_refill": true,
+    "desc": {
+      "zh": "武当派自张三丰真人开山以来的道门祖庭，红墙碧瓦掩映古松云海。紫霄宫与真武大殿香火鼎盛，掌门冲虚道长坐镇其间，与少林并称武林正道泰斗。",
+      "en": "The ancestral Daoist sanctum of Mount Wudang founded by Zhang Sanfeng. Amid cloud-wreathed pines stand Zixiao Palace and Zhenwu Hall, led by Abbot Chongxu as a twin pillar of orthodoxy alongside Shaolin."
+    },
+    "env_hints": {
+      "zh": [
+        "紫霄大殿",
+        "真武铜像",
+        "太极演武坪"
+      ],
+      "en": [
+        "Zixiao Hall",
+        "Zhenwu bronze statue",
+        "Taiji training terrace"
+      ]
+    }
+  },
+  {
+    "id": "wudang_jinding",
+    "region": "wudang",
+    "region_name": {
+      "zh": "武当山",
+      "en": "Mount Wudang"
+    },
+    "world_coord": {
+      "x": 2,
+      "y": 3
+    },
+    "has_port": false,
+    "is_hub": false,
+    "name": {
+      "zh": "武当山·天柱峰金顶",
+      "en": "Mount Wudang · Golden Summit"
+    },
+    "coord": {
+      "x": 1,
+      "y": 0
+    },
+    "exits": {
+      "south": "wudang"
+    },
+    "can_rest": true,
+    "rest_cost": 0,
+    "can_train": true,
+    "can_refill": false,
+    "desc": {
+      "zh": "武当绝顶天柱峰上的鎏金铜殿，云海翻腾于脚下，道气清灵，历代武当掌门常在此静观云卷云舒、参悟太极至理。",
+      "en": "The gilded bronze hall crowning Tianzhu Peak above a sea of clouds, where generations of Wudang masters have contemplated the Dao and supreme Taiji swordplay."
+    },
+    "env_hints": {
+      "zh": [
+        "鎏金铜殿",
+        "翻涌云海",
+        "太极石刻"
+      ],
+      "en": [
+        "gilded bronze hall",
+        "churning sea of clouds",
+        "Taiji stone carving"
+      ]
+    }
+  },
+  {
+    "id": "wudang_court",
+    "region": "wudang",
+    "region_name": {
+      "zh": "武当山",
+      "en": "Mount Wudang"
+    },
+    "world_coord": {
+      "x": 2,
+      "y": 3
+    },
+    "has_port": false,
+    "is_hub": false,
+    "name": {
+      "zh": "武当山·太极演武坪",
+      "en": "Mount Wudang · Taiji Courtyard"
+    },
+    "coord": {
+      "x": 0,
+      "y": 1
+    },
+    "exits": {
+      "east": "wudang"
+    },
+    "can_rest": false,
+    "rest_cost": null,
+    "can_train": true,
+    "can_refill": false,
+    "desc": {
+      "zh": "紫霄宫西侧的青石演武坪，中央嵌着巨幅黑白阴阳太极图。武当弟子每日在此练习太极拳剑与梯云纵。",
+      "en": "A bluestone training terrace west of Zixiao Palace inlaid with a vast yin-yang emblem where disciples practice Taiji swordplay and Cloud-Ladder footwork."
+    },
+    "env_hints": {
+      "zh": [
+        "阴阳太极图",
+        "木剑兵架",
+        "古柏清荫"
+      ],
+      "en": [
+        "inlaid Taiji emblem",
+        "practice sword rack",
+        "ancient cypress shade"
+      ]
+    }
+  },
+  {
+    "id": "wudang_pill_room",
+    "region": "wudang",
+    "region_name": {
+      "zh": "武当山",
+      "en": "Mount Wudang"
+    },
+    "world_coord": {
+      "x": 2,
+      "y": 3
+    },
+    "has_port": false,
+    "is_hub": false,
+    "name": {
+      "zh": "武当山·三清丹房客舍",
+      "en": "Mount Wudang · Alchemy & Guest Hall"
+    },
+    "coord": {
+      "x": 2,
+      "y": 1
+    },
+    "exits": {
+      "west": "wudang"
+    },
+    "can_rest": true,
+    "rest_cost": 0,
+    "can_train": true,
+    "can_refill": true,
+    "desc": {
+      "zh": "道观东厢清幽雅致的丹房与客舍，药香与松烟交融，备有甘冽山泉与素净床榻供宾客静修。",
+      "en": "Quiet eastern chambers blending an alchemy room with serene guest quarters, stocked with sweet mountain spring water and clean cots."
+    },
+    "env_hints": {
+      "zh": [
+        "青铜丹炉",
+        "山泉水缸",
+        "素净道榻"
+      ],
+      "en": [
+        "bronze alchemy furnace",
+        "mountain spring jar",
+        "clean Taoist cot"
+      ]
+    }
+  },
+  {
+    "id": "wudang_gate",
+    "region": "wudang",
+    "region_name": {
+      "zh": "武当山",
+      "en": "Mount Wudang"
+    },
+    "world_coord": {
+      "x": 2,
+      "y": 3
+    },
+    "has_port": false,
+    "is_hub": false,
+    "name": {
+      "zh": "武当山·解剑池山门",
+      "en": "Mount Wudang · Unsheathing Pool Gate"
+    },
+    "coord": {
+      "x": 1,
+      "y": 2
+    },
+    "exits": {
+      "north": "wudang",
+      "south": "wudang_town"
+    },
+    "can_rest": false,
+    "rest_cost": null,
+    "can_train": false,
+    "can_refill": true,
+    "desc": {
+      "zh": "武当山门前的清澈石池，旁立「解剑」古碑，凡江湖客登武当礼佛论道，皆须在此收敛锋芒、以礼相见。",
+      "en": "A crystal-clear stone pool before Wudang's mountain gate marked by the ancient 'Sheathe Your Sword' stele, reminding all visitors to enter in peace."
+    },
+    "env_hints": {
+      "zh": [
+        "解剑古碑",
+        "清冽石池",
+        "道观山门"
+      ],
+      "en": [
+        "Sheathe-Sword stele",
+        "clear stone pool",
+        "mountain archway"
+      ]
+    }
+  },
+  {
+    "id": "wudang_town",
+    "region": "wudang",
+    "region_name": {
+      "zh": "武当山",
+      "en": "Mount Wudang"
+    },
+    "world_coord": {
+      "x": 2,
+      "y": 3
+    },
+    "has_port": false,
+    "is_hub": false,
+    "name": {
+      "zh": "武当山下·均州集镇",
+      "en": "Mount Wudang · Junzhou Foothill Town"
+    },
+    "coord": {
+      "x": 1,
+      "y": 3
+    },
+    "exits": {
+      "north": "wudang_gate"
+    },
+    "can_rest": true,
+    "rest_cost": 3,
+    "can_train": false,
+    "can_refill": true,
+    "desc": {
+      "zh": "武当山脚下的均州集市，香烛铺、素菜客栈与药行林立，南来北往的香客与武林中人络绎不绝。",
+      "en": "The market town of Junzhou at the foot of Mount Wudang, lined with incense shops, inns, and herb stalls serving pilgrims and travelers."
+    },
+    "env_hints": {
+      "zh": [
+        "均州客栈",
+        "香烛茶肆",
+        "山脚集市"
+      ],
+      "en": [
+        "Junzhou inn",
+        "incense & tea stalls",
+        "foothill market"
+      ]
+    }
+  },
+  {
+    "id": "junshan",
+    "region": "junshan",
+    "region_name": {
+      "zh": "洞庭君山",
+      "en": "Dongting Junshan"
+    },
+    "world_coord": {
+      "x": 3,
+      "y": 4
+    },
+    "has_port": true,
+    "is_hub": true,
+    "name": {
+      "zh": "洞庭湖·君山丐帮总舵",
+      "en": "Dongting Lake · Junshan Beggar Sect HQ"
+    },
+    "coord": {
+      "x": 1,
+      "y": 1
+    },
+    "exits": {
+      "north": "junshan_bamboo",
+      "west": "junshan_winehouse",
+      "east": "junshan_shrine",
+      "south": "junshan_wharf"
+    },
+    "can_rest": true,
+    "rest_cost": 0,
+    "can_train": true,
+    "can_refill": true,
+    "desc": {
+      "zh": "八百里洞庭烟波浩渺，君山岛上竹林掩映，正是天下第一大帮丐帮自洪七公、黄蓉一脉相承的议事总舵。净衣、污衣两派与诸袋弟子往来穿梭，码头舟楫不断。",
+      "en": "Set amid bamboo groves on misty Dongting Lake, Junshan Island serves as the historic general assembly of the Beggar Sect, where Clean-Clothes and Dirty-Clothes factions gather by the lakeside wharf."
+    },
+    "env_hints": {
+      "zh": [
+        "君山大会坪",
+        "洞庭渡口",
+        "青竹林"
+      ],
+      "en": [
+        "Junshan assembly yard",
+        "Dongting wharf",
+        "green bamboo grove"
+      ]
+    }
+  },
+  {
+    "id": "junshan_bamboo",
+    "region": "junshan",
+    "region_name": {
+      "zh": "洞庭君山",
+      "en": "Dongting Junshan"
+    },
+    "world_coord": {
+      "x": 3,
+      "y": 4
+    },
+    "has_port": false,
+    "is_hub": false,
+    "name": {
+      "zh": "君山·湘妃竹林",
+      "en": "Junshan · Spotted Bamboo Grove"
+    },
+    "coord": {
+      "x": 1,
+      "y": 0
+    },
+    "exits": {
+      "south": "junshan"
+    },
+    "can_rest": true,
+    "rest_cost": 0,
+    "can_train": true,
+    "can_refill": false,
+    "desc": {
+      "zh": "君山北坡郁郁葱葱的斑竹林，清风穿林如涛，林间空地留着历代丐帮长老切磋棒法的痕迹，乃练功悟棒之绝佳去处。",
+      "en": "A lush grove of spotted bamboo on Junshan's northern slope whose quiet clearings bear the marks of Beggar Sect elders drilling staff forms."
+    },
+    "env_hints": {
+      "zh": [
+        "斑竹清荫",
+        "练棒空地",
+        "竹叶沙响"
+      ],
+      "en": [
+        "spotted bamboo shade",
+        "staff-drill clearing",
+        "rustling leaves"
+      ]
+    }
+  },
+  {
+    "id": "junshan_winehouse",
+    "region": "junshan",
+    "region_name": {
+      "zh": "洞庭君山",
+      "en": "Dongting Junshan"
+    },
+    "world_coord": {
+      "x": 3,
+      "y": 4
+    },
+    "has_port": false,
+    "is_hub": false,
+    "name": {
+      "zh": "君山·醉仙酒肆",
+      "en": "Junshan · Drunken Immortal Tavern"
+    },
+    "coord": {
+      "x": 0,
+      "y": 1
+    },
+    "exits": {
+      "east": "junshan"
+    },
+    "can_rest": true,
+    "rest_cost": 2,
+    "can_train": false,
+    "can_refill": true,
+    "desc": {
+      "zh": "丐帮总舵西侧豪气干云的草棚大酒肆，酒坛堆成小山，烤鱼与烈酒香气四溢，四方乞丐与江湖豪杰在此大碗拼酒、互通天下消息。",
+      "en": "A boisterous thatched tavern west of Beggar Sect HQ stacked high with wine jars, where beggars and wandering heroes share grilled lake fish and trade rumors from across the realm."
+    },
+    "env_hints": {
+      "zh": [
+        "成堆酒坛",
+        "洞庭烤鱼",
+        "豪客长凳"
+      ],
+      "en": [
+        "stacks of wine jars",
+        "grilled lake fish",
+        "rough wooden benches"
+      ]
+    }
+  },
+  {
+    "id": "junshan_shrine",
+    "region": "junshan",
+    "region_name": {
+      "zh": "洞庭君山",
+      "en": "Dongting Junshan"
+    },
+    "world_coord": {
+      "x": 3,
+      "y": 4
+    },
+    "has_port": false,
+    "is_hub": false,
+    "name": {
+      "zh": "君山·柳毅古井",
+      "en": "Junshan · Liu Yi Ancient Well"
+    },
+    "coord": {
+      "x": 2,
+      "y": 1
+    },
+    "exits": {
+      "west": "junshan"
+    },
+    "can_rest": true,
+    "rest_cost": 0,
+    "can_train": true,
+    "can_refill": true,
+    "desc": {
+      "zh": "君山东侧绿荫掩映的传说古井，井水清澈甘甜，旁有石亭可供游人与帮众打水歇凉、静气调息。",
+      "en": "A storied ancient well shaded by greenery on the east side of Junshan, offering sweet spring water and a quiet stone pavilion for rest."
+    },
+    "env_hints": {
+      "zh": [
+        "传说古井",
+        "清冽甘泉",
+        "竹荫石亭"
+      ],
+      "en": [
+        "storied ancient well",
+        "sweet spring water",
+        "shaded stone pavilion"
+      ]
+    }
+  },
+  {
+    "id": "junshan_wharf",
+    "region": "junshan",
+    "region_name": {
+      "zh": "洞庭君山",
+      "en": "Dongting Junshan"
+    },
+    "world_coord": {
+      "x": 3,
+      "y": 4
+    },
+    "has_port": true,
+    "is_hub": false,
+    "name": {
+      "zh": "洞庭湖·君山渡口",
+      "en": "Dongting Lake · Junshan Wharf"
+    },
+    "coord": {
+      "x": 1,
+      "y": 2
+    },
+    "exits": {
+      "north": "junshan",
+      "south": "junshan_yueyang"
+    },
+    "can_rest": false,
+    "rest_cost": null,
+    "can_train": false,
+    "can_refill": true,
+    "desc": {
+      "zh": "八百里洞庭烟波浩渺，君山南岸码头泊着数十条轻舟与丐帮联络快船，乘船可往来岳阳巴陵与长江湘水诸埠。",
+      "en": "The southern pier of Junshan Isle overlooking vast misty Dongting Lake, lined with ferries and swift Beggar Sect boats connecting to Yueyang and major river ports."
+    },
+    "env_hints": {
+      "zh": [
+        "洞庭烟波",
+        "丐帮快舟",
+        "木桩渡口"
+      ],
+      "en": [
+        "misty Dongting waves",
+        "swift sect boats",
+        "wooden pier"
+      ]
+    }
+  },
+  {
+    "id": "junshan_yueyang",
+    "region": "junshan",
+    "region_name": {
+      "zh": "洞庭君山",
+      "en": "Dongting Junshan"
+    },
+    "world_coord": {
+      "x": 3,
+      "y": 4
+    },
+    "has_port": false,
+    "is_hub": false,
+    "name": {
+      "zh": "岳阳城·巴陵市集",
+      "en": "Yueyang · Baling Market"
+    },
+    "coord": {
+      "x": 1,
+      "y": 3
+    },
+    "exits": {
+      "north": "junshan_wharf"
+    },
+    "can_rest": true,
+    "rest_cost": 3,
+    "can_train": false,
+    "can_refill": true,
+    "desc": {
+      "zh": "洞庭湖畔岳阳楼下的繁华水乡集市，鱼米鲜美，客栈、茶楼与药铺一应俱全，商船云集。",
+      "en": "The lively lakeside market of Baling below Yueyang Tower, rich in fresh fish, inns, teahouses, and apothecaries."
+    },
+    "env_hints": {
+      "zh": [
+        "岳阳楼影",
+        "湖畔客栈",
+        "鱼米集市"
+      ],
+      "en": [
+        "Yueyang Tower silhouette",
+        "lakeside inn",
+        "fish and rice market"
+      ]
+    }
+  },
+  {
+    "id": "wuduling",
+    "region": "wuduling",
+    "region_name": {
+      "zh": "苗疆五毒岭",
+      "en": "Miao Five-Venom Peak"
+    },
+    "world_coord": {
+      "x": 1,
+      "y": 4
+    },
+    "has_port": false,
+    "is_hub": true,
+    "name": {
+      "zh": "苗疆·五毒岭五仙教总坛",
+      "en": "Miao Frontier · Five-Venom Peak Altar"
+    },
+    "coord": {
+      "x": 1,
+      "y": 1
+    },
+    "exits": {
+      "north": "wuduling_pit",
+      "west": "wuduling_cellar",
+      "east": "wuduling_stilt",
+      "south": "wuduling_mist"
+    },
+    "can_rest": true,
+    "rest_cost": 0,
+    "can_train": true,
+    "can_refill": true,
+    "desc": {
+      "zh": "西南苗疆瘴雾缭绕的深山古坛，亦称五仙教。坛中供奉蛇、蜈蚣、蝎子、蜘蛛、蟾蜍“五圣”金龛，百花酿酒香与奇异药草气交织，女教主蓝凤凰常在此调理五宝花蜜酒。",
+      "en": "Mist-shrouded mountain sanctum of the Five-Venom (Five-Immortal) Sect in the Miao frontier, enshrining the Five Sacred Creatures alongside vats of Five-Treasure Flower Wine."
+    },
+    "env_hints": {
+      "zh": [
+        "五圣神龛",
+        "炼蛊沙盘",
+        "百花酒窖"
+      ],
+      "en": [
+        "Five-Sacred shrine",
+        "venom sand-pit",
+        "flower-wine cellar"
+      ]
+    }
+  },
+  {
+    "id": "wuduling_pit",
+    "region": "wuduling",
+    "region_name": {
+      "zh": "苗疆五毒岭",
+      "en": "Miao Five-Venom Peak"
+    },
+    "world_coord": {
+      "x": 1,
+      "y": 4
+    },
+    "has_port": false,
+    "is_hub": false,
+    "name": {
+      "zh": "五毒岭·百蛊毒潭",
+      "en": "Five-Venom Peak · Hundred-Venom Pit"
+    },
+    "coord": {
+      "x": 1,
+      "y": 0
+    },
+    "exits": {
+      "south": "wuduling"
+    },
+    "can_rest": false,
+    "rest_cost": null,
+    "can_train": true,
+    "can_refill": false,
+    "desc": {
+      "zh": "五仙教总坛后山的幽深石潭，潭边紫雾缭绕、奇花异草丛生，教中弟子常在此饲育五圣毒物、研习驱毒炼蛊之术。",
+      "en": "A misty stone hollow behind the Five-Venom Altar ringed with exotic flora where sect disciples breed venomous creatures and study toxicology."
+    },
+    "env_hints": {
+      "zh": [
+        "紫雾毒潭",
+        "炼蛊石瓮",
+        "奇花毒草"
+      ],
+      "en": [
+        "violet-misted pit",
+        "stone venom vats",
+        "exotic toxic flora"
+      ]
+    }
+  },
+  {
+    "id": "wuduling_cellar",
+    "region": "wuduling",
+    "region_name": {
+      "zh": "苗疆五毒岭",
+      "en": "Miao Five-Venom Peak"
+    },
+    "world_coord": {
+      "x": 1,
+      "y": 4
+    },
+    "has_port": false,
+    "is_hub": false,
+    "name": {
+      "zh": "五毒岭·百花酒窖",
+      "en": "Five-Venom Peak · Hundred-Flower Wine Cellar"
+    },
+    "coord": {
+      "x": 0,
+      "y": 1
+    },
+    "exits": {
+      "east": "wuduling"
+    },
+    "can_rest": true,
+    "rest_cost": 0,
+    "can_train": false,
+    "can_refill": true,
+    "desc": {
+      "zh": "山腹天然溶洞改建的清凉酒窖，数百只苗银封口的大酒坛陈列其中，醇厚的「五宝花蜜酒」香气扑鼻。",
+      "en": "A cool limestone cavern converted into a wine cellar lined with silver-sealed jars of fragrant Five-Treasure Flower Wine."
+    },
+    "env_hints": {
+      "zh": [
+        "银封酒坛",
+        "花蜜酒香",
+        "清凉石洞"
+      ],
+      "en": [
+        "silver-sealed wine jars",
+        "sweet wine aroma",
+        "cool limestone cave"
+      ]
+    }
+  },
+  {
+    "id": "wuduling_stilt",
+    "region": "wuduling",
+    "region_name": {
+      "zh": "苗疆五毒岭",
+      "en": "Miao Five-Venom Peak"
+    },
+    "world_coord": {
+      "x": 1,
+      "y": 4
+    },
+    "has_port": false,
+    "is_hub": false,
+    "name": {
+      "zh": "五毒岭·苗寨吊脚客楼",
+      "en": "Five-Venom Peak · Stilt Guest House"
+    },
+    "coord": {
+      "x": 2,
+      "y": 1
+    },
+    "exits": {
+      "west": "wuduling"
+    },
+    "can_rest": true,
+    "rest_cost": 0,
+    "can_train": true,
+    "can_refill": true,
+    "desc": {
+      "zh": "依山而建的精致苗家吊脚木楼，檐下挂着银铃与干草药，楼内清风徐徐，专供蓝凤凰款待江湖挚友歇息。",
+      "en": "An ornate Miao stilt house perched on the ridge, hung with silver bells and dried herbs, where Lan Fenghuang hosts honored Jianghu guests."
+    },
+    "env_hints": {
+      "zh": [
+        "苗银风铃",
+        "干草药束",
+        "吊脚木廊"
+      ],
+      "en": [
+        "Miao silver chimes",
+        "dried herb bundles",
+        "wooden stilt veranda"
+      ]
+    }
+  },
+  {
+    "id": "wuduling_mist",
+    "region": "wuduling",
+    "region_name": {
+      "zh": "苗疆五毒岭",
+      "en": "Miao Five-Venom Peak"
+    },
+    "world_coord": {
+      "x": 1,
+      "y": 4
+    },
+    "has_port": false,
+    "is_hub": false,
+    "name": {
+      "zh": "五毒岭·瘴雾竹桥",
+      "en": "Five-Venom Peak · Mist Bamboo Bridge"
+    },
+    "coord": {
+      "x": 1,
+      "y": 2
+    },
+    "exits": {
+      "north": "wuduling",
+      "south": "wuduling_market"
+    },
+    "can_rest": false,
+    "rest_cost": null,
+    "can_train": false,
+    "can_refill": false,
+    "desc": {
+      "zh": "横跨深涧的一座摇晃竹索桥，涧底云瘴翻涌，桥头立着五仙教图腾木柱，外人无引路不敢轻越。",
+      "en": "A swaying bamboo suspension bridge spanning a mist-choked gorge, flanked by Five-Venom totem pillars warning away uninvited strangers."
+    },
+    "env_hints": {
+      "zh": [
+        "竹索吊桥",
+        "深涧瘴雾",
+        "五仙图腾"
+      ],
+      "en": [
+        "bamboo suspension bridge",
+        "gorge mist",
+        "Five-Venom totems"
+      ]
+    }
+  },
+  {
+    "id": "wuduling_market",
+    "region": "wuduling",
+    "region_name": {
+      "zh": "苗疆五毒岭",
+      "en": "Miao Five-Venom Peak"
+    },
+    "world_coord": {
+      "x": 1,
+      "y": 4
+    },
+    "has_port": false,
+    "is_hub": false,
+    "name": {
+      "zh": "苗疆·溪畔苗寨市集",
+      "en": "Miao Frontier · Streamside Village Market"
+    },
+    "coord": {
+      "x": 1,
+      "y": 3
+    },
+    "exits": {
+      "north": "wuduling_mist"
+    },
+    "can_rest": true,
+    "rest_cost": 2,
+    "can_train": false,
+    "can_refill": true,
+    "desc": {
+      "zh": "五毒岭南麓溪水边的热闹苗寨市集，摆满苗银饰品、山野草药与腊肉米酒，是入岭前补给歇脚的好地方。",
+      "en": "A colorful streamside Miao village market at the southern foot of the ridge offering silverwork, wild herbs, smoked meats, and rice wine."
+    },
+    "env_hints": {
+      "zh": [
+        "溪畔木屋",
+        "草药摊位",
+        "清澈山溪"
+      ],
+      "en": [
+        "streamside timber huts",
+        "herb stalls",
+        "clear mountain stream"
+      ]
+    }
+  },
+  {
+    "id": "beiyue_hengshan",
+    "region": "beiyue_hengshan",
+    "region_name": {
+      "zh": "北岳恒山",
+      "en": "Mount Heng (North)"
+    },
+    "world_coord": {
+      "x": 3,
+      "y": 0
+    },
+    "has_port": false,
+    "is_hub": true,
+    "name": {
+      "zh": "北岳恒山·见性峰白云庵",
+      "en": "Mount Heng (North) · Jianxing Peak Nunnery"
+    },
+    "coord": {
+      "x": 1,
+      "y": 1
+    },
+    "exits": {
+      "north": "hengshan_sword_hall",
+      "west": "hengshan_herb_room",
+      "east": "hengshan_guest_hall",
+      "south": "hengshan_xuankong"
+    },
+    "can_rest": true,
+    "rest_cost": 0,
+    "can_train": true,
+    "can_refill": true,
+    "desc": {
+      "zh": "五岳之北岳恒山绝顶见性峰，古庵清幽，松柏苍翠。定闲、定逸、定静三定师太执掌恒山剑脉，门下女尼与俗家弟子以绵密严谨的恒山剑法与七星剑阵闻名武林。",
+      "en": "Cloud-swept Jianxing Peak atop Northern Mount Heng, home to Abbess Dingxian's Hengshan Nunnery, famed for disciplined defensive swordplay and the Seven-Star Sword Array."
+    },
+    "env_hints": {
+      "zh": [
+        "白云古庵",
+        "见性剑坪",
+        "天香药炉"
+      ],
+      "en": [
+        "White Cloud Nunnery",
+        "Jianxing sword court",
+        "Tianxiang brazier"
+      ]
+    }
+  },
+  {
+    "id": "hengshan_sword_hall",
+    "region": "beiyue_hengshan",
+    "region_name": {
+      "zh": "北岳恒山",
+      "en": "Mount Heng (North)"
+    },
+    "world_coord": {
+      "x": 3,
+      "y": 0
+    },
+    "has_port": false,
+    "is_hub": false,
+    "name": {
+      "zh": "北岳恒山·无色庵剑坪",
+      "en": "Mount Heng (North) · Wuse Sword Court"
+    },
+    "coord": {
+      "x": 1,
+      "y": 0
+    },
+    "exits": {
+      "south": "beiyue_hengshan"
+    },
+    "can_rest": false,
+    "rest_cost": null,
+    "can_train": true,
+    "can_refill": false,
+    "desc": {
+      "zh": "见性峰后苍松掩映的演武剑坪，恒山派女弟子每日在此合练守御严密、绵密无懈的恒山剑阵。",
+      "en": "A pine-ringed sword court behind Jianxing Peak where Mount Heng nuns drill their renowned, tightly knit defensive sword formations."
+    },
+    "env_hints": {
+      "zh": [
+        "恒山剑坪",
+        "苍松白石",
+        "练剑木架"
+      ],
+      "en": [
+        "Mount Heng sword court",
+        "pines and white stone",
+        "practice sword rack"
+      ]
+    }
+  },
+  {
+    "id": "hengshan_herb_room",
+    "region": "beiyue_hengshan",
+    "region_name": {
+      "zh": "北岳恒山",
+      "en": "Mount Heng (North)"
+    },
+    "world_coord": {
+      "x": 3,
+      "y": 0
+    },
+    "has_port": false,
+    "is_hub": false,
+    "name": {
+      "zh": "北岳恒山·天香药房",
+      "en": "Mount Heng (North) · Tianxiang Herb Room"
+    },
+    "coord": {
+      "x": 0,
+      "y": 1
+    },
+    "exits": {
+      "east": "beiyue_hengshan"
+    },
+    "can_rest": false,
+    "rest_cost": null,
+    "can_train": false,
+    "can_refill": true,
+    "desc": {
+      "zh": "白云庵西厢药香清冽的炼药房，青瓷药罐与铜炉整洁摆放，恒山派独门奇药「天香断续胶」与「白云熊胆丸」皆出于此。",
+      "en": "The fragrant herb workshop in the west wing of White Cloud Nunnery, where the sect crafts its famous Tianxiang Ointment and White Cloud Bear-Gall Pills."
+    },
+    "env_hints": {
+      "zh": [
+        "天香药炉",
+        "青瓷药罐",
+        "晒药竹架"
+      ],
+      "en": [
+        "Tianxiang herb brazier",
+        "celadon jars",
+        "herb drying racks"
+      ]
+    }
+  },
+  {
+    "id": "hengshan_guest_hall",
+    "region": "beiyue_hengshan",
+    "region_name": {
+      "zh": "北岳恒山",
+      "en": "Mount Heng (North)"
+    },
+    "world_coord": {
+      "x": 3,
+      "y": 0
+    },
+    "has_port": false,
+    "is_hub": false,
+    "name": {
+      "zh": "北岳恒山·白云清修斋堂",
+      "en": "Mount Heng (North) · Vegetarian Hall & Quarters"
+    },
+    "coord": {
+      "x": 2,
+      "y": 1
+    },
+    "exits": {
+      "west": "beiyue_hengshan"
+    },
+    "can_rest": true,
+    "rest_cost": 0,
+    "can_train": true,
+    "can_refill": true,
+    "desc": {
+      "zh": "庵内东侧清净庄严的斋堂与客舍，檀香清淡，备有热粥素菜与净水，供来访侠士歇息养伤。",
+      "en": "The peaceful vegetarian refectory and guest quarters on the east side of the nunnery, offering warm porridge, clear water, and quiet rest."
+    },
+    "env_hints": {
+      "zh": [
+        "素斋长桌",
+        "清净禅床",
+        "山泉茶壶"
+      ],
+      "en": [
+        "refectory table",
+        "simple guest beds",
+        "spring-water teapot"
+      ]
+    }
+  },
+  {
+    "id": "hengshan_xuankong",
+    "region": "beiyue_hengshan",
+    "region_name": {
+      "zh": "北岳恒山",
+      "en": "Mount Heng (North)"
+    },
+    "world_coord": {
+      "x": 3,
+      "y": 0
+    },
+    "has_port": false,
+    "is_hub": false,
+    "name": {
+      "zh": "北岳恒山·悬空栈道",
+      "en": "Mount Heng (North) · Hanging Cliff Walkway"
+    },
+    "coord": {
+      "x": 1,
+      "y": 2
+    },
+    "exits": {
+      "north": "beiyue_hengshan",
+      "south": "hengshan_town"
+    },
+    "can_rest": false,
+    "rest_cost": null,
+    "can_train": false,
+    "can_refill": false,
+    "desc": {
+      "zh": "凌空架设于翠屏峰绝壁之上的木构悬空寺与栈道，下临深谷，奇险无比，乃登恒山见性峰的必经要道。",
+      "en": "A breathtaking timber walkway and hanging monastery clinging to the sheer cliff face above a deep gorge—the vital pass leading up to Jianxing Peak."
+    },
+    "env_hints": {
+      "zh": [
+        "绝壁木栈",
+        "悬空古阁",
+        "北岳寒风"
+      ],
+      "en": [
+        "cliffside timber walkway",
+        "hanging pavilion",
+        "biting northern wind"
+      ]
+    }
+  },
+  {
+    "id": "hengshan_town",
+    "region": "beiyue_hengshan",
+    "region_name": {
+      "zh": "北岳恒山",
+      "en": "Mount Heng (North)"
+    },
+    "world_coord": {
+      "x": 3,
+      "y": 0
+    },
+    "has_port": false,
+    "is_hub": false,
+    "name": {
+      "zh": "浑源城·恒山脚客栈",
+      "en": "Hunyuan Town · Foothill Inn"
+    },
+    "coord": {
+      "x": 1,
+      "y": 3
+    },
+    "exits": {
+      "north": "hengshan_xuankong"
+    },
+    "can_rest": true,
+    "rest_cost": 3,
+    "can_train": false,
+    "can_refill": true,
+    "desc": {
+      "zh": "恒山脚下浑源古城的迎客大栈，北地风沙虽劲，店内却炉火融融、羊肉热汤飘香，往来晋北商旅常在此歇脚。",
+      "en": "A warm northern inn in Hunyuan Town at the foot of Mount Heng, welcoming travelers out of the crisp mountain wind with hot stew and sturdy beds."
+    },
+    "env_hints": {
+      "zh": [
+        "暖炉大堂",
+        "晋北马厩",
+        "热茶铜壶"
+      ],
+      "en": [
+        "warm hearth hall",
+        "northern stables",
+        "copper tea kettle"
+      ]
+    }
+  },
+  {
+    "id": "taishan",
+    "region": "taishan",
+    "region_name": {
+      "zh": "东岳泰山",
+      "en": "Mount Tai"
+    },
+    "world_coord": {
+      "x": 5,
+      "y": 1
+    },
+    "has_port": false,
+    "is_hub": true,
+    "name": {
+      "zh": "东岳泰山·玉皇顶松风观",
+      "en": "Mount Tai · Jade Emperor Peak"
+    },
+    "coord": {
+      "x": 1,
+      "y": 1
+    },
+    "exits": {
+      "north": "taishan_sunrise",
+      "west": "taishan_bixia",
+      "east": "taishan_stele",
+      "south": "taishan_18bends"
+    },
+    "can_rest": true,
+    "rest_cost": 0,
+    "can_train": true,
+    "can_refill": true,
+    "desc": {
+      "zh": "五岳之尊东岳泰山极顶，云梯十八盘险峻入云。泰山派掌门天门道人性烈如火、嫉恶如仇，门人多在玉皇顶演练奇险厚重的十八盘剑法与岱宗如何。",
+      "en": "Summit of Eastern Mount Tai above the treacherous Eighteen Bends, where fiery Taoist Tianmen leads the Mount Tai Sect in steep, exacting swordsmanship."
+    },
+    "env_hints": {
+      "zh": [
+        "十八盘石阶",
+        "玉皇顶道观",
+        "摩崖石刻"
+      ],
+      "en": [
+        "Eighteen Bends steps",
+        "Jade Emperor Abbey",
+        "cliff inscriptions"
+      ]
+    }
+  },
+  {
+    "id": "taishan_sunrise",
+    "region": "taishan",
+    "region_name": {
+      "zh": "东岳泰山",
+      "en": "Mount Tai"
+    },
+    "world_coord": {
+      "x": 5,
+      "y": 1
+    },
+    "has_port": false,
+    "is_hub": false,
+    "name": {
+      "zh": "东岳泰山·日观峰剑台",
+      "en": "Mount Tai · Sunrise Peak Sword Terrace"
+    },
+    "coord": {
+      "x": 1,
+      "y": 0
+    },
+    "exits": {
+      "south": "taishan"
+    },
+    "can_rest": false,
+    "rest_cost": null,
+    "can_train": true,
+    "can_refill": false,
+    "desc": {
+      "zh": "玉皇顶北侧凌空突出的日观峰石台，东望云海苍茫、朝日初升，泰山派高人常在此迎风练剑，体悟岱宗如何之峻拔剑意。",
+      "en": "A jutting stone terrace north of Jade Emperor Peak overlooking the eastern sea of clouds, where Mount Tai masters drill their lofty sword forms at dawn."
+    },
+    "env_hints": {
+      "zh": [
+        "观日石台",
+        "云海劲风",
+        "泰山崖松"
+      ],
+      "en": [
+        "sunrise stone terrace",
+        "cloud-swept wind",
+        "cliffside pines"
+      ]
+    }
+  },
+  {
+    "id": "taishan_bixia",
+    "region": "taishan",
+    "region_name": {
+      "zh": "东岳泰山",
+      "en": "Mount Tai"
+    },
+    "world_coord": {
+      "x": 5,
+      "y": 1
+    },
+    "has_port": false,
+    "is_hub": false,
+    "name": {
+      "zh": "东岳泰山·碧霞祠静室",
+      "en": "Mount Tai · Bixia Temple Quarters"
+    },
+    "coord": {
+      "x": 0,
+      "y": 1
+    },
+    "exits": {
+      "east": "taishan"
+    },
+    "can_rest": true,
+    "rest_cost": 0,
+    "can_train": true,
+    "can_refill": true,
+    "desc": {
+      "zh": "泰山顶香火鼎盛的碧霞古祠偏院，铁瓦红墙，院内备有清茶素斋与暖榻，可避山顶寒风。",
+      "en": "The quiet side courtyard of Mount Tai's iron-tiled Bixia Temple, sheltering guests from the summit chill with hot tea and warm beds."
+    },
+    "env_hints": {
+      "zh": [
+        "铁瓦红墙",
+        "香炉青烟",
+        "避风静舍"
+      ],
+      "en": [
+        "iron tiles and red walls",
+        "incense smoke",
+        "sheltered guest room"
+      ]
+    }
+  },
+  {
+    "id": "taishan_stele",
+    "region": "taishan",
+    "region_name": {
+      "zh": "东岳泰山",
+      "en": "Mount Tai"
+    },
+    "world_coord": {
+      "x": 5,
+      "y": 1
+    },
+    "has_port": false,
+    "is_hub": false,
+    "name": {
+      "zh": "东岳泰山·无字碑崖坪",
+      "en": "Mount Tai · Wordless Stele Terrace"
+    },
+    "coord": {
+      "x": 2,
+      "y": 1
+    },
+    "exits": {
+      "west": "taishan"
+    },
+    "can_rest": true,
+    "rest_cost": 0,
+    "can_train": true,
+    "can_refill": false,
+    "desc": {
+      "zh": "玉皇顶东侧巍然矗立的巨型无字石碑旁，四周摩崖题刻琳琅满目，泰山派长老常在此论剑议事。",
+      "en": "A windswept cliffside terrace beside the towering ancient Wordless Stele and cliffside inscriptions, where Mount Tai elders gather to debate swordsmanship."
+    },
+    "env_hints": {
+      "zh": [
+        "巨型无字碑",
+        "摩崖石刻",
+        "石凳茶案"
+      ],
+      "en": [
+        "towering Wordless Stele",
+        "cliff inscriptions",
+        "stone benches"
+      ]
+    }
+  },
+  {
+    "id": "taishan_18bends",
+    "region": "taishan",
+    "region_name": {
+      "zh": "东岳泰山",
+      "en": "Mount Tai"
+    },
+    "world_coord": {
+      "x": 5,
+      "y": 1
+    },
+    "has_port": false,
+    "is_hub": false,
+    "name": {
+      "zh": "东岳泰山·十八盘南天门",
+      "en": "Mount Tai · Eighteen Bends & South Gate"
+    },
+    "coord": {
+      "x": 1,
+      "y": 2
+    },
+    "exits": {
+      "north": "taishan",
+      "south": "taishan_town"
+    },
+    "can_rest": false,
+    "rest_cost": null,
+    "can_train": false,
+    "can_refill": false,
+    "desc": {
+      "zh": "紧十八盘、慢十八盘，千余级陡峭石阶直插南天门云端。泰山派成名绝技「泰山十八盘」便脱胎于此地险峻地势。",
+      "en": "Over a thousand steep stone steps climbing through the Eighteen Bends to South Heaven Gate—the rugged terrain that inspired Mount Tai's signature sword style."
+    },
+    "env_hints": {
+      "zh": [
+        "十八盘云梯",
+        "南天门石坊",
+        "绝壁铁索"
+      ],
+      "en": [
+        "Eighteen Bends stairs",
+        "South Heaven Gate",
+        "cliffside chains"
+      ]
+    }
+  },
+  {
+    "id": "taishan_town",
+    "region": "taishan",
+    "region_name": {
+      "zh": "东岳泰山",
+      "en": "Mount Tai"
+    },
+    "world_coord": {
+      "x": 5,
+      "y": 1
+    },
+    "has_port": false,
+    "is_hub": false,
+    "name": {
+      "zh": "泰安城·岱庙集市",
+      "en": "Tai'an · Dai Temple Market"
+    },
+    "coord": {
+      "x": 1,
+      "y": 3
+    },
+    "exits": {
+      "north": "taishan_18bends"
+    },
+    "can_rest": true,
+    "rest_cost": 3,
+    "can_train": false,
+    "can_refill": true,
+    "desc": {
+      "zh": "泰山南麓泰安府的热闹市集，紧邻岱庙红墙，客栈、茶楼、药铺与香烛店鳞次栉比。",
+      "en": "The bustling market of Tai'an beside the red walls of Dai Temple at Mount Tai's southern foot, full of inns, teahouses, and apothecaries."
+    },
+    "env_hints": {
+      "zh": [
+        "岱庙红墙",
+        "泰安客栈",
+        "香客集市"
+      ],
+      "en": [
+        "Dai Temple walls",
+        "Tai'an inn",
+        "pilgrim market"
+      ]
+    }
+  },
+  {
+    "id": "qingcheng",
+    "region": "qingcheng",
+    "region_name": {
+      "zh": "四川青城山",
+      "en": "Mount Qingcheng"
+    },
+    "world_coord": {
+      "x": 0,
+      "y": 3
+    },
+    "has_port": false,
+    "is_hub": true,
+    "name": {
+      "zh": "四川·青城山松风观",
+      "en": "Sichuan · Mount Qingcheng Pine-Wind Temple"
+    },
+    "coord": {
+      "x": 1,
+      "y": 1
+    },
+    "exits": {
+      "north": "qingcheng_sword_stage",
+      "west": "qingcheng_hall",
+      "east": "qingcheng_spring",
+      "south": "qingcheng_path"
+    },
+    "can_rest": true,
+    "rest_cost": 0,
+    "can_train": true,
+    "can_refill": true,
+    "desc": {
+      "zh": "川西幽绝的青城山松风观，古楠参天、青苔漫阶。观中弟子日夜操练松风剑法与摧心掌，近年来在余沧海率领下暗暗向中原与福建扩张势力。",
+      "en": "Secluded Pine-Wind Temple amidst towering nanmu pines in western Sichuan, where Qingcheng disciples drill Pine Wind Swordplay and Heart-Shattering Palm."
+    },
+    "env_hints": {
+      "zh": [
+        "松风道观",
+        "青城剑台",
+        "川西古楠"
+      ],
+      "en": [
+        "Pine-Wind Temple",
+        "Qingcheng sword terrace",
+        "ancient Sichuan pines"
+      ]
+    }
+  },
+  {
+    "id": "qingcheng_sword_stage",
+    "region": "qingcheng",
+    "region_name": {
+      "zh": "四川青城山",
+      "en": "Mount Qingcheng"
+    },
+    "world_coord": {
+      "x": 0,
+      "y": 3
+    },
+    "has_port": false,
+    "is_hub": false,
+    "name": {
+      "zh": "青城山·松风剑台",
+      "en": "Mount Qingcheng · Pine-Wind Sword Terrace"
+    },
+    "coord": {
+      "x": 1,
+      "y": 0
+    },
+    "exits": {
+      "south": "qingcheng"
+    },
+    "can_rest": false,
+    "rest_cost": null,
+    "can_train": true,
+    "can_refill": false,
+    "desc": {
+      "zh": "松风观后古楠参天的石砌剑台，青城弟子每日在此苦练松风剑法、摧心掌与无影幻腿，剑风呼啸。",
+      "en": "A stone sword terrace ringed by towering nanmu trees behind Pine-Wind Temple where Qingcheng disciples drill Pine-Wind Swordplay and Heart-Shattering Palm."
+    },
+    "env_hints": {
+      "zh": [
+        "古楠剑台",
+        "练功木桩",
+        "松风剑痕"
+      ],
+      "en": [
+        "nanmu-ringed terrace",
+        "training posts",
+        "sword-scarred stones"
+      ]
+    }
+  },
+  {
+    "id": "qingcheng_hall",
+    "region": "qingcheng",
+    "region_name": {
+      "zh": "四川青城山",
+      "en": "Mount Qingcheng"
+    },
+    "world_coord": {
+      "x": 0,
+      "y": 3
+    },
+    "has_port": false,
+    "is_hub": false,
+    "name": {
+      "zh": "青城山·四秀偏院",
+      "en": "Mount Qingcheng · Four Heroes Side Court"
+    },
+    "coord": {
+      "x": 0,
+      "y": 1
+    },
+    "exits": {
+      "east": "qingcheng"
+    },
+    "can_rest": true,
+    "rest_cost": 0,
+    "can_train": true,
+    "can_refill": false,
+    "desc": {
+      "zh": "松风观西侧的道观偏院，乃是侯人英、洪人雄、于人豪、罗人杰「青城四秀」平日起居试剑之处，门廊整洁森严。",
+      "en": "The western side courtyard of Pine-Wind Temple where the 'Four Heroes of Qingcheng' lodge and spar."
+    },
+    "env_hints": {
+      "zh": [
+        "青瓦回廊",
+        "试剑兵器架",
+        "道舍厢房"
+      ],
+      "en": [
+        "grey-tile veranda",
+        "weapon racks",
+        "disciple quarters"
+      ]
+    }
+  },
+  {
+    "id": "qingcheng_spring",
+    "region": "qingcheng",
+    "region_name": {
+      "zh": "四川青城山",
+      "en": "Mount Qingcheng"
+    },
+    "world_coord": {
+      "x": 0,
+      "y": 3
+    },
+    "has_port": false,
+    "is_hub": false,
+    "name": {
+      "zh": "青城山·幽谷古泉",
+      "en": "Mount Qingcheng · Secluded Valley Spring"
+    },
+    "coord": {
+      "x": 2,
+      "y": 1
+    },
+    "exits": {
+      "west": "qingcheng"
+    },
+    "can_rest": true,
+    "rest_cost": 0,
+    "can_train": true,
+    "can_refill": true,
+    "desc": {
+      "zh": "「青城天下幽」，道观东侧翠竹深谷中一泓清泉自石缝涌出，旁建六角小亭，清幽宜人，适合汲水调息。",
+      "en": "True to Mount Qingcheng's famed tranquility, a crystal spring wells from mossy rocks in a bamboo-shaded hollow beside a hexagonal pavilion."
+    },
+    "env_hints": {
+      "zh": [
+        "石缝清泉",
+        "翠竹六角亭",
+        "幽谷苔石"
+      ],
+      "en": [
+        "clear rock spring",
+        "bamboo pavilion",
+        "mossy valley stones"
+      ]
+    }
+  },
+  {
+    "id": "qingcheng_path",
+    "region": "qingcheng",
+    "region_name": {
+      "zh": "四川青城山",
+      "en": "Mount Qingcheng"
+    },
+    "world_coord": {
+      "x": 0,
+      "y": 3
+    },
+    "has_port": false,
+    "is_hub": false,
+    "name": {
+      "zh": "青城山·幽林石阶",
+      "en": "Mount Qingcheng · Shaded Forest Steps"
+    },
+    "coord": {
+      "x": 1,
+      "y": 2
+    },
+    "exits": {
+      "north": "qingcheng",
+      "south": "qingcheng_town"
+    },
+    "can_rest": false,
+    "rest_cost": null,
+    "can_train": false,
+    "can_refill": false,
+    "desc": {
+      "zh": "古木参天、青苔斑驳的青城山石道，林间雾气缭绕，偶见青城弟子隐身树梢警戒。",
+      "en": "A moss-dappled stone staircase winding through towering mist-shrouded evergreens, watched closely by Qingcheng sentries."
+    },
+    "env_hints": {
+      "zh": [
+        "参天古楠",
+        "青苔石阶",
+        "山林薄雾"
+      ],
+      "en": [
+        "towering nanmu trees",
+        "mossy stone steps",
+        "forest mist"
+      ]
+    }
+  },
+  {
+    "id": "qingcheng_town",
+    "region": "qingcheng",
+    "region_name": {
+      "zh": "四川青城山",
+      "en": "Mount Qingcheng"
+    },
+    "world_coord": {
+      "x": 0,
+      "y": 3
+    },
+    "has_port": false,
+    "is_hub": false,
+    "name": {
+      "zh": "灌县·青城脚茶肆客栈",
+      "en": "Guanxian · Foothill Teahouse & Inn"
+    },
+    "coord": {
+      "x": 1,
+      "y": 3
+    },
+    "exits": {
+      "north": "qingcheng_path"
+    },
+    "can_rest": true,
+    "rest_cost": 3,
+    "can_train": false,
+    "can_refill": true,
+    "desc": {
+      "zh": "青城山脚川西灌县的热闹市镇，竹椅盖碗茶肆与客栈连成一片，川味菜香四溢，入川侠客多在此歇脚听风。",
+      "en": "The lively Sichuan foothill town of Guanxian lined with bamboo-chair teahouses and inns scented with spicy Sichuan dishes."
+    },
+    "env_hints": {
+      "zh": [
+        "竹椅盖碗茶",
+        "川西客栈",
+        "都江堰水声"
+      ],
+      "en": [
+        "bamboo teahouse chairs",
+        "Sichuan inn",
+        "distant river rush"
       ]
     }
   },
@@ -976,399 +4988,6 @@
         "imperial floor tiles",
         "centuries-old scrolls",
         "demi-immortal aura"
-      ]
-    }
-  },
-  {
-    "id": "fuzhou_dojo",
-    "region": "fuzhou",
-    "region_name": {
-      "zh": "福州",
-      "en": "Fuzhou"
-    },
-    "world_coord": {
-      "x": 5,
-      "y": 5
-    },
-    "has_port": false,
-    "is_hub": false,
-    "name": {
-      "zh": "福州·闽南威远武馆",
-      "en": "Fuzhou · Minnan Weiyuan Martial Hall"
-    },
-    "coord": {
-      "x": 5,
-      "y": 5
-    },
-    "exits": {
-      "north": "fuzhou"
-    },
-    "can_rest": true,
-    "rest_cost": 0,
-    "can_train": true,
-    "can_refill": false,
-    "desc": {
-      "zh": "福州城南的闽南威远武馆，院中立着梅花桩与铁沙袋，传授闽南短刀与南派桩功，可供江湖客切磋打坐与歇息。",
-      "en": "Minnan Weiyuan Martial Hall in southern Fuzhou, lined with plum-blossom posts and sandbags for training, sparring, and rest."
-    },
-    "env_hints": {
-      "zh": [
-        "梅花桩",
-        "铁沙袋",
-        "兵器架"
-      ],
-      "en": [
-        "plum-blossom posts",
-        "iron sandbags",
-        "weapon rack"
-      ]
-    }
-  },
-  {
-    "id": "hengyang_dojo",
-    "region": "hengyang",
-    "region_name": {
-      "zh": "衡阳",
-      "en": "Hengyang"
-    },
-    "world_coord": {
-      "x": 4,
-      "y": 3
-    },
-    "has_port": false,
-    "is_hub": false,
-    "name": {
-      "zh": "衡阳·湘南忠义武馆",
-      "en": "Hengyang · Xiangnan Zhongyi Martial Hall"
-    },
-    "coord": {
-      "x": 4,
-      "y": 3
-    },
-    "exits": {
-      "west": "hengyang"
-    },
-    "can_rest": true,
-    "rest_cost": 0,
-    "can_train": true,
-    "can_refill": false,
-    "desc": {
-      "zh": "衡阳城东的湘南忠义武馆，石坪宽阔，木剑竹刀整齐陈列，周教头常在此指点往来武人根基功夫。",
-      "en": "Xiangnan Zhongyi Martial Hall in eastern Hengyang, featuring a wide stone yard where Instructor Zhou teaches foundational arts."
-    },
-    "env_hints": {
-      "zh": [
-        "演武石坪",
-        "木剑架",
-        "忠义匾额"
-      ],
-      "en": [
-        "stone courtyard",
-        "wooden sword rack",
-        "loyalty plaque"
-      ]
-    }
-  },
-  {
-    "id": "luoyang_dojo",
-    "region": "luoyang",
-    "region_name": {
-      "zh": "洛阳",
-      "en": "Luoyang"
-    },
-    "world_coord": {
-      "x": 3,
-      "y": 2
-    },
-    "has_port": false,
-    "is_hub": false,
-    "name": {
-      "zh": "洛阳·河洛金刀武馆",
-      "en": "Luoyang · Heluo Golden-Blade Martial Hall"
-    },
-    "coord": {
-      "x": 3,
-      "y": 2
-    },
-    "exits": {
-      "north": "luoyang"
-    },
-    "can_rest": true,
-    "rest_cost": 0,
-    "can_train": true,
-    "can_refill": false,
-    "desc": {
-      "zh": "洛阳城内的河洛金刀武馆，中州武风鼎盛，场中石锁刀架齐备，王教头在此开馆授徒、以武会友。",
-      "en": "Heluo Golden-Blade Martial Hall in Luoyang, equipped with stone locks and blade racks where Instructor Wang trains travelers."
-    },
-    "env_hints": {
-      "zh": [
-        "石锁",
-        "金刀架",
-        "演武场"
-      ],
-      "en": [
-        "stone locks",
-        "blade rack",
-        "training yard"
-      ]
-    }
-  },
-  {
-    "id": "wudang",
-    "region": "wudang",
-    "region_name": {
-      "zh": "武当山",
-      "en": "Mount Wudang"
-    },
-    "world_coord": {
-      "x": 2,
-      "y": 3
-    },
-    "has_port": false,
-    "is_hub": true,
-    "name": {
-      "zh": "武当山·紫霄宫",
-      "en": "Mount Wudang · Zixiao Palace"
-    },
-    "coord": {
-      "x": 2,
-      "y": 3
-    },
-    "exits": {},
-    "can_rest": true,
-    "rest_cost": 0,
-    "can_train": true,
-    "can_refill": true,
-    "desc": {
-      "zh": "武当派自张三丰真人开山以来的道门祖庭，红墙碧瓦掩映古松云海。紫霄宫与真武大殿香火鼎盛，掌门冲虚道长坐镇其间，与少林并称武林正道泰斗。",
-      "en": "The ancestral Daoist sanctum of Mount Wudang founded by Zhang Sanfeng. Amid cloud-wreathed pines stand Zixiao Palace and Zhenwu Hall, led by Abbot Chongxu as a twin pillar of orthodoxy alongside Shaolin."
-    },
-    "env_hints": {
-      "zh": [
-        "紫霄大殿",
-        "真武铜像",
-        "太极演武坪"
-      ],
-      "en": [
-        "Zixiao Hall",
-        "Zhenwu bronze statue",
-        "Taiji training terrace"
-      ]
-    }
-  },
-  {
-    "id": "junshan",
-    "region": "junshan",
-    "region_name": {
-      "zh": "洞庭君山",
-      "en": "Dongting Junshan"
-    },
-    "world_coord": {
-      "x": 3,
-      "y": 4
-    },
-    "has_port": true,
-    "is_hub": true,
-    "name": {
-      "zh": "洞庭湖·君山丐帮总舵",
-      "en": "Dongting Lake · Junshan Beggar Sect HQ"
-    },
-    "coord": {
-      "x": 3,
-      "y": 4
-    },
-    "exits": {},
-    "can_rest": true,
-    "rest_cost": 0,
-    "can_train": true,
-    "can_refill": true,
-    "desc": {
-      "zh": "八百里洞庭烟波浩渺，君山岛上竹林掩映，正是天下第一大帮丐帮自洪七公、黄蓉一脉相承的议事总舵。净衣、污衣两派与诸袋弟子往来穿梭，码头舟楫不断。",
-      "en": "Set amid bamboo groves on misty Dongting Lake, Junshan Island serves as the historic general assembly of the Beggar Sect, where Clean-Clothes and Dirty-Clothes factions gather by the lakeside wharf."
-    },
-    "env_hints": {
-      "zh": [
-        "君山大会坪",
-        "洞庭渡口",
-        "青竹林"
-      ],
-      "en": [
-        "Junshan assembly yard",
-        "Dongting wharf",
-        "green bamboo grove"
-      ]
-    }
-  },
-  {
-    "id": "wuduling",
-    "region": "wuduling",
-    "region_name": {
-      "zh": "苗疆五毒岭",
-      "en": "Miao Five-Venom Peak"
-    },
-    "world_coord": {
-      "x": 1,
-      "y": 4
-    },
-    "has_port": false,
-    "is_hub": true,
-    "name": {
-      "zh": "苗疆·五毒岭五仙教总坛",
-      "en": "Miao Frontier · Five-Venom Peak Altar"
-    },
-    "coord": {
-      "x": 1,
-      "y": 4
-    },
-    "exits": {},
-    "can_rest": true,
-    "rest_cost": 0,
-    "can_train": true,
-    "can_refill": true,
-    "desc": {
-      "zh": "西南苗疆瘴雾缭绕的深山古坛，亦称五仙教。坛中供奉蛇、蜈蚣、蝎子、蜘蛛、蟾蜍“五圣”金龛，百花酿酒香与奇异药草气交织，女教主蓝凤凰常在此调理五宝花蜜酒。",
-      "en": "Mist-shrouded mountain sanctum of the Five-Venom (Five-Immortal) Sect in the Miao frontier, enshrining the Five Sacred Creatures alongside vats of Five-Treasure Flower Wine."
-    },
-    "env_hints": {
-      "zh": [
-        "五圣神龛",
-        "炼蛊沙盘",
-        "百花酒窖"
-      ],
-      "en": [
-        "Five-Sacred shrine",
-        "venom sand-pit",
-        "flower-wine cellar"
-      ]
-    }
-  },
-  {
-    "id": "beiyue_hengshan",
-    "region": "beiyue_hengshan",
-    "region_name": {
-      "zh": "北岳恒山",
-      "en": "Mount Heng (North)"
-    },
-    "world_coord": {
-      "x": 3,
-      "y": 0
-    },
-    "has_port": false,
-    "is_hub": true,
-    "name": {
-      "zh": "北岳恒山·见性峰白云庵",
-      "en": "Mount Heng (North) · Jianxing Peak Nunnery"
-    },
-    "coord": {
-      "x": 3,
-      "y": 0
-    },
-    "exits": {},
-    "can_rest": true,
-    "rest_cost": 0,
-    "can_train": true,
-    "can_refill": true,
-    "desc": {
-      "zh": "五岳之北岳恒山绝顶见性峰，古庵清幽，松柏苍翠。定闲、定逸、定静三定师太执掌恒山剑脉，门下女尼与俗家弟子以绵密严谨的恒山剑法与七星剑阵闻名武林。",
-      "en": "Cloud-swept Jianxing Peak atop Northern Mount Heng, home to Abbess Dingxian's Hengshan Nunnery, famed for disciplined defensive swordplay and the Seven-Star Sword Array."
-    },
-    "env_hints": {
-      "zh": [
-        "白云古庵",
-        "见性剑坪",
-        "天香药炉"
-      ],
-      "en": [
-        "White Cloud Nunnery",
-        "Jianxing sword court",
-        "Tianxiang brazier"
-      ]
-    }
-  },
-  {
-    "id": "taishan",
-    "region": "taishan",
-    "region_name": {
-      "zh": "东岳泰山",
-      "en": "Mount Tai"
-    },
-    "world_coord": {
-      "x": 5,
-      "y": 1
-    },
-    "has_port": false,
-    "is_hub": true,
-    "name": {
-      "zh": "东岳泰山·玉皇顶松风观",
-      "en": "Mount Tai · Jade Emperor Peak"
-    },
-    "coord": {
-      "x": 5,
-      "y": 1
-    },
-    "exits": {},
-    "can_rest": true,
-    "rest_cost": 0,
-    "can_train": true,
-    "can_refill": true,
-    "desc": {
-      "zh": "五岳之尊东岳泰山极顶，云梯十八盘险峻入云。泰山派掌门天门道人性烈如火、嫉恶如仇，门人多在玉皇顶演练奇险厚重的十八盘剑法与岱宗如何。",
-      "en": "Summit of Eastern Mount Tai above the treacherous Eighteen Bends, where fiery Taoist Tianmen leads the Mount Tai Sect in steep, exacting swordsmanship."
-    },
-    "env_hints": {
-      "zh": [
-        "十八盘石阶",
-        "玉皇顶道观",
-        "摩崖石刻"
-      ],
-      "en": [
-        "Eighteen Bends steps",
-        "Jade Emperor Abbey",
-        "cliff inscriptions"
-      ]
-    }
-  },
-  {
-    "id": "qingcheng",
-    "region": "qingcheng",
-    "region_name": {
-      "zh": "四川青城山",
-      "en": "Mount Qingcheng"
-    },
-    "world_coord": {
-      "x": 0,
-      "y": 3
-    },
-    "has_port": false,
-    "is_hub": true,
-    "name": {
-      "zh": "四川·青城山松风观",
-      "en": "Sichuan · Mount Qingcheng Pine-Wind Temple"
-    },
-    "coord": {
-      "x": 0,
-      "y": 3
-    },
-    "exits": {},
-    "can_rest": true,
-    "rest_cost": 0,
-    "can_train": true,
-    "can_refill": true,
-    "desc": {
-      "zh": "川西幽绝的青城山松风观，古楠参天、青苔漫阶。观中弟子日夜操练松风剑法与摧心掌，近年来在余沧海率领下暗暗向中原与福建扩张势力。",
-      "en": "Secluded Pine-Wind Temple amidst towering nanmu pines in western Sichuan, where Qingcheng disciples drill Pine Wind Swordplay and Heart-Shattering Palm."
-    },
-    "env_hints": {
-      "zh": [
-        "松风道观",
-        "青城剑台",
-        "川西古楠"
-      ],
-      "en": [
-        "Pine-Wind Temple",
-        "Qingcheng sword terrace",
-        "ancient Sichuan pines"
       ]
     }
   }

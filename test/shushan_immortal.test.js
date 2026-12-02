@@ -360,6 +360,7 @@ test("Shushan Sword Immortal: zero martial thresholds, true ceiling vs Huang Sha
     assert.equal(bossWin.data.outcome, "kill_win");
 
     // 2. Comprehend T4 bixie_manual with exp < 300 and attrs === "—" (zero thresholds)
+    runCli(["event-effect", "--branch", "xiangyang_lane_unlocked"], tmpDir);
     runCli(["go", "fly", "xiangyang_lane"], tmpDir);
     assert.equal(runCli(["take", "bixie_manual"], tmpDir).ok, true);
     const studyRes = runCli(["use", "bixie_manual"], tmpDir);

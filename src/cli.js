@@ -1,6 +1,6 @@
 import { ERROR_CODES, SoftError } from "./errors.js";
 
-const BOOLEAN_FLAGS = new Set(["help", "h", "stdin", "pin", "confirm", "refill"]);
+const BOOLEAN_FLAGS = new Set(["help", "h", "stdin", "pin", "confirm", "refill", "search", "enter"]);
 
 export const COMMANDS = Object.freeze({
   save: {
@@ -17,9 +17,9 @@ export const COMMANDS = Object.freeze({
   },
   look: {
     group: "perception_move",
-    usage: "look [target_id]",
-    description: "Inspect current room, exits, NPCs, ground items, or a specific target.",
-    options: [],
+    usage: "look [target_id] [--search]",
+    description: "Inspect current room, exits, NPCs, ground items, or spend 1 shichen carefully searching (--search).",
+    options: ["--search"],
   },
   go: {
     group: "perception_move",
@@ -124,7 +124,7 @@ export const COMMANDS = Object.freeze({
   },
   story: {
     group: "sandbox_aux",
-    usage: "story <query|advance|record|clue|item|quest|ending> [options]",
+    usage: "story <query|advance|record|clue|item|quest|scene|ending> [options]",
     description: "Query or advance the 9-node relational Xiaoao Jianghu story graph, player choices log, rumors, NPC personas, and autonomous world endings.",
     options: ["--node <id>", "--status <dormant|brewing|resolved>", "--outcome <id>", "--trajectory <id>", "--rumor <text>", "--summary <text>", "--tags <a,b>", "--tag <tag>", "--npc <id>", "--stdin"],
   },

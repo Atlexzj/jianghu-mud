@@ -4,7 +4,7 @@
 
 **LLMD — Xiaoao Jianghu Grand World Edition** is a single-player Wuxia text RPG built on a **BYO-Agent (Bring Your Own AI Agent) + Zero-Dependency Deterministic CLI Kernel** architecture. It brings the disciplined martial arts progression and restrained Jianghu atmosphere of classic Chinese MUDs (PKUXKX) into a lightweight local setup, powered by LLMs for natural-language freedom, long-term memory, autonomous off-screen world evolution, and seamless bilingual play.
 
-- **Deterministic Kernel (`src/` + `game_play/.llmd/`)**: Zero external dependencies. Governs **22 CLI subcommands**, the **16-region / 30-room world topology**, **46 NPCs (25 with canon novel personas)**, **82 five-tier martial arts**, **38 standard items + 5 Shushan elixirs**, **4 town martial halls & 11 joinable sects**, **4 cross-city travel modes**, a **9-node relational story graph (`story_db.json`)**, **mortal lifespan & autonomous world endings**, daily micro-quests, virtual time, segmented combat, dice checks, and multi-save persistence as the single physical source of truth.
+- **Deterministic Kernel (`src/` + `game_play/.llmd/`)**: Zero external dependencies. Governs **22 CLI subcommands**, the **16-region / 108-room sandbox topology (+ DM temporary roadside scenes)**, **47 NPCs (25 with canon novel personas)**, **82 five-tier martial arts**, **38 standard items + 5 Shushan elixirs**, **4 town martial halls & 11 joinable sects**, **4 cross-city travel modes**, a **9-node relational story graph (`story_db.json`)**, **mortal lifespan & autonomous world endings**, daily micro-quests, virtual time, segmented combat, dice checks, and multi-save persistence as the single physical source of truth.
 - **AI Agent (`game_play/`)**: Reuses your existing Coding Agent (Codex, Claude Code, Antigravity, WorkBuddy, Cursor, OpenCode, etc.) as the Game Master.
 
 ---
@@ -36,7 +36,7 @@ To avoid approval popups on every turn, allowlist only the game CLI prefix in yo
 ## Core Systems & Xiaoao Jianghu Grand World Highlights
 
 1. **Grand World Topology & Cross-City Travel**
-   - Begin in the **9-location Qingshui Town** starter hub. Defeating or outsmarting the **One-Eyed Saber Bandit (`独眼刀客`)** in the Ruined Temple unlocks the outer world across **16 regions and 30 rooms** (Luoyang, Huashan, Songshan, Taishan, North & South Hengshan, Fuzhou, Wudang, Shaolin, Wuyi/Meizhuang, Black Wood Cliff, and the late-game Imperial Palace).
+   - Begin in the **9-location Qingshui Town** starter hub. Defeating or outsmarting the **One-Eyed Saber Bandit (`独眼刀客`)** in the Ruined Temple unlocks the outer world across **16 regions and 108 rooms** (Luoyang, Huashan, Songshan, Taishan, North & South Hengshan, Fuzhou, Wudang, Shaolin, Wuyi/Meizhuang, Black Wood Cliff, and the late-game Imperial Palace).
    - Travel between regions using **4 travel modes** (`walk`, `carriage`, `horse`, `boat`), with dynamic `map.svg` and `ascii_map` redraws.
 2. **Five-Tier Martial Arts, 11 Sects & Teaching NPCs**
    - Features **82 T1–T5 martial arts** (base skill cap `60`, reaching up to effective `108` with T5 tier bonuses), **4 town martial halls**, **11 joinable sects (`sect`)**, and high-affinity one-shot consultation of top-tier masters.

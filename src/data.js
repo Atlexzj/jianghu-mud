@@ -1,3 +1,4 @@
+import { getActiveTempRooms } from "./scenes.js";
 import fs from "node:fs";
 import path from "node:path";
 import { DATA_DIR } from "./paths.js";
@@ -39,4 +40,22 @@ export function loadWorldData() {
     questsById: indexById(quests),
     guides,
   });
+}
+
+/**
+ * Overlay active DM-created temporary sandbox rooms from the current save onto base worldData.
+ */
+export function withDynamicWorldData(baseWorldData, save) {
+  const tempRooms = getActiveTempRooms(save);
+  if (!tempRooms.length) return baseWorldData;
+  const rooms = [...baseWorldData.rooms, ...tempRooms];
+  const roomsById = Object.assign(Object.create(null), baseWorldData.roomsById);
+  for (const r of tempRooms) {
+    roomsById[r.id] = r;
+  }
+  return {
+    ...baseWorldData,
+    rooms,
+    roomsById,
+  };
 }

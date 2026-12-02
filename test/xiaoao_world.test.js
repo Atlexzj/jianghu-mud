@@ -123,6 +123,7 @@ test("Xiaoao Jianghu world: Qingshui exit gate, 4 travel modes (walk/carriage/ho
 
     // 6. Huashan Siguo Cliff: apprentice under Feng Qingyang (affinity >= 50) to learn Dugu Nine Swords
     runCli(["go", "fly", "siguo_cliff"], tmpDir);
+    runCli(["look", "--search"], tmpDir);
     runCli(["event-effect", "--affinity", "feng_qingyang:55"], tmpDir);
     assert.equal(runCli(["sect", "apprentice", "feng_qingyang"], tmpDir).ok, true);
     const learnDugu = runCli(["talk", "feng_qingyang"], tmpDir);
@@ -134,7 +135,7 @@ test("Xiaoao Jianghu world: Qingshui exit gate, 4 travel modes (walk/carriage/ho
     assert.equal(palaceLocked.ok, false);
     assert.equal(palaceLocked.error.code, "ACTION_FORBIDDEN_IN_ROOM");
 
-    runCli(["go", "fly", "heimuya"], tmpDir);
+    runCli(["go", "fly", "heimuya_garden"], tmpDir);
     let dfOut = "ongoing";
     for (let i = 0; i < 10 && dfOut === "ongoing"; i += 1) {
       const r = runCli(
@@ -184,7 +185,8 @@ test("Xiaoao Jianghu IF ripple audit: bixie_manual pickup, Plum Manor dungeon ga
     runCli(["go", "fly", "home"], tmpDir);
     assert.equal(runCli(["train", "meditate", "--months", "3"], tmpDir).ok, true);
 
-    // 1. bixie_manual is attainable at xiangyang_lane
+    // 1. bixie_manual is attainable at xiangyang_lane once unlocked
+    runCli(["event-effect", "--branch", "xiangyang_lane_unlocked"], tmpDir);
     runCli(["go", "fly", "xiangyang_lane"], tmpDir);
     const takeManual = runCli(["take", "bixie_manual"], tmpDir);
     assert.equal(takeManual.ok, true);
@@ -207,13 +209,15 @@ test("Xiaoao Jianghu IF ripple audit: bixie_manual pickup, Plum Manor dungeon ga
     assert.ok(yyTalk.data.if_impacts.some((x) => x.includes("liu_qu_saved")));
     assert.equal(yyTalk.data.affinity, 15);
 
-    // 4. Plum Manor dungeon gate: Ren Woxing blocked before defeating Huangzhonggong
-    runCli(["go", "fly", "meizhuang"], tmpDir);
+    // 4. Plum Manor dungeon gate: Ren Woxing (in meizhuang_dungeon) blocked before defeating Huangzhonggong
+    runCli(["go", "fly", "meizhuang_dungeon"], tmpDir);
     const rwxBlocked = runCli(["talk", "ren_woxing"], tmpDir);
     assert.equal(rwxBlocked.ok, false);
     assert.equal(rwxBlocked.error.code, "ACTION_FORBIDDEN_IN_ROOM");
+    runCli(["go", "south"], tmpDir); // back to meizhuang hall
     runCli(["fight", "huangzhonggong", "--mode", "kill", "--stance", "aggro", "--action", "yujian"], tmpDir);
     runCli(["fight", "huangzhonggong", "--mode", "kill", "--stance", "aggro", "--action", "yujian"], tmpDir);
+    runCli(["go", "north"], tmpDir); // enter meizhuang_dungeon
     runCli(["event-effect", "--affinity", "ren_woxing:55"], tmpDir);
     assert.equal(runCli(["sect", "apprentice", "ren_woxing"], tmpDir).ok, true);
     const rwxOpen = runCli(["talk", "ren_woxing"], tmpDir);
@@ -221,7 +225,7 @@ test("Xiaoao Jianghu IF ripple audit: bixie_manual pickup, Plum Manor dungeon ga
     assert.ok(rwxOpen.data.learned_skills.includes("xixing_force"));
 
     // 5. Defeat Dongfang Bubai (weakened by meizhuang_cleared) -> Face Huang Shang (weakened by fuwei_saved + liu_qu_saved)
-    runCli(["go", "fly", "heimuya"], tmpDir);
+    runCli(["go", "fly", "heimuya_garden"], tmpDir);
     const dfFirst = runCli(["fight", "dongfang_bubai", "--mode", "kill", "--stance", "aggro", "--action", "dao", "--spell", "wulei"], tmpDir);
     assert.ok(dfFirst.data.if_modifiers.some((m) => m.includes("meizhuang_cleared")));
     for (let i = 0; i < 10 && dfFirst.data.outcome === "ongoing"; i += 1) {
@@ -310,6 +314,7 @@ test("Xiaoao Jianghu 5-tier martial arts catalog: requirements, difficulty scali
     runCli(["go", "fly", "temple"], tmpDir);
     runCli(["fight", "bandit_boss", "--mode", "kill", "--stance", "aggro", "--action", "yujian"], tmpDir);
     runCli(["go", "fly", "siguo_cliff"], tmpDir);
+    runCli(["look", "--search"], tmpDir);
     const rejected = runCli(["talk", "feng_qingyang"], tmpDir);
     assert.equal(rejected.ok, true);
     assert.equal(rejected.data.learned_skills.length, 0);
@@ -473,6 +478,8 @@ test("Full-world all-region NPC smoke (Five Mountains, Shaolin, Plum Manor, Blac
     world.npcs.bandit_boss.alive = false;
     world.flags.boss_defeated = true;
     world.flags.meizhuang_cleared = true;
+    world.flags.siguo_cave_found = true;
+    world.flags.xiangyang_lane_unlocked = true;
     world.flags.palace_unlocked = true;
     fs.writeFileSync(worldPath, JSON.stringify(world, null, 2));
 
@@ -481,15 +488,20 @@ test("Full-world all-region NPC smoke (Five Mountains, Shaolin, Plum Manor, Blac
       ["fuzhou", ["lin_zhennan", "lin_pingzhi"]],
       ["xiangyang_lane", []],
       ["hengyang", ["linghu_chong", "yilin", "tian_boguang"]],
-      ["liu_manor", ["liu_zhengfeng", "qu_yang"]],
+      ["liu_manor", ["liu_zhengfeng"]],
+      ["hengyang_valley", ["qu_yang"]],
       ["huashan", ["yue_buqun"]],
       ["siguo_cliff", ["feng_qingyang"]],
       ["luoyang", ["ren_yingying"]],
       ["shaolin", ["fangzheng"]],
-      ["meizhuang", ["huangzhonggong", "ren_woxing"]],
-      ["songshan", ["zuo_lengchan", "fei_bin"]],
+      ["shaolin_damo", ["fangsheng"]],
+      ["meizhuang", ["huangzhonggong"]],
+      ["meizhuang_dungeon", ["ren_woxing"]],
+      ["songshan_junji", ["zuo_lengchan"]],
+      ["songshan_hall", ["fei_bin"]],
       ["qingcheng", ["yu_canghai"]],
-      ["heimuya", ["xiang_wentian", "dongfang_bubai"]],
+      ["heimuya", ["xiang_wentian"]],
+      ["heimuya_garden", ["dongfang_bubai"]],
       ["palace", ["huang_shang"]],
     ];
 
@@ -935,6 +947,7 @@ test("High-tier NPC affinity & relationship progression: DM +/- affinity, friend
     fs.writeFileSync(playerPath, JSON.stringify(p, null, 2));
 
     runCli(["go", "fly", "siguo_cliff"], tmpDir);
+    runCli(["look", "--search"], tmpDir);
     const talkBefore = runCli(["talk", "feng_qingyang"], tmpDir);
     assert.equal(talkBefore.ok, true);
     assert.ok(!talkBefore.data.learned_skills.includes("dugu_nine_swords"));
@@ -1096,6 +1109,7 @@ test("High-tier NPC one-shot random secret art consultation (affinity >= 75, str
 
     // At affinity 60 (< 75), consult-secret MUST fail
     const w = JSON.parse(fs.readFileSync(worldPath, "utf8"));
+    w.flags.siguo_cave_found = true;
     w.npcs.feng_qingyang.affinity = 60;
     fs.writeFileSync(worldPath, JSON.stringify(w, null, 2));
     assert.equal(runCli(["sect", "consult-secret", "feng_qingyang"], tmpDir).ok, false);
@@ -1610,7 +1624,7 @@ test("Two-month pre-canon calm period: peaceful Fuzhou & Hengyang on Day 1..59, 
     // Yu Canghai is still at Mount Qingcheng; Fei Bin is still at Mount Song
     const qc = runCli(["go", "fly", "qingcheng"], tmpDir);
     assert.ok(qc.context.npcs.some((n) => n.id === "yu_canghai"));
-    const ss = runCli(["go", "fly", "songshan"], tmpDir);
+    const ss = runCli(["go", "fly", "songshan_hall"], tmpDir);
     assert.ok(ss.context.npcs.some((n) => n.id === "fei_bin"));
 
     // Liu Manor is peaceful before Day 90; golden_basin quest is blocked while dormant
@@ -1681,6 +1695,353 @@ test("Two-month pre-canon calm period: peaceful Fuzhou & Hengyang on Day 1..59, 
     runCli(["train", "meditate", "--days", "190"], tmpDir);
     const qAfterWait = runCli(["story", "query", "--node", "fuwei_crisis"], tmpDir);
     assert.equal(qAfterWait.data.nodes[0].current_outcome, "fuwei_saved");
+  } finally {
+    fs.rmSync(tmpDir, { recursive: true, force: true });
+  }
+});
+
+test("14-region Jianghu sandbox expansion: all 14 destinations have connected multi-room grids, symmetric exits, and regional ASCII/SVG maps", async () => {
+  const { loadWorldData } = await import("../src/data.js");
+  const { renderAsciiMap, renderSvgMap } = await import("../src/map.js");
+  const world = loadWorldData();
+
+  const expectedRegions = [
+    "fuzhou",
+    "hengyang",
+    "huashan",
+    "luoyang",
+    "shaolin",
+    "songshan",
+    "meizhuang",
+    "heimuya",
+    "wudang",
+    "junshan",
+    "wuduling",
+    "beiyue_hengshan",
+    "taishan",
+    "qingcheng",
+  ];
+
+  const opposite = { north: "south", south: "north", east: "west", west: "east" };
+  const deltas = { north: [0, -1], south: [0, 1], east: [1, 0], west: [-1, 0] };
+
+  for (const reg of expectedRegions) {
+    const rooms = world.rooms.filter((r) => r.region === reg);
+    assert.ok(rooms.length >= 6, `Region ${reg} should have at least 6 rooms, got ${rooms.length}`);
+
+    const hubs = rooms.filter((r) => r.is_hub);
+    assert.equal(hubs.length, 1, `Region ${reg} should have exactly 1 travel hub`);
+    const hub = hubs[0];
+
+    const coords = new Set();
+    for (const r of rooms) {
+      assert.deepEqual(r.world_coord, hub.world_coord, `Room ${r.id} shares region world_coord`);
+      const key = `${r.coord.x},${r.coord.y}`;
+      assert.ok(!coords.has(key), `Duplicate local coord ${key} in region ${reg}`);
+      coords.add(key);
+
+      for (const [dir, tid] of Object.entries(r.exits)) {
+        const target = world.roomsById[tid];
+        assert.ok(target, `Target ${tid} exists`);
+        assert.equal(target.region, reg, `Exit ${r.id}.${dir} stays within region ${reg}`);
+        assert.equal(target.exits[opposite[dir]], r.id, `Symmetric exit ${r.id} <-> ${tid}`);
+        const [dx, dy] = deltas[dir];
+        assert.equal(target.coord.x - r.coord.x, dx, `Grid dx for ${r.id}.${dir}`);
+        assert.equal(target.coord.y - r.coord.y, dy, `Grid dy for ${r.id}.${dir}`);
+      }
+    }
+
+    // BFS reachability from hub
+    const visited = new Set([hub.id]);
+    const queue = [hub.id];
+    while (queue.length > 0) {
+      const cur = queue.shift();
+      for (const nxt of Object.values(world.roomsById[cur].exits)) {
+        if (!visited.has(nxt)) {
+          visited.add(nxt);
+          queue.push(nxt);
+        }
+      }
+    }
+    assert.equal(visited.size, rooms.length, `All rooms in ${reg} must be reachable from ${hub.id}`);
+
+    // Regional ASCII & SVG maps render cleanly
+    const allIds = rooms.map((r) => r.id);
+    const ascii = renderAsciiMap(world, allIds, hub.id, "zh");
+    assert.ok(ascii.includes(`[*${hub.name.zh}*]`), `ASCII map highlights hub ${hub.id}`);
+    const svg = renderSvgMap(world, allIds, hub.id, "en");
+    assert.ok(svg.includes("Xiaoao Jianghu World Map"), `SVG map preserves title for ${reg}`);
+    assert.ok(svg.includes("#b83b2a"), `SVG map highlights current room in ${reg}`);
+  }
+
+  // Spot-check key user-requested Fuzhou & Luoyang landmarks
+  for (const id of [
+    "fuzhou_teahouse",
+    "fuzhou_street",
+    "fuzhou_inn",
+    "fuzhou_pharmacy",
+    "fuzhou_wharf",
+    "fuzhou_temple",
+    "xiangyang_lane",
+    "luoyang_street",
+    "luoyang_inn",
+    "luoyang_pharmacy",
+    "luoyang_teahouse",
+    "luoyang_wang_manor",
+    "luoyang_wharf",
+    "luoyang_yang_temple",
+  ]) {
+    assert.ok(world.roomsById[id], `Key landmark ${id} must exist`);
+  }
+});
+
+test("Hidden secret landmarks: Siguo Cliff secret cave & Feng Qingyang + Xiangyang Lane Old House unlock paths", () => {
+  const tmpDir = fs.mkdtempSync(path.join(os.tmpdir(), "llmd-secrets-"));
+  try {
+    runCli(["save", "new", "sec1", "--name", "楚长生", "--sect", "蜀山峨嵋"], tmpDir);
+    const wFile = path.join(tmpDir, ".llmd", "saves", "sec1", "world.json");
+    const w0 = JSON.parse(fs.readFileSync(wFile, "utf8"));
+    w0.flags.boss_defeated = true;
+    w0.npcs.bandit_boss.alive = false;
+    fs.writeFileSync(wFile, JSON.stringify(w0, null, 2));
+
+    // 1. Siguo Cliff before discovery: cave exit & Feng Qingyang both hidden and non-interactable
+    runCli(["go", "fly", "siguo_cliff"], tmpDir);
+    const lookBefore = runCli(["look"], tmpDir);
+    assert.equal(lookBefore.ok, true);
+    assert.ok(!lookBefore.data.exits.some((e) => e.room_id === "huashan_cave"), "huashan_cave exit must be hidden before discovery");
+    assert.ok(!lookBefore.data.npcs.some((n) => n.id === "feng_qingyang"), "feng_qingyang must be hidden before discovery");
+    assert.ok(!lookBefore.context.ascii_map.includes("秘洞"), "ASCII map must not leak huashan_cave before discovery");
+    assert.equal(runCli(["go", "north"], tmpDir).ok, false, "Cannot walk north into undiscovered huashan_cave");
+    assert.equal(runCli(["go", "fly", "huashan_cave"], tmpDir).ok, false, "Cannot fly into undiscovered huashan_cave");
+    assert.equal(runCli(["talk", "feng_qingyang"], tmpDir).ok, false, "Cannot talk to hidden feng_qingyang");
+
+    // 2. Spend 1 shichen (8 ke) carefully searching Siguo Cliff -> discovers cave & reveals Feng Qingyang
+    const searchRes = runCli(["look", "--search"], tmpDir);
+    assert.equal(searchRes.ok, true);
+    assert.equal(searchRes.data.ke_elapsed, 8);
+    assert.equal(searchRes.data.found_secret, true);
+    assert.equal(searchRes.data.discovery.unlocked_room, "huashan_cave");
+    assert.equal(searchRes.data.discovery.revealed_npc, "feng_qingyang");
+    assert.ok(searchRes.context.exits.includes("north"), "north exit to huashan_cave now visible");
+    assert.ok(searchRes.context.npcs.some((n) => n.id === "feng_qingyang"), "feng_qingyang now visible at siguo_cliff");
+
+    const enterCave = runCli(["go", "north"], tmpDir);
+    assert.equal(enterCave.ok, true);
+    assert.equal(enterCave.context.room_id, "huashan_cave");
+
+    // 3. Fuzhou Xiangyang Lane before unlock: east exit hidden & blocked
+    runCli(["go", "fly", "fuzhou"], tmpDir);
+    const fzBefore = runCli(["look"], tmpDir);
+    assert.ok(!fzBefore.data.exits.some((e) => e.room_id === "xiangyang_lane"), "xiangyang_lane exit must be hidden before unlock");
+    assert.equal(runCli(["go", "east"], tmpDir).ok, false, "Cannot walk east into locked xiangyang_lane");
+    assert.equal(runCli(["go", "fly", "xiangyang_lane"], tmpDir).ok, false, "Cannot fly into locked xiangyang_lane");
+
+    // 4. Saving Lin Zhennan family (fuwei_saved) + talking to Lin Pingzhi gratefully unlocks Xiangyang Lane
+    runCli(["event-effect", "--branch", "fuwei_saved"], tmpDir);
+    const talkPingzhi = runCli(["talk", "lin_pingzhi"], tmpDir);
+    assert.equal(talkPingzhi.ok, true);
+    assert.ok(talkPingzhi.context.exits.includes("east"), "xiangyang_lane unlocked after saving Lin family and talking to Lin Pingzhi");
+    const enterXiangyang = runCli(["go", "east"], tmpDir);
+    assert.equal(enterXiangyang.ok, true);
+    assert.equal(enterXiangyang.context.room_id, "xiangyang_lane");
+
+    // 5. Companion Linghu Chong unlock paths (both Siguo Cliff & Xiangyang Lane)
+    runCli(["save", "new", "sec2", "--name", "楚长生", "--sect", "蜀山峨嵋"], tmpDir);
+    const wFile2 = path.join(tmpDir, ".llmd", "saves", "sec2", "world.json");
+    const w2 = JSON.parse(fs.readFileSync(wFile2, "utf8"));
+    w2.flags.boss_defeated = true;
+    w2.npcs.bandit_boss.alive = false;
+    w2.npcs.linghu_chong.affinity = 50;
+    w2.npcs.linghu_chong.is_companion = true;
+    fs.writeFileSync(wFile2, JSON.stringify(w2, null, 2));
+
+    runCli(["go", "fly", "siguo_cliff"], tmpDir);
+    const drinkSiguo = runCli(["talk", "linghu_chong"], tmpDir);
+    assert.equal(drinkSiguo.ok, true);
+    assert.ok(drinkSiguo.context.npcs.some((n) => n.id === "feng_qingyang"), "Drinking with high-affinity Linghu Chong on Siguo Cliff reveals Feng Qingyang");
+
+    runCli(["go", "fly", "fuzhou_temple"], tmpDir);
+    const templeLinghu = runCli(["talk", "linghu_chong"], tmpDir);
+    assert.equal(templeLinghu.ok, true);
+    assert.ok(templeLinghu.context.story_state.resolved_branches.includes("xiangyang_lane_unlocked"), "Traveling with Linghu Chong in Fuzhou unlocks Xiangyang Lane");
+  } finally {
+    fs.rmSync(tmpDir, { recursive: true, force: true });
+  }
+});
+
+test("Full Xiaoao Jianghu canon hard hooks: Mu Gaofeng rescue, Huiyan Yilin, Day 105 Siguo penance, Luzhu Qin, Meizhuang jailbreak, Shaolin siege, Dingxian entrust & Heimuya assault", () => {
+  const tmpDir = fs.mkdtempSync(path.join(os.tmpdir(), "llmd-xiaoao-"));
+  try {
+    const slot = "t_canon_hooks";
+    const created = runCli(["save", "new", slot, "--name", "楚长生", "--sect", "蜀山峨嵋"], tmpDir);
+    assert.equal(created.ok, true);
+
+    // De-spoiler check on siguo_sword quest
+    const questsRaw = fs.readFileSync(path.join(process.cwd(), "src", "data", "quests.json"), "utf8");
+    const siguoQ = JSON.parse(questsRaw).find((q) => q.id === "siguo_sword");
+    assert.ok(siguoQ);
+    assert.equal(siguoQ.desc.zh.includes("风清扬"), false);
+    assert.equal(siguoQ.desc.zh.includes("独孤九剑"), false);
+
+    // Unlock Qingshui gate
+    runCli(["go", "fly", "temple"], tmpDir);
+    for (let i = 0; i < 6; i += 1) {
+      const f = runCli(["fight", "bandit_boss", "--mode", "kill", "--action", "yujian"], tmpDir);
+      if (f.ok && !f.context?.active_combat) break;
+    }
+
+    // 1. Defeat Mu Gaofeng in Hengyang -> lin_pingzhi_rescued + xiangyang_lane_unlocked
+    const flyHengStreet = runCli(["go", "fly", "hengyang_street"], tmpDir);
+    assert.equal(flyHengStreet.ok, true);
+    for (let i = 0; i < 6; i += 1) {
+      const f = runCli(["fight", "mu_gaofeng", "--mode", "kill", "--action", "yujian"], tmpDir);
+      if (f.ok && !f.context?.active_combat) break;
+    }
+    const st1 = runCli(["status"], tmpDir);
+    assert.equal(st1.context.story_state.resolved_branches.includes("lin_pingzhi_rescued"), true);
+    assert.equal(st1.context.story_state.resolved_branches.includes("xiangyang_lane_unlocked"), true);
+
+    // 2. Defeat Tian Boguang at Hengyang -> huiyan_yilin_saved
+    runCli(["go", "fly", "hengyang"], tmpDir);
+    for (let i = 0; i < 6; i += 1) {
+      const f = runCli(["fight", "tian_boguang", "--mode", "kill", "--action", "yujian"], tmpDir);
+      if (f.ok && !f.context?.active_combat) break;
+    }
+    const st2 = runCli(["status"], tmpDir);
+    assert.equal(st2.context.story_state.resolved_branches.includes("huiyan_yilin_saved"), true);
+
+    // 3. Day 105 autonomous milestone -> Linghu Chong moves to siguo_cliff + linghu_siguo_punished
+    runCli(["train", "meditate", "--days", "110"], tmpDir);
+    const lhcProfile = runCli(["story", "query", "--npc", "linghu_chong"], tmpDir);
+    assert.equal(lhcProfile.ok, true);
+    assert.equal(lhcProfile.data.npc_profile.room_id, "siguo_cliff");
+    assert.equal(lhcProfile.context.story_state.resolved_branches.includes("linghu_siguo_punished"), true);
+
+    // 4. Luzhu Lane Qin bond -> luzhu_qin_met
+    runCli(["event-effect", "--affinity", "linghu_chong:40"], tmpDir);
+    runCli(["go", "fly", "luoyang"], tmpDir);
+    const talkYing = runCli(["talk", "ren_yingying"], tmpDir);
+    assert.equal(talkYing.ok, true);
+    assert.equal(talkYing.context.story_state.resolved_branches.includes("luzhu_qin_met"), true);
+
+    // 5. Plum Manor jailbreak -> meizhuang_cleared + talk ren_woxing -> ren_woxing_freed
+    runCli(["event-effect", "--branch", "meizhuang_cleared"], tmpDir);
+    runCli(["go", "fly", "meizhuang_dungeon"], tmpDir);
+    const talkRen = runCli(["talk", "ren_woxing"], tmpDir);
+    assert.equal(talkRen.ok, true);
+    assert.equal(talkRen.context.story_state.resolved_branches.includes("ren_woxing_freed"), true);
+
+    // 6. Shaolin siege -> talk fangzheng at shaolin -> shaolin_siege_started; defeat zuo_lengchan -> shaolin_three_duels
+    runCli(["go", "fly", "shaolin"], tmpDir);
+    const talkFang = runCli(["talk", "fangzheng"], tmpDir);
+    assert.equal(talkFang.ok, true);
+    assert.equal(talkFang.context.story_state.resolved_branches.includes("shaolin_siege_started"), true);
+    runCli(["go", "fly", "songshan_junji"], tmpDir);
+    for (let i = 0; i < 6; i += 1) {
+      const f = runCli(["fight", "zuo_lengchan", "--mode", "kill", "--action", "yujian"], tmpDir);
+      if (f.ok && !f.context?.active_combat) break;
+    }
+    const st3 = runCli(["status"], tmpDir);
+    assert.equal(st3.context.story_state.resolved_branches.includes("shaolin_three_duels"), true);
+
+    // 7. Hengshan Dingxian entrust -> hengshan_abbot_entrust
+    runCli(["go", "fly", "beiyue_hengshan"], tmpDir);
+    const talkDing = runCli(["talk", "dingxian"], tmpDir);
+    assert.equal(talkDing.ok, true);
+    assert.equal(talkDing.context.story_state.resolved_branches.includes("hengshan_abbot_entrust"), true);
+
+    // 8. Black Wood Cliff assault -> heimuya_assault
+    runCli(["go", "fly", "heimuya"], tmpDir);
+    const talkXiang = runCli(["talk", "xiang_wentian"], tmpDir);
+    assert.equal(talkXiang.ok, true);
+    assert.equal(talkXiang.context.story_state.resolved_branches.includes("heimuya_assault"), true);
+  } finally {
+    fs.rmSync(tmpDir, { recursive: true, force: true });
+  }
+});
+
+test("DM dynamic temporary roadside sandbox (story scene): preset & custom creation, map rendering, movement, NPC relocation, go leave, and clean teardown", () => {
+  const tmpDir = fs.mkdtempSync(path.join(os.tmpdir(), "llmd-xiaoao-"));
+  try {
+    const slot = "t_temp_scene";
+    const created = runCli(["save", "new", slot, "--name", "楚长生", "--sect", "蜀山峨嵋"], tmpDir);
+    assert.equal(created.ok, true);
+
+    // Unlock Qingshui gate & travel to huashan
+    runCli(["go", "fly", "temple"], tmpDir);
+    for (let i = 0; i < 6; i += 1) {
+      const f = runCli(["fight", "bandit_boss", "--mode", "kill", "--action", "yujian"], tmpDir);
+      if (f.ok && !f.context?.active_combat) break;
+    }
+    runCli(["go", "fly", "huashan"], tmpDir);
+
+    // 1. Create preset 3-room roadside sandbox and enter immediately
+    const sc1 = runCli([
+      "story", "scene", "create",
+      "--id", "yaowang_miao",
+      "--name", "药王庙荒郊",
+      "--anchor", "huashan",
+      "--enter",
+    ], tmpDir);
+    assert.equal(sc1.ok, true, JSON.stringify(sc1));
+    assert.equal(sc1.data.scene.id, "yaowang_miao");
+    assert.equal(sc1.data.scene.rooms.length, 3);
+    assert.equal(sc1.context.room_id, "scene_yaowang_miao_entry");
+    assert.ok(sc1.context.ascii_map.includes("药王庙荒郊"));
+
+    // Move inside temporary sandbox & relocate NPC into it
+    const mvSouth = runCli(["go", "south"], tmpDir);
+    assert.equal(mvSouth.ok, true);
+    assert.equal(mvSouth.context.room_id, "scene_yaowang_miao_main");
+    const moveNpc = runCli(["event-effect", "--move-npc", "yue_buqun:scene_yaowang_miao_main"], tmpDir);
+    assert.equal(moveNpc.ok, true, JSON.stringify(moveNpc));
+    const lookMain = runCli(["look"], tmpDir);
+    assert.ok(lookMain.data.npcs.some((n) => n.id === "yue_buqun"));
+
+    // Step out via go leave back to anchor huashan
+    const left = runCli(["go", "leave"], tmpDir);
+    assert.equal(left.ok, true);
+    assert.equal(left.context.room_id, "huashan");
+
+    // 2. Create custom JSON temporary sandbox (五霸冈)
+    const customRooms = JSON.stringify([
+      { id: "slope", name: "五霸冈坡道", desc: "荒冈坡道，豪客云集。", coord: { x: 0, y: 0 }, exits: { north: "summit" } },
+      { id: "summit", name: "五霸冈老君庙", desc: "破败老君庙前群豪把酒言欢。", coord: { x: 0, y: -1 }, exits: {} },
+    ]);
+    const sc2 = runCli([
+      "story", "scene", "create",
+      "--id", "wubagang",
+      "--name", "五霸冈",
+      "--anchor", "luoyang",
+      "--rooms", customRooms,
+      "--enter",
+    ], tmpDir);
+    assert.equal(sc2.ok, true, JSON.stringify(sc2));
+    assert.equal(sc2.context.room_id, "scene_wubagang_slope");
+
+    // Auto-mirrored bidirectional movement
+    const toSummit = runCli(["go", "north"], tmpDir);
+    assert.equal(toSummit.ok, true);
+    assert.equal(toSummit.context.room_id, "scene_wubagang_summit");
+    const backSlope = runCli(["go", "south"], tmpDir);
+    assert.equal(backSlope.ok, true);
+    assert.equal(backSlope.context.room_id, "scene_wubagang_slope");
+
+    // List active scenes
+    const listed = runCli(["story", "scene", "list"], tmpDir);
+    assert.equal(listed.ok, true);
+    assert.equal(listed.data.active_scenes.length, 2);
+
+    // Close both scenes and verify safe return of player & relocated NPCs
+    const closed2 = runCli(["story", "scene", "close", "wubagang"], tmpDir);
+    assert.equal(closed2.ok, true);
+    assert.equal(closed2.data.player_returned, true);
+    assert.equal(closed2.context.room_id, "luoyang");
+
+    const closed1 = runCli(["story", "scene", "close", "yaowang_miao"], tmpDir);
+    assert.equal(closed1.ok, true);
+    assert.ok(closed1.data.returned_npcs.some((r) => r.npc_id === "yue_buqun"));
   } finally {
     fs.rmSync(tmpDir, { recursive: true, force: true });
   }

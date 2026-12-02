@@ -1,5 +1,5 @@
 import { loadConfig } from "./config.js";
-import { loadWorldData } from "./data.js";
+import { loadWorldData, withDynamicWorldData } from "./data.js";
 import { COMMANDS, parseArgs, readStdinUtf8 } from "./cli.js";
 import { handleCheck } from "./commands/check.js";
 import {
@@ -174,12 +174,13 @@ export async function runCli(argv = process.argv.slice(2)) {
           "Inspect the ending via 'story query', or start a new run via 'save new ...' / 'save reset --confirm'."
         );
       }
+      const dynamicWorldData = withDynamicWorldData(worldData, activeMeta.save);
       const ctx = {
         args,
         flags,
         save: activeMeta.save,
         activeSlot: activeMeta.activeSlot,
-        worldData,
+        worldData: dynamicWorldData,
         config,
         rng,
       };

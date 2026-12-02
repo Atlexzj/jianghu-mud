@@ -13,6 +13,7 @@ import {
   SECTS,
 } from "../sects.js";
 import { isShushanImmortal } from "../shushan.js";
+import { isNpcVisible } from "../secrets.js";
 import { persistSave } from "../storage.js";
 import { syncWorldStoryOnTimeAdvance } from "../story_db.js";
 import { advanceTime, KE_PER_DAY } from "../time.js";
@@ -346,7 +347,7 @@ export function handleSect({ args, save, worldData, config, rng, activeSlot }) {
     }
     const npcState = save.world.npcs?.[npcId];
     const npcTpl = worldData.npcsById?.[npcId];
-    if (!npcState || !npcTpl || !npcState.alive || npcState.room_id !== save.player.room_id) {
+    if (!npcState || !npcTpl || !npcState.alive || npcState.room_id !== save.player.room_id || !isNpcVisible(npcTpl, save)) {
       throw new SoftError(ERROR_CODES.ENTITY_NOT_FOUND, `NPC '${npcId}' is not present here.`);
     }
     if (!isFormalSectHighNpc(npcTpl)) {
@@ -422,7 +423,7 @@ export function handleSect({ args, save, worldData, config, rng, activeSlot }) {
     }
     const npcState = save.world.npcs?.[npcId];
     const npcTpl = worldData.npcsById?.[npcId];
-    if (!npcState || !npcTpl || !npcState.alive || npcState.room_id !== save.player.room_id) {
+    if (!npcState || !npcTpl || !npcState.alive || npcState.room_id !== save.player.room_id || !isNpcVisible(npcTpl, save)) {
       throw new SoftError(ERROR_CODES.ENTITY_NOT_FOUND, `NPC '${npcId}' is not present here.`);
     }
     const secretList = Array.isArray(npcTpl.secret_skills) ? npcTpl.secret_skills : [];

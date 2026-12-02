@@ -2,6 +2,8 @@ import { buildSuccessEnvelope } from "../envelope.js";
 import { ERROR_CODES, EVENT_TYPES, SoftError } from "../errors.js";
 import { buildContext, buildHud, maybeGmHint } from "../presenter.js";
 import { addInvItem } from "../inventory.js";
+import { withDynamicWorldData } from "../data.js";
+import { closeTempScene, createTempScene, ensureTempScenes, enterTempScene } from "../scenes.js";
 import { persistSave } from "../storage.js";
 import {
   addStoryClue,
@@ -444,9 +446,129 @@ export function handleStory({ args, flags, save, worldData, config, activeSlot }
     });
   }
 
+  if (sub === "scene") {
+    const action = (args[1] || "list").trim().toLowerCase();
+    if (action === "list") {
+      const scenes = Object.values(ensureTempScenes(save)).filter((s) => s && s.active);
+      return buildSuccessEnvelope({
+        activeSlot,
+        lang,
+        hud: buildHud(save, worldData),
+        context: buildContext(save, worldData),
+        data: {
+          action: "scene_list",
+          active_scenes: scenes.map((s) => ({
+            id: s.id,
+            name: s.name[lang] ?? s.name.zh,
+            anchor_room_id: s.anchor_room_id,
+            entry_room_id: s.entry_room_id,
+            room_count: s.rooms.length,
+            rooms: s.rooms.map((r) => ({ id: r.id, name: r.name[lang] ?? r.name.zh, exits: r.exits })),
+          })),
+        },
+      });
+    }
+
+    if (action === "create") {
+      const rawRoomsJson = flags.rooms ?? (flags.stdin ? flags._stdinText : null);
+      let roomsSpec = null;
+      if (rawRoomsJson) {
+        try {
+          roomsSpec = JSON.parse(String(rawRoomsJson));
+        } catch (err) {
+          throw new SoftError(
+            ERROR_CODES.INVALID_ARGS,
+            `Invalid JSON for --rooms: ${err.message}`,
+            'Pass a JSON array of room specs: [{"id":"gate","name":"山门","exits":{"south":"hall"}}]'
+          );
+        }
+      }
+      const scene = createTempScene(save, worldData, {
+        rawId: flags.id || args[2],
+        name: flags.name,
+        desc: flags.desc,
+        anchorRoomId: flags.anchor,
+        roomsSpec,
+        lang,
+      });
+      if (flags.enter) {
+        enterTempScene(save, scene.id);
+      }
+      const nextWorldData = withDynamicWorldData(worldData, save);
+      save.player.turn_count = (save.player.turn_count ?? 0) + 1;
+      persistSave(activeSlot, save, ["meta", "player", "world"]);
+      return buildSuccessEnvelope({
+        activeSlot,
+        lang,
+        hud: buildHud(save, nextWorldData),
+        context: buildContext(save, nextWorldData),
+        data: {
+          action: "scene_create",
+          scene: {
+            id: scene.id,
+            name: scene.name[lang] ?? scene.name.zh,
+            anchor_room_id: scene.anchor_room_id,
+            entry_room_id: scene.entry_room_id,
+            entered: Boolean(flags.enter),
+            rooms: scene.rooms.map((r) => ({ id: r.id, name: r.name[lang] ?? r.name.zh, exits: r.exits })),
+          },
+        },
+        gmHint: maybeGmHint(save.player, config, { lang }),
+      });
+    }
+
+    if (action === "enter") {
+      const sceneId = String(args[2] || flags.id || "").trim();
+      const scene = enterTempScene(save, sceneId);
+      const nextWorldData = withDynamicWorldData(worldData, save);
+      save.player.turn_count = (save.player.turn_count ?? 0) + 1;
+      persistSave(activeSlot, save, ["meta", "player", "world"]);
+      return buildSuccessEnvelope({
+        activeSlot,
+        lang,
+        hud: buildHud(save, nextWorldData),
+        context: buildContext(save, nextWorldData),
+        data: {
+          action: "scene_enter",
+          scene_id: scene.id,
+          entry_room_id: scene.entry_room_id,
+        },
+        gmHint: maybeGmHint(save.player, config, { lang }),
+      });
+    }
+
+    if (action === "close") {
+      const sceneId = String(args[2] || flags.id || "").trim();
+      const res = closeTempScene(save, worldData, sceneId);
+      const nextWorldData = withDynamicWorldData(worldData, save);
+      save.player.turn_count = (save.player.turn_count ?? 0) + 1;
+      persistSave(activeSlot, save, ["meta", "player", "world"]);
+      return buildSuccessEnvelope({
+        activeSlot,
+        lang,
+        hud: buildHud(save, nextWorldData),
+        context: buildContext(save, nextWorldData),
+        data: {
+          action: "scene_close",
+          scene_id: res.scene.id,
+          anchor_room_id: res.anchor_room_id,
+          player_returned: res.player_returned,
+          returned_npcs: res.returned_npcs,
+        },
+        gmHint: maybeGmHint(save.player, config, { lang }),
+      });
+    }
+
+    throw new SoftError(
+      ERROR_CODES.INVALID_ARGS,
+      `Invalid story scene action '${action}'.`,
+      "Use: story scene <create|list|enter|close>"
+    );
+  }
+
   throw new SoftError(
     ERROR_CODES.INVALID_ARGS,
     `Invalid story subcommand '${sub}'.`,
-    "Use: story <query|advance|record|clue|item|quest|ending>"
+    "Use: story <query|advance|record|clue|item|quest|scene|ending>"
   );
 }

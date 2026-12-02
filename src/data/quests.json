@@ -138,12 +138,12 @@
       "silver": 40
     },
     "if_branches": {
-      "canon": "登上华山思过崖拜见风清扬，观摩五岳石壁破招并习得独孤九剑。",
+      "canon": "登上华山思过崖探望面壁的令狐冲或静心细探崖壁，循线索触发华山隐秘奇遇。",
       "if_expose": "查明岳不群暗夺剑谱之谋，可选择提前揭穿或正面交锋（触发 yue_exposed）。"
     },
     "desc": {
-      "zh": "赴华山思过崖参悟石壁剑招并向风清扬求教独孤九剑，亦可暗中查证岳不群“君子剑”背后的伪善图谋。",
-      "en": "Ascend Repentance Cliff to learn Dugu Nine Swords from Feng Qingyang, and decide whether to expose Yue Buqun's hypocrisy early."
+      "zh": "华山思过崖寒风凛冽，令狐冲被罚面壁思过。可携酒上崖探望或静心游历思过崖，亦可暗中查证岳不群“君子剑”背后的隐情。",
+      "en": "Cold winds sweep Mount Hua's Repentance Cliff where Linghu Chong faces penance. Visit him with wine or quietly explore the cliffside, or investigate the truth behind Yue Buqun's 'Gentleman Sword' facade."
     }
   },
   {

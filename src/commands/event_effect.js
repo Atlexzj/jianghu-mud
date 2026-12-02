@@ -31,6 +31,50 @@ export const STORY_BRANCH_FLAGS = Object.freeze({
     zh: "查明皇城深宫秘道与密令（解锁皇城深宫大内，可直面幕后黑手）",
     en: "Forbidden Palace access unlocked via narrative breakthrough",
   },
+  siguo_cave_found: {
+    zh: "发现华山思过崖后洞秘密（解锁思过崖秘洞，隐世前辈风清扬现身）",
+    en: "Discovered the hidden cavern behind Repentance Cliff (unlocks secret cave & reveals Feng Qingyang)",
+  },
+  xiangyang_lane_unlocked: {
+    zh: "获知福州向阳巷林家老宅秘密（解锁向阳巷老宅入口）",
+    en: "Learned the secret of the Lin family's Xiangyang Lane old house (unlocks entrance)",
+  },
+  lin_pingzhi_rescued: {
+    zh: "衡阳截杀塞外头陀木高峰救下林平之（林平之感激告知向阳巷老宅秘密）",
+    en: "Rescued Lin Pingzhi from Mu Gaofeng in Hengyang (unlocks Xiangyang Lane Old House)",
+  },
+  huiyan_yilin_saved: {
+    zh: "衡阳回雁楼力挫田伯光护下恒山仪琳（赢得仪琳、定闲师太与令狐冲敬重）",
+    en: "Saved Hengshan nun Yilin from Tian Boguang at Huiyan Pavilion",
+  },
+  linghu_siguo_punished: {
+    zh: "令狐冲被罚上华山思过崖面壁思过（若非同伴将自动迁往思过崖）",
+    en: "Linghu Chong sent to Mount Hua's Repentance Cliff for penance",
+  },
+  luzhu_qin_met: {
+    zh: "洛阳绿竹巷闻琴识圣姑任盈盈（开启绿竹巷正魔线与五霸冈线索）",
+    en: "Met Saintess Ren Yingying in Luoyang's Green Bamboo Lane through music",
+  },
+  ren_woxing_freed: {
+    zh: "西湖梅庄湖底水牢救出任我行（任我行重出江湖，触发少林与黑木崖连锁）",
+    en: "Freed Ren Woxing from West Lake Plum Manor's subterranean dungeon",
+  },
+  shaolin_siege_started: {
+    zh: "群雄齐聚少林寺围攻任我行（少林三战一触即发）",
+    en: "Martial world converges on Shaolin Temple to besiege Ren Woxing (Three Duels begin)",
+  },
+  shaolin_three_duels: {
+    zh: "少林寺三战破局救出任盈盈（化解正魔血劫，削弱终局黄裳）",
+    en: "Resolved the Three Duels at Shaolin Temple and rescued Ren Yingying",
+  },
+  hengshan_abbot_entrust: {
+    zh: "恒山悬空寺定闲师太托付重任（获恒山全派信任，削弱嵩山左冷禅并派气焰）",
+    en: "Abbess Dingxian entrusts Northern Hengshan's future to you (weakens Zuo Lengchan)",
+  },
+  heimuya_assault: {
+    zh: "合攻黑木崖成德殿与绣楼大战东方不败（群雄联手总攻，削弱东方不败）",
+    en: "Joint assault on Black Wood Cliff against Dongfang Bubai (weakens Dongfang Bubai)",
+  },
   joined_sunmoon: {
     zh: "投身日月神教（魔教），获黑木崖身份，可争夺教主之位或借魔教之力抗衡大内",
     en: "Joined Sun Moon Cult (Demon Cult), gaining faction standing at Black Wood Cliff",
@@ -313,6 +357,16 @@ export function handleEventEffect({ flags, save, worldData, config, activeSlot }
   if (branchId) {
     save.world.flags[branchId] = true;
     save.world.flags[`gm_bridged_${branchId}`] = true;
+    if (branchId === "lin_pingzhi_rescued") {
+      save.world.flags.xiangyang_lane_unlocked = true;
+    } else if (branchId === "ren_woxing_freed") {
+      save.world.flags.meizhuang_cleared = true;
+    } else if (branchId === "linghu_siguo_punished") {
+      const lhc = save.world.npcs?.linghu_chong;
+      if (lhc && lhc.alive && !lhc.is_companion && lhc.room_id === "hengyang") {
+        lhc.room_id = "siguo_cliff";
+      }
+    }
     branchRipple = STORY_BRANCH_FLAGS[branchId][lang] ?? STORY_BRANCH_FLAGS[branchId].zh;
   }
   if (moveNpcId && moveRoomId) {

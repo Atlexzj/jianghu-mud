@@ -13,6 +13,7 @@ import {
   NPC_CHERISHED_RECIPIENTS,
   SHUSHAN_PILLS,
 } from "../shushan.js";
+import { isNpcVisible } from "../secrets.js";
 import { persistSave } from "../storage.js";
 import { ensureStoryDb, syncWorldStoryOnTimeAdvance } from "../story_db.js";
 import { advanceTime } from "../time.js";
@@ -229,7 +230,7 @@ export function handleTalk({ args, flags = {}, save, worldData, config, rng, act
 
   const npcState = save.world.npcs?.[npcId];
   const tpl = worldData.npcsById[npcId];
-  if (!npcState || !tpl || !npcState.alive || npcState.room_id !== save.player.room_id) {
+  if (!npcState || !tpl || !npcState.alive || npcState.room_id !== save.player.room_id || !isNpcVisible(tpl, save)) {
     throw new SoftError(
       ERROR_CODES.ENTITY_NOT_FOUND,
       `NPC '${npcId}' is not present here.`,
@@ -655,8 +656,32 @@ export function handleTalk({ args, flags = {}, save, worldData, config, rng, act
       npcState.affinity += 15;
       ifImpacts.push("fuwei_saved: Lin Zhennan gifted 50 silver in gratitude for saving Fuwei Escort Agency.");
     }
+    if ((npcId === "lin_zhennan" || npcId === "lin_pingzhi") && fl.fuwei_saved && !fl.xiangyang_lane_unlocked) {
+      fl.xiangyang_lane_unlocked = true;
+      ifImpacts.push("xiangyang_lane_unlocked: Out of deep gratitude for saving the Lin family (including Lin Pingzhi), they confide the secret of the ancestral Xiangyang Lane Old House.");
+    }
+    if (
+      npcId === "linghu_chong" &&
+      npcState.is_companion &&
+      ["fuzhou", "fuzhou_temple", "fuzhou_street"].includes(save.player.room_id) &&
+      !fl.xiangyang_lane_unlocked
+    ) {
+      fl.xiangyang_lane_unlocked = true;
+      ifImpacts.push("xiangyang_lane_unlocked: Traveling with Linghu Chong in Fuzhou, you hear of Lin Zhennan's dying words regarding the Xiangyang Lane Old House.");
+    }
+    if (
+      npcId === "linghu_chong" &&
+      save.player.room_id === "siguo_cliff" &&
+      ((npcState.affinity ?? 0) >= 40 || npcState.is_companion) &&
+      !fl.siguo_cave_found
+    ) {
+      fl.siguo_cave_found = true;
+      ifImpacts.push("siguo_cave_found: Drinking with close friend Linghu Chong on Repentance Cliff uncovers the hidden rear cavern and draws out hidden elder Feng Qingyang.");
+    }
+    let yingyingJustGifted = false;
     if (npcId === "ren_yingying" && fl.liu_qu_saved && !fl.yingying_gift_claimed) {
       fl.yingying_gift_claimed = true;
+      yingyingJustGifted = true;
       npcState.affinity += 15;
       addInvItem(save.player, "heiyu_duanxu", 1);
       ifImpacts.push("liu_qu_saved: Ren Yingying deeply appreciates you saving Qu Yang & Liu Zhengfeng (+15 affinity, gifted 1 Jade Dew Elixir).");
@@ -670,6 +695,50 @@ export function handleTalk({ args, flags = {}, save, worldData, config, rng, act
     }
     if (npcId === "zuo_lengchan" && fl.liu_qu_saved) {
       ifImpacts.push("liu_qu_saved: Liu Zhengfeng survived; Songshan's intimidation of the Hengshan Sect failed.");
+    }
+    if (
+      npcId === "ren_yingying" &&
+      save.player.room_id === "luoyang" &&
+      !fl.luzhu_qin_met &&
+      (hasInvItem(save.player, "xiaoao_score") || (save.world.npcs?.linghu_chong?.affinity ?? 0) >= 35)
+    ) {
+      fl.luzhu_qin_met = true;
+      if (!yingyingJustGifted) npcState.affinity += 15;
+      ifImpacts.push("luzhu_qin_met: In Luoyang's Green Bamboo Lane, Saintess Ren Yingying recognizes your musical bond and shares her trust (+15 affinity).");
+    }
+    if (npcId === "ren_woxing" && fl.meizhuang_cleared && !fl.ren_woxing_freed) {
+      fl.ren_woxing_freed = true;
+      if (save.world.npcs?.xiang_wentian) {
+        save.world.npcs.xiang_wentian.affinity = (save.world.npcs.xiang_wentian.affinity ?? 0) + 20;
+      }
+      ifImpacts.push("ren_woxing_freed: You free Ren Woxing from the subterranean West Lake dungeon, setting the Shaolin siege and Black Wood Cliff assault in motion.");
+    }
+    if (
+      (npcId === "fangzheng" || npcId === "ren_woxing") &&
+      ["shaolin", "shaolin_gate", "shaolin_damo", "shaolin_sutra"].includes(save.player.room_id) &&
+      fl.ren_woxing_freed &&
+      !fl.shaolin_siege_started
+    ) {
+      fl.shaolin_siege_started = true;
+      ifImpacts.push("shaolin_siege_started: Orthodox masters and Ren Woxing's allies clash at Shaolin Temple—the Three Duels are about to begin.");
+    }
+    if (
+      npcId === "dingxian" &&
+      ["beiyue_hengshan", "hengshan_xuankong", "hengshan_hall"].includes(save.player.room_id) &&
+      (fl.huiyan_yilin_saved || fl.shaolin_three_duels) &&
+      !fl.hengshan_abbot_entrust
+    ) {
+      fl.hengshan_abbot_entrust = true;
+      ifImpacts.push("hengshan_abbot_entrust: Abbess Dingxian entrusts Northern Hengshan's future to you, weakening Zuo Lengchan's Five Mountains merger plot.");
+    }
+    if (
+      (npcId === "xiang_wentian" || npcId === "ren_woxing") &&
+      ["heimuya", "heimuya_hall", "heimuya_garden"].includes(save.player.room_id) &&
+      (fl.ren_woxing_freed || fl.shaolin_three_duels) &&
+      !fl.heimuya_assault
+    ) {
+      fl.heimuya_assault = true;
+      ifImpacts.push("heimuya_assault: The joint assault on Black Wood Cliff begins—Dongfang Bubai faces a coordinated siege.");
     }
 
     data = {

@@ -61,7 +61,8 @@ export const WORLD_ENDINGS = Object.freeze({
 
 export const CANON_START_DAY = 60;
 export const GOLDEN_BASIN_START_DAY = 90;
-export const AUTONOMOUS_MILESTONE_DAYS = Object.freeze([60, 90, 180, 360, 720, 1080, 1440, 2160, 3600, 7200, 10800]);
+export const SIGUO_PENANCE_START_DAY = 105;
+export const AUTONOMOUS_MILESTONE_DAYS = Object.freeze([60, 90, 105, 180, 360, 720, 1080, 1440, 2160, 3600, 7200, 10800]);
 
 export const STORY_NODE_TEMPLATES = Object.freeze([
   {
@@ -199,7 +200,8 @@ const OUTCOME_TO_WORLD_FLAGS = Object.freeze({
   liu_qu_saved: ["liu_qu_saved"],
   yue_exposed: ["yue_exposed"],
   player_leads_huashan: ["yue_exposed", "joined_huashan"],
-  ren_woxing_freed: ["meizhuang_cleared"],
+  ren_woxing_freed: ["meizhuang_cleared", "ren_woxing_freed"],
+  shaolin_three_duels: ["shaolin_three_duels"],
   songshan_cleared: ["songshan_cleared"],
   songshan_usurped: ["songshan_cleared", "songshan_usurped"],
   wuyue_merged_player: ["songshan_cleared", "wuyue_merged_player"],
@@ -390,9 +392,16 @@ export function advanceStoryNode(save, { nodeId, status, outcome, rumor, summary
     }
   } else if (nodeId === "golden_basin" && status === "brewing") {
     const fei = save.world?.npcs?.fei_bin;
-    if (fei && fei.alive && !fei.is_companion && !save.world?.flags?.liu_qu_saved && fei.room_id === "songshan") {
+    if (
+      fei &&
+      fei.alive &&
+      !fei.is_companion &&
+      !save.world?.flags?.liu_qu_saved &&
+      (fei.room_id === "songshan" || fei.room_id === "songshan_hall")
+    ) {
+      const fromRoom = fei.room_id;
       fei.room_id = "liu_manor";
-      relocatedNpcs.push({ npc_id: "fei_bin", from: "songshan", to: "liu_manor" });
+      relocatedNpcs.push({ npc_id: "fei_bin", from: fromRoom, to: "liu_manor" });
     }
   }
 
@@ -653,6 +662,38 @@ export function advanceAutonomousWorld(save, { rng = null, lang = "zh" } = {}) {
           milestoneId: "m_canon_golden_basin",
           nodeId: "golden_basin",
           dayThreshold: GOLDEN_BASIN_START_DAY,
+          text,
+          lang,
+        })
+      );
+    }
+  }
+
+  // Day 105 (Year 1 M6 D16): Linghu Chong sent to Mount Hua Repentance Cliff for penance
+  if (elapsedDays >= SIGUO_PENANCE_START_DAY && !isDone("m_canon_siguo_penance")) {
+    markDone("m_canon_siguo_penance");
+    const lhc = save.world?.npcs?.linghu_chong;
+    if (lhc && lhc.alive && !lhc.is_companion && lhc.room_id === "hengyang") {
+      lhc.room_id = "siguo_cliff";
+      save.world.flags.linghu_siguo_punished = true;
+      const text =
+        lang === "en"
+          ? "Following the Hengyang uproar, Yue Buqun punishes Linghu Chong to face the cliff in penance atop Mount Hua's Repentance Cliff."
+          : "衡阳风波后，岳不群以结交邪派、有违门规为由，罚令狐冲赴华山思过崖面壁思过一年。";
+      if (db.nodes.huashan_schism?.status === "dormant") {
+        advanceStoryNode(
+          save,
+          { nodeId: "huashan_schism", status: "brewing", rumor: text, summary: text, tags: ["autonomous", "canon_start"] },
+          lang
+        );
+      } else {
+        pushRumor(db, { nodeId: "huashan_schism", time: formatVirtualTime(save.world.time.total_ke, lang), text, pinned: false });
+      }
+      progressed.push(
+        recordAutonomousMilestone(save, db, {
+          milestoneId: "m_canon_siguo_penance",
+          nodeId: "huashan_schism",
+          dayThreshold: SIGUO_PENANCE_START_DAY,
           text,
           lang,
         })

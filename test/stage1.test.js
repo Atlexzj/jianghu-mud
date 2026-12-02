@@ -38,7 +38,7 @@ function runCmd(args, { cwd = GAME_PLAY_DIR, input = undefined } = {}) {
 test("Static data templates: counts, bilingual anchors, symmetric exits, and cross-references", () => {
   const world = loadWorldData();
 
-  assert.equal(world.rooms.length, 30);
+  assert.equal(world.rooms.length, 108);
   assert.equal(world.skills.length, 82);
   assert.equal(world.npcs.length, 46);
   assert.equal(world.items.length, 38);

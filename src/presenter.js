@@ -1,6 +1,7 @@
 import { getAffinityTier } from "./formulas.js";
 import { hasInvItem } from "./inventory.js";
 import { renderAsciiMap } from "./map.js";
+import { isNpcVisible, isRoomVisible } from "./secrets.js";
 import { isShushanImmortal, SHUSHAN_FOOD_DISPLAY } from "./shushan.js";
 import { buildStoryGraphSummary } from "./story_db.js";
 import { formatVirtualTime } from "./time.js";
@@ -12,6 +13,17 @@ const TRACKED_STORY_BRANCHES = [
   "meizhuang_cleared",
   "songshan_cleared",
   "palace_unlocked",
+  "siguo_cave_found",
+  "xiangyang_lane_unlocked",
+  "lin_pingzhi_rescued",
+  "huiyan_yilin_saved",
+  "linghu_siguo_punished",
+  "luzhu_qin_met",
+  "ren_woxing_freed",
+  "shaolin_siege_started",
+  "shaolin_three_duels",
+  "hengshan_abbot_entrust",
+  "heimuya_assault",
   "joined_sunmoon",
   "joined_shaolin",
   "joined_songshan",
@@ -113,7 +125,7 @@ export function buildContext(save, worldData) {
   for (const [npcId, npcState] of Object.entries(world.npcs || {})) {
     if (npcState.alive && npcState.room_id === player.room_id) {
       const tpl = worldData.npcsById[npcId];
-      if (tpl) {
+      if (tpl && isNpcVisible(tpl, save)) {
         const tier = getAffinityTier(npcState.affinity ?? 0);
         const entry = {
           id: npcId,
@@ -167,7 +179,7 @@ export function buildContext(save, worldData) {
 
   return {
     room_id: player.room_id,
-    exits: room ? Object.keys(room.exits) : [],
+    exits: room ? Object.entries(room.exits).filter(([, destId]) => isRoomVisible(worldData.roomsById[destId], save)).map(([d]) => d) : [],
     npcs: roomNpcs,
     items: roomItems,
     active_combat: world.active_combat ?? null,

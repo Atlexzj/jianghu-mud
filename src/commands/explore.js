@@ -16,6 +16,7 @@ import {
 } from "../formulas.js";
 import { findInvItem, hasInvItem } from "../inventory.js";
 import { writeMapSvg } from "../map.js";
+import { isNpcVisible, isRoomUnlocked, isRoomVisible } from "../secrets.js";
 import { buildContext, buildHud, maybeGmHint } from "../presenter.js";
 import {
   formatShushanIdentity,
@@ -47,7 +48,7 @@ function serializeRoomData(room, save, worldData, lang) {
   for (const [npcId, npcState] of Object.entries(save.world.npcs || {})) {
     if (npcState.alive && npcState.room_id === room.id) {
       const tpl = worldData.npcsById[npcId];
-      if (tpl) {
+      if (tpl && isNpcVisible(tpl, save)) {
         npcs.push({
           id: npcId,
           name: tpl.name[lang] ?? tpl.name.zh,
@@ -82,22 +83,35 @@ function serializeRoomData(room, save, worldData, lang) {
   const isCrisisBrewing = Boolean(
     room.crisis_node && save.story_db?.nodes?.[room.crisis_node]?.status === "brewing"
   );
-  const roomDescObj = isCrisisBrewing && room.crisis_desc ? room.crisis_desc : room.desc;
-  const roomEnvObj = isCrisisBrewing && room.crisis_env_hints ? room.crisis_env_hints : room.env_hints;
+  const isUnlockedVariant = Boolean(room.unlocked_flag && save.world?.flags?.[room.unlocked_flag]);
+  const roomDescObj =
+    isCrisisBrewing && room.crisis_desc
+      ? room.crisis_desc
+      : isUnlockedVariant && room.unlocked_desc
+        ? room.unlocked_desc
+        : room.desc;
+  const roomEnvObj =
+    isCrisisBrewing && room.crisis_env_hints
+      ? room.crisis_env_hints
+      : isUnlockedVariant && room.unlocked_env_hints
+        ? room.unlocked_env_hints
+        : room.env_hints;
 
   return {
     type: "room",
     id: room.id,
     name: room.name[lang] ?? room.name.zh,
     desc: roomDescObj[lang] ?? roomDescObj.zh,
-    exits: Object.entries(room.exits).map(([dir, destId]) => {
-      const dest = worldData.roomsById[destId];
-      return {
-        dir,
-        room_id: destId,
-        room_name: dest ? (dest.name[lang] ?? dest.name.zh) : destId,
-      };
-    }),
+    exits: Object.entries(room.exits)
+      .filter(([, destId]) => isRoomVisible(worldData.roomsById[destId], save))
+      .map(([dir, destId]) => {
+        const dest = worldData.roomsById[destId];
+        return {
+          dir,
+          room_id: destId,
+          room_name: dest ? (dest.name[lang] ?? dest.name.zh) : destId,
+        };
+      }),
     env_hints: roomEnvObj?.[lang] ?? roomEnvObj?.zh ?? [],
     capabilities: {
       can_rest: room.can_rest,
@@ -110,7 +124,108 @@ function serializeRoomData(room, save, worldData, lang) {
   };
 }
 
-export function handleLook({ args, save, worldData, activeSlot }) {
+function handleRoomSearch({ save, worldData, config, rng, activeSlot }) {
+  if (save.world.active_combat) {
+    throw new SoftError(
+      ERROR_CODES.IN_COMBAT,
+      "Cannot spend a full shichen searching while in combat.",
+      "Finish or flee combat first."
+    );
+  }
+  const lang = save.meta.lang === "en" ? "en" : "zh";
+  const player = save.player;
+  const room = worldData.roomsById[player.room_id];
+  const immortal = isShushanImmortal(player);
+
+  if (!immortal) {
+    player.stats.food = Math.max(0, player.stats.food - 2);
+  }
+  player.stats.jingli = Math.max(0, player.stats.jingli - 4);
+
+  const timeRes = advanceTime(save.world, player, 8, { inCombat: false, worldData });
+  const events = [...timeRes.events];
+  const storySync = syncWorldStoryOnTimeAdvance(save, { rng, lang });
+  const lifeRes = evaluateMortalLifespan(save, { rng, lang });
+  let worldEnding = null;
+  if (lifeRes.died) {
+    worldEnding = lifeRes.world_ending;
+    events.push({
+      type: EVENT_TYPES.DEMO_CLEARED,
+      world_ending: true,
+      ending_id: worldEnding.id,
+      ending_name: worldEnding.name,
+      age_at_death: lifeRes.age,
+      detail: worldEnding.summary,
+    });
+  } else if (storySync.world_ending) {
+    worldEnding = storySync.world_ending;
+    events.push({
+      type: EVENT_TYPES.DEMO_CLEARED,
+      world_ending: true,
+      ending_id: worldEnding.id,
+      ending_name: worldEnding.name,
+      detail: worldEnding.summary,
+    });
+  }
+
+  let discovered = null;
+  if (room.id === "siguo_cliff" && !save.world.flags?.siguo_cave_found) {
+    save.world.flags.siguo_cave_found = true;
+    discovered = {
+      flag: "siguo_cave_found",
+      unlocked_room: "huashan_cave",
+      revealed_npc: "feng_qingyang",
+      narrative:
+        lang === "en"
+          ? "After a full shichen of quiet, meticulous searching along the bare cliff wall, you notice a faint draft behind loose rock and pry open a hidden cavern entrance—just as a white-bearded hermit swordsman steps out from the shadows."
+          : "你在思过崖静心细探整整一个时辰，忽觉石壁缝隙间有微风渗出，拨开松动岩块后竟现出一座幽深秘洞！正惊愕间，崖畔寒风里悄然现出一位白须飘然的隐世老者。",
+    };
+  }
+
+  player.turn_count = (player.turn_count ?? 0) + 1;
+  persistSave(
+    activeSlot,
+    save,
+    worldEnding || storySync.changed ? ["meta", "player", "world", "story_db"] : ["meta", "player", "world"]
+  );
+  writeMapSvg(worldData, player.explored_rooms, player.room_id, lang);
+
+  return buildSuccessEnvelope({
+    activeSlot,
+    lang,
+    hud: buildHud(save, worldData),
+    context: buildContext(save, worldData),
+    events,
+    data: {
+      action: "search",
+      room_id: room.id,
+      room_name: room.name[lang] ?? room.name.zh,
+      ke_elapsed: 8,
+      shichen_elapsed: 1,
+      found_secret: Boolean(discovered),
+      ...(discovered
+        ? { discovery: discovered }
+        : {
+            note:
+              lang === "en"
+                ? "You spent a full shichen quietly inspecting every corner here, but noticed nothing unusual."
+                : "你静心细探了一个时辰，将四周景致端详了一遍，并未发现异常隐秘。",
+          }),
+      ...(storySync.progressed.length > 0 ? { world_events: storySync.progressed } : {}),
+      ...(worldEnding ? { game_ended: true, world_ending: worldEnding } : {}),
+    },
+    gmHint: maybeGmHint(player, config, {
+      force: Boolean(worldEnding),
+      lang,
+      ended: Boolean(worldEnding),
+    }),
+  });
+}
+
+export function handleLook({ args, flags = {}, save, worldData, config, rng, activeSlot }) {
+  if (flags.search) {
+    return handleRoomSearch({ save, worldData, config, rng, activeSlot });
+  }
   const lang = save.meta.lang === "en" ? "en" : "zh";
   const room = worldData.roomsById[save.player.room_id];
   const targetId = args[0];
@@ -120,8 +235,9 @@ export function handleLook({ args, save, worldData, activeSlot }) {
     data = serializeRoomData(room, save, worldData, lang);
   } else {
     const npcState = save.world.npcs?.[targetId];
-    if (npcState && npcState.alive && npcState.room_id === room.id) {
-      const tpl = worldData.npcsById[targetId];
+    const targetNpcTpl = worldData.npcsById[targetId];
+    if (npcState && targetNpcTpl && npcState.alive && npcState.room_id === room.id && isNpcVisible(targetNpcTpl, save)) {
+      const tpl = targetNpcTpl;
       data = {
         type: "npc",
         id: targetId,
@@ -209,11 +325,16 @@ function handleSwordFlight({ targetRoomId, save, worldData, config, activeSlot }
       "Defeat One-Eyed Saber Bandit at Ruined Temple (temple) first."
     );
   }
-  if (targetRoom.requires_flag && !save.world.flags?.[targetRoom.requires_flag]) {
+  if (!isRoomUnlocked(targetRoom, save)) {
+    const flagHints = {
+      palace_unlocked: "Defeat Dongfang Bubai at Black Wood Cliff (heimuya_garden) to obtain the Imperial Inner Sanctum Token.",
+      siguo_cave_found: "You have not discovered any hidden cave here yet.",
+      xiangyang_lane_unlocked: "You have not learned of any secret address in Fuzhou yet.",
+    };
     throw new SoftError(
       ERROR_CODES.ACTION_FORBIDDEN_IN_ROOM,
-      `Destination '${targetRoomId}' is sealed until you uncover the Imperial Palace secret (${targetRoom.requires_flag}).`,
-      "Defeat Dongfang Bubai at Black Wood Cliff (heimuya) to obtain the Imperial Inner Sanctum Token."
+      `Destination '${targetRoomId}' is not yet discovered or unlocked (${targetRoom.requires_flag}).`,
+      flagHints[targetRoom.requires_flag] || "Unlock the prerequisite story clue first."
     );
   }
 
@@ -534,6 +655,37 @@ export function handleGo({ args, flags = {}, save, worldData, config, rng, activ
     const modeArg = flags.by ?? args[2];
     return handleWorldTravel({ targetRoomId, modeArg, save, worldData, config, rng, activeSlot });
   }
+  if (args[0] === "leave" || args[0] === "out") {
+    const curRoom = worldData.roomsById[save.player.room_id];
+    if (!curRoom?.is_temp_scene || !curRoom.anchor_room_id) {
+      throw new SoftError(
+        ERROR_CODES.ACTION_FORBIDDEN_IN_ROOM,
+        "You are not inside a temporary roadside scene.",
+        "Use go <north|south|east|west> or go travel <dest>."
+      );
+    }
+    const anchorId = curRoom.anchor_room_id;
+    save.player.room_id = anchorId;
+    syncCompanionsToRoom(save, anchorId);
+    if (!save.player.explored_rooms.includes(anchorId)) {
+      save.player.explored_rooms.push(anchorId);
+    }
+    const lang = save.meta.lang === "en" ? "en" : "zh";
+    save.player.turn_count = (save.player.turn_count ?? 0) + 1;
+    persistSave(activeSlot, save, ["meta", "player", "world"]);
+    return buildSuccessEnvelope({
+      activeSlot,
+      lang,
+      hud: buildHud(save, worldData),
+      context: buildContext(save, worldData),
+      data: {
+        action: "leave_temp_scene",
+        from_room: curRoom.id,
+        to_room: anchorId,
+      },
+      gmHint: maybeGmHint(save.player, config, { lang }),
+    });
+  }
 
   const dir = args[0];
   if (!dir || !VALID_DIRS.has(dir)) {
@@ -549,11 +701,15 @@ export function handleGo({ args, flags = {}, save, worldData, config, rng, activ
   const oldRoomId = save.player.room_id;
   const oldRoom = worldData.roomsById[oldRoomId];
   const nextRoomId = oldRoom.exits[dir];
-  if (!nextRoomId) {
+  const nextRoomObj = nextRoomId ? worldData.roomsById[nextRoomId] : null;
+  if (!nextRoomId || !nextRoomObj || !isRoomUnlocked(nextRoomObj, save)) {
+    const visibleExits = Object.entries(oldRoom.exits)
+      .filter(([, destId]) => isRoomVisible(worldData.roomsById[destId], save))
+      .map(([d]) => d);
     throw new SoftError(
       ERROR_CODES.NO_EXIT,
-      `There is no exit leading ${dir} from here.`,
-      `Available exits: ${Object.keys(oldRoom.exits).join(", ") || "none"}`
+      `There is no visible path leading ${dir} from here.`,
+      `Available exits: ${visibleExits.join(", ") || "none"}`
     );
   }
 

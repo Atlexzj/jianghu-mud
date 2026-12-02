@@ -15,6 +15,7 @@ import {
   SHUSHAN_FLYING_SWORD_ID,
   SHUSHAN_PILLS,
 } from "../shushan.js";
+import { isNpcVisible } from "../secrets.js";
 import { persistSave } from "../storage.js";
 import { syncWorldStoryOnTimeAdvance } from "../story_db.js";
 import { advanceTime } from "../time.js";
@@ -25,7 +26,7 @@ function findRoomMerchants(save, worldData) {
   for (const [npcId, npcState] of Object.entries(save.world.npcs || {})) {
     if (npcState.alive && npcState.room_id === roomId) {
       const tpl = worldData.npcsById[npcId];
-      if (tpl && Array.isArray(tpl.merchant_items) && tpl.merchant_items.length > 0) {
+      if (tpl && isNpcVisible(tpl, save) && Array.isArray(tpl.merchant_items) && tpl.merchant_items.length > 0) {
         merchants.push({ npcId, npcState, tpl });
       }
     }

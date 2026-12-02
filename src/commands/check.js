@@ -10,6 +10,7 @@ import {
   isShushanImmortal,
   revealImmortalToRoomNpcs,
 } from "../shushan.js";
+import { isNpcVisible } from "../secrets.js";
 import { persistSave } from "../storage.js";
 import { syncWorldStoryOnTimeAdvance } from "../story_db.js";
 import { advanceTime } from "../time.js";
@@ -170,7 +171,7 @@ export function handleCheck({ flags, save, worldData, config, rng, activeSlot })
     }
     targetNpc = save.world.npcs?.[flags.target];
     targetTpl = worldData.npcsById[flags.target];
-    if (!targetNpc || !targetTpl || !targetNpc.alive || targetNpc.room_id !== player.room_id) {
+    if (!targetNpc || !targetTpl || !targetNpc.alive || targetNpc.room_id !== player.room_id || !isNpcVisible(targetTpl, save)) {
       throw new SoftError(
         ERROR_CODES.ENTITY_NOT_FOUND,
         `Target '${flags.target}' is not present here.`,

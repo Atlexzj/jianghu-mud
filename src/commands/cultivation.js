@@ -21,6 +21,7 @@ import {
   SHUSHAN_PILLS,
   SHUSHAN_SPELLS,
 } from "../shushan.js";
+import { isNpcVisible } from "../secrets.js";
 import { persistSave } from "../storage.js";
 import {
   advanceAutonomousWorld,
@@ -320,7 +321,7 @@ export function handleExert({ args, flags = {}, save, worldData, config, rng, ac
       }
       targetState = save.world.npcs?.[targetNpcId];
       targetTpl = worldData.npcsById?.[targetNpcId];
-      if (!targetState || !targetTpl || !targetState.alive || targetState.room_id !== player.room_id) {
+      if (!targetState || !targetTpl || !targetState.alive || targetState.room_id !== player.room_id || !isNpcVisible(targetTpl, save)) {
         throw new SoftError(
           ERROR_CODES.ENTITY_NOT_FOUND,
           `Target NPC '${targetNpcId}' is not present here.`,

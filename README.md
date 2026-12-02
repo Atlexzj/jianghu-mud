@@ -2,9 +2,9 @@
 
 > 📖 **Full Manuals / 完整文档**: [English Manual (README.en.md)](./README.en.md) · [中文完整手册 (README.zh.md)](./README.zh.md)
 
-**LLMD — Xiaoao Jianghu Grand World Edition** is a single-player Wuxia text RPG powered by **your own AI Coding Agent** (OpenCode, Claude Code, Codex, Antigravity, Cursor, etc.) as the Game Master, backed by a **zero-dependency deterministic Node.js CLI kernel** (16 regions, 30 locations, 46 NPCs, 82 five-tier martial arts, 11 joinable sects, 4 town dojos, dynamic mortal lifespan, autonomous Jianghu world endings, and multi-save persistence)—zero LLM API keys required.
+**LLMD — Xiaoao Jianghu Grand World Edition** is a single-player Wuxia text RPG powered by **your own AI Coding Agent** (OpenCode, Claude Code, Codex, Antigravity, Cursor, etc.) as the Game Master, backed by a **zero-dependency deterministic Node.js CLI kernel** (16 regions, 108 locations (+ dynamic DM roadside sandboxes), 47 NPCs, 82 five-tier martial arts, 11 joinable sects, 4 town dojos, dynamic mortal lifespan, autonomous Jianghu world endings, and multi-save persistence)—zero LLM API keys required.
 
-**LLMD（《笑傲江湖》大世界版）** 是一款 **自带 AI Agent（BYO-Agent）** 的单机武侠文字 RPG。无需配置 LLM API Key——直接用你手头的 **OpenCode、Claude Code、Codex、Antigravity、Cursor** 等 AI Coding Agent 作为 Game Master（说书人），搭配**零外部依赖的确定性本地内核**（16 大区域、30 处江湖地点、46 名 NPC、82 门五阶武学、4 座小镇武馆、11 大可拜入江湖门派、动态凡人寿元与离屏江湖自动演进结局），体验经典文字 MUD《北大侠客行》式的武学成长与高自由度江湖沙盒。
+**LLMD（《笑傲江湖》大世界版）** 是一款 **自带 AI Agent（BYO-Agent）** 的单机武侠文字 RPG。无需配置 LLM API Key——直接用你手头的 **OpenCode、Claude Code、Codex、Antigravity、Cursor** 等 AI Coding Agent 作为 Game Master（说书人），搭配**零外部依赖的确定性本地内核**（16 大区域、108 间箱庭房间（外加 DM 可随时创建的半路临时箱庭）、47 名 NPC、82 门五阶武学、4 座小镇武馆、11 大可拜入江湖门派、动态凡人寿元与离屏江湖自动演进结局），体验经典文字 MUD《北大侠客行》式的武学成长与高自由度江湖沙盒。
 
 ---
 
@@ -67,9 +67,19 @@ Your journey begins in Qingshui Town / 故事从清水镇的 9 处地点展开�
 - **West Post Road (`城西官道`) & Ruined Temple (`城郊破庙`)**: Train against the **Street Ruffian (`泼皮无赖`)** on the road, then defeat or outsmart the **One-Eyed Saber Bandit (`独眼刀客`)** to unlock the wider Jianghu! / 官道可刷泼皮无赖练手；击败或智取破庙中的独眼刀客，即可打通出镇官道、踏入广阔江湖。
 
 ### The Wider Xiaoao Jianghu World / 广阔《笑傲江湖》大世界
-- **16 Regions & 30 Locations (`16 区域 · 30 房间`)**: Travel across **Luoyang**, **Huashan**, **Songshan**, **Taishan**, **North & South Hengshan**, **Fuzhou**, **Wudang**, **Shaolin**, **Wuyi / Meizhuang**, **Black Wood Cliff (`黑木崖`)**, and more using **4 travel modes (`walk` / `carriage` / `horse` / `boat`)**.
-- **46 NPCs & 11 Joinable Sects (`46 位人物 · 11 大门派`)**: Converse with 25 deep canon personalities and join 11 sects across orthodox, unorthodox, and hidden lineages, mastering **82 five-tier (T1–T5) martial arts**.
+- **16 Regions & 108 Locations (`16 区域 · 108 间箱庭房间`)**: Travel across **Luoyang**, **Huashan**, **Songshan**, **Taishan**, **North & South Hengshan**, **Fuzhou**, **Wudang**, **Shaolin**, **Wuyi / Meizhuang**, **Black Wood Cliff (`黑木崖`)**, and more using **4 travel modes (`walk` / `carriage` / `horse` / `boat`)**.
+- **47 NPCs & 11 Joinable Sects (`47 位人物 · 11 大门派`)**: Converse with 25 deep canon personalities and join 11 sects across orthodox, unorthodox, and hidden lineages, mastering **82 five-tier (T1–T5) martial arts**.
 - **Living World & Autonomous Endings (`活着的江湖与世变结局`)**: A 9-node relational story graph (`story_db`) tracks regional turmoil, alliances, and time passage. Whether you intervene actively or seclude yourself for decades, the Jianghu continues evolving toward distinct world endings (Sun-Moon unification, Five Mountains unification, a 30-year fractured stalemate, or a catastrophic Sunflower crisis)—plus a late-game **Imperial Palace (`皇宫大内`)** finale unlocked only after conquering the Jianghu climax!
+
+---
+
+## 🆕 Recent Updates / 近期更新亮点（v0.6.0）
+
+- **14-Region Full Sandbox Expansion (`30 → 108 Rooms`) / 14 处大世界目的地全面扩建为多房间箱庭（30 房 → 108 房）**：Every post-Qingshui destination (Fuzhou, Hengyang, Huashan, Luoyang, Shaolin, Songshan, Meizhuang, Black Wood Cliff, Wudang, Junshan, Wuduling, N. Hengshan, Taishan, Qingcheng) now features 6–9 interconnected rooms with town facilities and *Xiaoao Jianghu* canon landmarks, rendered dynamically in regional ASCII & SVG maps.
+- **Canon NPC Placement & New Villain (`46 → 47 NPCs`) / 原著人物精准归位并新增木高峰**：Relocated 6 major canon characters into their authentic rooms (Qu Yang, Fangsheng, Zuo Lengchan, Fei Bin, Ren Woxing, Dongfang Bubai) with full Day 60 / Day 90 / Day 105 dynamic relocation support, and added combat-ready **Mu Gaofeng (`木高峰`)** in Hengyang.
+- **Spoiler-Free Secret Landmarks / 隐秘武学圣地门禁与防剧透**：**Repentance Cliff Secret Cave & Feng Qingyang** (`思过崖秘洞 / 风清扬`) and **Xiangyang Lane Old House** (`向阳巷老宅`) remain hidden with zero DM spoilers until unlocked via quiet searching (`look --search`), drinking with high-affinity Linghu Chong on Repentance Cliff, or Fuzhou/Hengyang canon rescue paths.
+- **Full *Xiaoao Jianghu* Canon Hard Hooks / 《笑傲江湖》全本核心剧情硬钩子**：Added 9 canon hard hooks and cross-arc ripples covering **Huiyan Pavilion Yilin rescue**, **Hengyang Lin Pingzhi rescue**, **Day 105 Linghu Chong Repentance Cliff penance**, **Luoyang Green Bamboo Lane Qin bond**, **Plum Manor Ren Woxing jailbreak**, **Shaolin Temple siege & Three Duels**, **Northern Hengshan Abbess Dingxian entrustment**, and **Black Wood Cliff joint assault on Dongfang Bubai**.
+- **DM Dynamic Temporary Roadside Sandboxes (`story scene`) / DM 半路临时箱庭权限**：DMs can spin up multi-room temporary sandboxes on the fly (`story scene create|list|enter|close`, supporting 3-room roadside presets or up to 12 custom JSON rooms) for on-the-road canon scenes like Yaowang Temple or Wubagang, with full map rendering, NPC relocation, `go leave` exit, and clean teardown.
 
 ---
 
