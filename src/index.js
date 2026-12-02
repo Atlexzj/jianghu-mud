@@ -106,6 +106,27 @@ export async function runCli(argv = process.argv.slice(2)) {
 
   try {
     activeMeta = getActiveContextMeta(config);
+    if (activeMeta.save && activeMeta.save.world) {
+      if (!activeMeta.save.world.npcs || typeof activeMeta.save.world.npcs !== "object") {
+        activeMeta.save.world.npcs = {};
+      }
+      for (const npc of worldData.npcs) {
+        if (!activeMeta.save.world.npcs[npc.id]) {
+          activeMeta.save.world.npcs[npc.id] = {
+            room_id: npc.room_id,
+            alive: true,
+            hp: npc.hp_max,
+            hp_max: npc.hp_max,
+            neili: npc.neili_max,
+            neili_max: npc.neili_max,
+            affinity: 0,
+            respawn_at_ke: null,
+            tactical_debuff: null,
+            last_spar_day: null,
+          };
+        }
+      }
+    }
     const parsed = parseArgs(argv);
     const { command, args, flags } = parsed;
 
