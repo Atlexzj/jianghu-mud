@@ -1,3 +1,4 @@
+import { onBoardStealthSuccess } from "../boards.js";
 import { handlePlayerDefeatedRescued, resolveNpcStrike } from "../combat.js";
 import { buildSuccessEnvelope } from "../envelope.js";
 import { ERROR_CODES, EVENT_TYPES, SoftError } from "../errors.js";
@@ -16,7 +17,7 @@ import { syncWorldStoryOnTimeAdvance } from "../story_db.js";
 import { advanceTime } from "../time.js";
 
 const DIFF_DC = Object.freeze({ easy: 10, normal: 14, hard: 18 });
-const VALID_TACTICS = new Set(["ambush", "impaired", "unbalanced"]);
+const VALID_TACTICS = new Set(["ambush", "impaired", "unbalanced", "stealth"]);
 const SLOT_ATTR = Object.freeze({ force: "con", sword: "str", dodge: "dex" });
 const PURE_ATTRS = new Set(["str", "int", "con", "dex"]);
 
@@ -111,10 +112,10 @@ export function handleCheck({ flags, save, worldData, config, rng, activeSlot })
         `You are currently fighting '${save.world.active_combat.npc_id}', not '${flags.target}'.`
       );
     }
-    if (flags.tactic === "ambush") {
+    if (flags.tactic === "ambush" || flags.tactic === "stealth") {
       throw new SoftError(
         ERROR_CODES.INVALID_ARGS,
-        "Tactic 'ambush' is forbidden once combat has started.",
+        `Tactic '${flags.tactic}' is forbidden once combat has started.`,
         "Use 'impaired' or 'unbalanced' during combat."
       );
     }
@@ -137,15 +138,16 @@ export function handleCheck({ flags, save, worldData, config, rng, activeSlot })
     );
   }
 
-  const diff = flags.diff ?? (immortalArt ? "hard" : undefined);
-  if (!diff || DIFF_DC[diff] === undefined) {
+  const isStealthTactic = hasTarget && flags.tactic === "stealth";
+  const diff = flags.diff ?? (isStealthTactic ? "contested" : immortalArt ? "hard" : undefined);
+  if (!isStealthTactic && (!diff || DIFF_DC[diff] === undefined)) {
     throw new SoftError(
       ERROR_CODES.INVALID_ARGS,
       `Invalid or missing --diff '${diff ?? "(none)"}'.`,
       "Use: --diff <easy|normal|hard>"
     );
   }
-  let dc = DIFF_DC[diff];
+  let dc = isStealthTactic ? 0 : DIFF_DC[diff];
 
   const cost = parseCost(flags.cost);
   if (cost && player.stats[cost.resource] < cost.amount) {
@@ -166,7 +168,7 @@ export function handleCheck({ flags, save, worldData, config, rng, activeSlot })
       throw new SoftError(
         ERROR_CODES.INVALID_ARGS,
         `Invalid --tactic '${tactic}'.`,
-        "Use: ambush, impaired, or unbalanced."
+        "Use: ambush, impaired, unbalanced, or stealth."
       );
     }
     targetNpc = save.world.npcs?.[flags.target];
@@ -178,11 +180,11 @@ export function handleCheck({ flags, save, worldData, config, rng, activeSlot })
         "Run: look"
       );
     }
-    if (!targetTpl.allowed_modes.includes("kill")) {
+    if (tactic !== "stealth" && !targetTpl.allowed_modes.includes("kill")) {
       throw new SoftError(
         ERROR_CODES.COMBAT_MODE_FORBIDDEN,
         `Tactical maneuvers are forbidden against '${flags.target}'.`,
-        "Only kill-eligible hostile NPCs can be targeted."
+        "Only kill-eligible hostile NPCs can be targeted (use --tactic stealth for non-lethal stealth/pickpocket checks)."
       );
     }
     if (targetNpc.alerted) {
@@ -193,15 +195,24 @@ export function handleCheck({ flags, save, worldData, config, rng, activeSlot })
       );
     }
 
-    dc = Math.max(14, dc);
-    if (
-      flags.target === "bandit_boss" &&
-      save.world.flags?.temple_intel_known &&
-      !save.world.flags?.temple_intel_used
-    ) {
-      dc -= 2;
-      save.world.flags.temple_intel_used = true;
-      intelApplied = true;
+    if (tactic === "stealth") {
+      // Lightweight universal contested roll derived from target NPC's effective_level
+      const npcEff = Number(targetTpl.effective_level ?? 0);
+      const npcAlertMod = Math.floor(npcEff / 5);
+      const npcRoll = rng.d20("stealth_npc_d20");
+      dc = npcRoll + npcAlertMod;
+      targetNpc._last_stealth_contest = { npc_effective_level: npcEff, npc_alert_mod: npcAlertMod, npc_roll: npcRoll, npc_total: dc };
+    } else {
+      dc = Math.max(14, dc);
+      if (
+        flags.target === "bandit_boss" &&
+        save.world.flags?.temple_intel_known &&
+        !save.world.flags?.temple_intel_used
+      ) {
+        dc -= 2;
+        save.world.flags.temple_intel_used = true;
+        intelApplied = true;
+      }
     }
   }
 
@@ -235,7 +246,39 @@ export function handleCheck({ flags, save, worldData, config, rng, activeSlot })
     },
   ];
 
-  if (hasTarget && targetNpc) {
+  let stealthContest = null;
+  let boardStealthResult = null;
+  if (hasTarget && targetNpc && tactic === "stealth") {
+    stealthContest = targetNpc._last_stealth_contest ?? null;
+    delete targetNpc._last_stealth_contest;
+    if (isSuccess) {
+      targetNpc.stealth_bypassed = true;
+      events.push({
+        type: "STEALTH_BYPASS_SUCCESS",
+        npc_id: flags.target,
+        critical: isCrit,
+        contested_against_effective_level: stealthContest?.npc_effective_level ?? 0,
+      });
+      boardStealthResult = onBoardStealthSuccess(save, targetTpl, worldData, rng, lang);
+      if (boardStealthResult.events.length > 0) {
+        events.push(...boardStealthResult.events);
+      }
+    } else {
+      targetNpc.alerted = true;
+      if (outcome === "FUMBLE" && !immortal) {
+        targetNpc.fumble_initiative = true;
+      }
+      events.push({
+        type: "STEALTH_BYPASS_FAILED",
+        npc_id: flags.target,
+        fumble: outcome === "FUMBLE",
+        detail:
+          lang === "en"
+            ? `${targetTpl.name.en ?? targetTpl.name.zh} spotted your movement and is now on high alert!`
+            : `你行迹败露，被${targetTpl.name.zh}当场察觉！对方已起警觉，今日无法再行偷袭或潜入。`,
+      });
+    }
+  } else if (hasTarget && targetNpc) {
     targetNpc.alerted = true;
     if (isSuccess) {
       if (inCombat) {
@@ -335,6 +378,19 @@ export function handleCheck({ flags, save, worldData, config, rng, activeSlot })
       target: flags.target ?? null,
       tactic,
       intel_bonus_applied: intelApplied,
+      ...(stealthContest
+        ? {
+            stealth_contest: {
+              player_skill: flags.skill,
+              npc_effective_level: stealthContest.npc_effective_level,
+              passed: isSuccess,
+            },
+            stop_and_await_player: true,
+          }
+        : {}),
+      ...(boardStealthResult?.board_escort_completed
+        ? { board_escort_completed: boardStealthResult.board_escort_completed }
+        : {}),
     },
     gmHint: maybeGmHint(player, config, { lang }),
     debug: config.debug_mode ? { check: { roll, mod, total, dc } } : null,

@@ -239,6 +239,10 @@ export function buildContext(save, worldData) {
       pending_branches: TRACKED_STORY_BRANCHES.filter((b) => !flags[b]),
       sandbox_flags: sandboxFlags,
       canon_guardrail: buildCanonGuardrail(save, lang),
+      player_agency_rule:
+        lang === "en"
+          ? "NEVER auto-play for the player: execute ONLY the player's explicit current action, then STOP and hand control back. Do NOT chain enter-lair, multi-round fights, search, travel, or task completion in one turn."
+          : "【严禁代打】本回合只执行玩家明确说出的这一步，随后立刻停步向玩家描述现状并交还选择权！严禁替玩家自动进贼窝、连打多回合战斗、自动搜索、自动赶路或自动交任务！",
     },
     story_graph: buildStoryGraphSummary(save, lang),
     memories: collectRelevantMemories(save, roomNpcs),

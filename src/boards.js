@@ -809,7 +809,7 @@ export function acceptBoardTask(save, room, taskId, rng, lang = "zh") {
   const view = generateBoardTasksForRoom(save, room, lang);
   if (!view) {
     throw new SoftError(
-      ERROR_CODES.INVALID_ACTION,
+      ERROR_CODES.ACTION_FORBIDDEN_IN_ROOM,
       "There is no bounty noticeboard or escort board in this room.",
       "Visit a city Yamen (衙门) or Escort Agency (镖局) first, then run: story board list"
     );
@@ -826,21 +826,21 @@ export function acceptBoardTask(save, room, taskId, rng, lang = "zh") {
   }
   if (target.status === "completed") {
     throw new SoftError(
-      ERROR_CODES.INVALID_ACTION,
+      ERROR_CODES.ACTION_FORBIDDEN_IN_ROOM,
       `Task '${target.task_id}' has already been completed this cycle.`,
       `Wait ${view.days_until_refresh} day(s) for the next 7-day refresh or pick another task.`
     );
   }
   if (target.status === "accepted") {
     throw new SoftError(
-      ERROR_CODES.INVALID_ACTION,
+      ERROR_CODES.ACTION_FORBIDDEN_IN_ROOM,
       `Task '${target.task_id}' is already in your active board tasks.`,
       `Run \`story board list\` to check progress.`
     );
   }
   if (state.active.length >= MAX_ACTIVE_BOARD_TASKS) {
     throw new SoftError(
-      ERROR_CODES.INVALID_ACTION,
+      ERROR_CODES.ACTION_FORBIDDEN_IN_ROOM,
       `You already have ${MAX_ACTIVE_BOARD_TASKS} active board tasks (maximum reached).`,
       "Complete or abandon an active task with `story board complete|abandon <task_id>`."
     );
@@ -881,10 +881,12 @@ export function acceptBoardTask(save, room, taskId, rng, lang = "zh") {
       lair_entry_room_id: lair.lair_entry_room_id,
       lair_hideout_room_id: lair.lair_hideout_room_id,
       bandit_npc_id: lair.bandit_npc_id,
-      next_step_hint:
+      stop_and_await_player: true,
+      gm_pacing:
         lang === "en"
-          ? `Temporary Bandit Lair created! Enter via 'story scene enter ${lair.lair_scene_id}', defeat ${lair.bandit_npc_id}, run 'look --search' to recover the Lost Cargo, then return to ${room.id} and complete.`
-          : `已创建临时贼窝！请执行 \`story scene enter ${lair.lair_scene_id}\` 进入贼窝，击败盗贼后使用 \`look --search\` 仔细搜索取回“失去的货物”，再携回本镖局交割结算。`,
+          ? `STOP HERE and hand control back to the player! Describe taking the commission and the rumor of the Bandit Lair outside town. Do NOT auto-enter (${lair.lair_scene_id}), auto-fight, or auto-search until the player chooses to.`
+          : `【立刻停步交还玩家】已接下寻镖委托并生成城外临时贼窝（${lair.lair_scene_id}）。请先向玩家交代接镖情景与贼窝线索，等玩家亲自决定是否动身前往！严禁在本回合替玩家自动进贼窝、战斗或搜索！`,
+      reference_commands: { enter_lair: `story scene enter ${lair.lair_scene_id}`, leave_lair: "go leave" },
     };
   } else if (record.category === "escort") {
     const roll = rng && typeof rng.next === "function" ? rng.next() : Math.random();
@@ -895,18 +897,20 @@ export function acceptBoardTask(save, room, taskId, rng, lang = "zh") {
     extra = {
       escort_target_city: record.target_city,
       escort_target_city_name: record.target_city_name,
-      next_step_hint:
+      stop_and_await_player: true,
+      gm_pacing:
         lang === "en"
-          ? `Escort cargo to ${record.target_city_name} (e.g. 'go travel ${record.target_city}'). Bandits may ambush en route; rewards settle automatically upon safe delivery.`
-          : `请护送镖货前往${record.target_city_name}（如 \`go travel ${record.target_city}\`）；途中随机可能有劫镖，平安抵达或击退劫匪后将直接结算奖励。`,
+          ? `STOP HERE and hand control back to the player! Describe accepting the escort to ${record.target_city_name}. Do NOT auto-travel until the player says to depart.`
+          : `【立刻停步交还玩家】已接下前往${record.target_city_name}的护镖委托。请先描写起镖准备并等玩家决定何时出发与走哪条路，严禁替玩家自动赶路！`,
     };
   } else {
     extra = {
       local_only_city: true,
-      next_step_hint:
+      stop_and_await_player: true,
+      gm_pacing:
         lang === "en"
-          ? `This bounty takes place within ${record.target_city_name}. Run 'story board complete ${record.instance_id}' anywhere in ${record.target_city_name} once done.`
-          : `本悬赏仅发生于${record.target_city_name}城内，完成后在本城任意地点执行 \`story board complete ${record.instance_id}\` 即可直接结算奖励。`,
+          ? `STOP HERE and hand control back to the player! Describe taking the local bounty in ${record.target_city_name} and wait for the player's next move.`
+          : `【立刻停步交还玩家】已揭下${record.target_city_name}本城悬赏。请描写榜文细节并交还控制权，严禁替玩家直接办案结算！`,
     };
   }
 
@@ -931,7 +935,7 @@ export function completeBoardTask(save, room, taskId, rng, worldData, lang = "zh
     if (room?.region !== task.city_id) {
       const cityName = CITY_INFO[task.city_id]?.[lang] ?? task.city_id;
       throw new SoftError(
-        ERROR_CODES.INVALID_ACTION,
+        ERROR_CODES.ACTION_FORBIDDEN_IN_ROOM,
         `This Yamen bounty belongs strictly to ${cityName}; you must be inside ${cityName} to settle it.`,
         `Return to ${cityName} and run: story board complete ${task.instance_id}`
       );
@@ -941,23 +945,23 @@ export function completeBoardTask(save, room, taskId, rng, worldData, lang = "zh
 
   // Rule 2: Escort Agency Recover Lost Cargo -> must defeat lair bandit, search for Lost Cargo, and return to issuing Escort Agency
   if (task.category === "recover") {
-    if (!task.bandit_defeated) {
+    if (!task.bandit_defeated && !task.bandit_bypassed) {
       throw new SoftError(
-        ERROR_CODES.INVALID_ACTION,
-        "You have not defeated the bandits in the temporary Bandit Lair yet.",
-        `Enter the Bandit Lair via 'story scene enter ${task.lair_scene_id}' and defeat ${task.bandit_npc_id}.`
+        ERROR_CODES.ACTION_FORBIDDEN_IN_ROOM,
+        "You have neither defeated nor slipped past the bandit guard in the temporary Bandit Lair yet.",
+        `Enter the Bandit Lair via 'story scene enter ${task.lair_scene_id}', then defeat ${task.bandit_npc_id} or slip past with 'check --skill dodge --target ${task.bandit_npc_id} --tactic stealth'.`
       );
     }
     if (!task.cargo_found || !hasInvItem(save.player, task.lost_cargo_item_id)) {
       throw new SoftError(
-        ERROR_CODES.INVALID_ACTION,
+        ERROR_CODES.ACTION_FORBIDDEN_IN_ROOM,
         "You do not have the Lost Cargo (失去的货物) yet. Search the cleared Bandit Lair carefully first.",
         `Inside ${task.lair_hideout_room_id}, run 'look --search' to recover the Lost Cargo.`
       );
     }
     if (room?.id !== task.room_id) {
       throw new SoftError(
-        ERROR_CODES.INVALID_ACTION,
+        ERROR_CODES.ACTION_FORBIDDEN_IN_ROOM,
         `You must carry the Lost Cargo back to the issuing Escort Agency (${task.room_id}) to complete this task.`,
         `Return to ${task.room_id} and run: story board complete ${task.instance_id}`
       );
@@ -969,16 +973,16 @@ export function completeBoardTask(save, room, taskId, rng, worldData, lang = "zh
   if (task.category === "escort") {
     if (room?.region !== task.target_city) {
       throw new SoftError(
-        ERROR_CODES.INVALID_ACTION,
+        ERROR_CODES.ACTION_FORBIDDEN_IN_ROOM,
         `You have not reached the escort destination (${task.target_city_name}) yet.`,
         `Travel to ${task.target_city} (go travel ${task.target_city}) to deliver the cargo.`
       );
     }
-    if (task.has_ambush && !task.ambush_defeated) {
+    if (task.has_ambush && !task.ambush_defeated && !task.ambush_bypassed) {
       throw new SoftError(
-        ERROR_CODES.INVALID_ACTION,
-        "Escort ambush bandits have not been defeated yet!",
-        `Defeat ${task.ambush_npc_id} first to complete the escort delivery.`
+        ERROR_CODES.ACTION_FORBIDDEN_IN_ROOM,
+        "Escort ambush bandits have neither been defeated nor evaded yet!",
+        `Defeat ${task.ambush_npc_id} or evade them with 'check --skill dodge --target ${task.ambush_npc_id} --tactic stealth'.`
       );
     }
     return settleBoardTaskRewards(save, task, room, rng, worldData, lang);
@@ -1033,10 +1037,11 @@ export function onBoardCombatVictory(save, npcTpl, worldData, rng, lang = "zh") 
       type: "BOARD_LAIR_CLEARED",
       task_id: task.instance_id,
       action_hint: "look --search",
+      stop_and_await_player: true,
       detail:
         lang === "en"
-          ? "The Bandit Lair guards have been defeated! System hint: run `look --search` here to carefully search for the Lost Cargo."
-          : "贼窝盗贼已伏诛！系统提示：请在此处仔细搜索（`look --search`），方能寻获“失去的货物”。",
+          ? "The Bandit Lair guards have been defeated! Inform the player that they can carefully search the hideout (look --search) for the Lost Cargo, and WAIT for the player's input."
+          : "贼窝盗贼已伏诛！请向玩家提示此处可仔细搜索以寻找“失去的货物”，然后停步等待玩家亲自下令搜索，勿代为执行。",
     });
   } else if (npcTpl.board_role === "escort_ambush" && task.category === "escort") {
     task.ambush_defeated = true;
@@ -1058,6 +1063,59 @@ export function onBoardCombatVictory(save, npcTpl, worldData, rng, lang = "zh") 
 }
 
 /**
+ * Called by check.js when the player succeeds on a contested stealth check (--tactic stealth)
+ * against a dynamic board NPC. Unlocks non-lethal completion for recover/escort tasks.
+ */
+export function onBoardStealthSuccess(save, npcTpl, worldData, rng, lang = "zh") {
+  if (!npcTpl?.is_dynamic_board_npc || !npcTpl.board_task_id) {
+    return { events: [], board_escort_completed: null, board_lair_bypassed: false };
+  }
+  const state = ensureBoardState(save);
+  const task = state.active.find((t) => t.instance_id === npcTpl.board_task_id);
+  if (!task) {
+    return { events: [], board_escort_completed: null, board_lair_bypassed: false };
+  }
+
+  const events = [];
+  let boardEscortCompleted = null;
+  let boardLairBypassed = false;
+
+  if (npcTpl.board_role === "lair_bandit" && task.category === "recover") {
+    task.bandit_bypassed = true;
+    boardLairBypassed = true;
+    events.push({
+      type: "BOARD_LAIR_STEALTH_BYPASSED",
+      task_id: task.instance_id,
+      npc_id: npcTpl.id,
+      action_hint: "look --search",
+      stop_and_await_player: true,
+      detail:
+        lang === "en"
+          ? "You slipped past the bandit guard completely undetected! Inform the player they can now quietly search for the Lost Cargo (look --search) without fighting, and WAIT for the player's next command."
+          : "你凭借高超身法悄无声息地避开了贼窝看守！请告知玩家现已可趁其不备仔细搜索并窃取“失去的货物”（look --search），然后停步等待玩家下达下一步指令。",
+    });
+  } else if (npcTpl.board_role === "escort_ambush" && task.category === "escort") {
+    task.ambush_bypassed = true;
+    const room = worldData.roomsById?.[save.player.room_id];
+    boardEscortCompleted = settleBoardTaskRewards(save, task, room, rng, worldData, lang);
+    events.push({
+      type: "BOARD_ESCORT_COMPLETED",
+      task_id: task.instance_id,
+      ambush_repelled: false,
+      ambush_bypassed: true,
+      rewards: boardEscortCompleted.rewards,
+      detail:
+        lang === "en"
+          ? `You outmaneuvered the hijackers without a fight and safely delivered "${task.title}" to ${task.target_city_name}! Rewards settled (+${boardEscortCompleted.rewards.silver} silver).`
+          : `你凭身法巧妙甩脱劫镖匪徒，将「${task.title}」毫发无损运抵${task.target_city_name}！已当场结算赏银 +${boardEscortCompleted.rewards.silver} 两。`,
+    });
+  }
+
+  return { events, board_escort_completed: boardEscortCompleted, board_lair_bypassed: boardLairBypassed };
+}
+
+
+/**
  * Called by explore.js handleRoomSearch (`look --search`).
  * Inside a recover task's Bandit Lair, grants "失去的货物" ONLY after the bandit is defeated.
  */
@@ -1067,13 +1125,13 @@ export function handleBoardRoomSearch(save, room, lang = "zh") {
   const task = state.active.find((t) => t.instance_id === room.board_task_id && t.category === "recover");
   if (!task) return null;
 
-  if (!task.bandit_defeated) {
+  if (!task.bandit_defeated && !task.bandit_bypassed) {
     return {
       blocked: true,
       narrative:
         lang === "en"
-          ? "Bandits are still guarding this hideout! Defeat the bandit leader before searching for the Lost Cargo."
-          : "贼窝内仍有盗贼把守，无暇细搜！须先击败盗贼头目，方能搜寻“失去的货物”。",
+          ? `Bandits are still guarding this hideout! Defeat ${task.bandit_npc_id} or slip past them with 'check --skill dodge --target ${task.bandit_npc_id} --tactic stealth' before searching for the Lost Cargo.`
+          : `贼窝内仍有盗贼把守，难以直接翻找！可正面击败盗贼头目，或凭轻功潜入（check --skill dodge --target ${task.bandit_npc_id} --tactic stealth）避开看守后再搜寻“失去的货物”。`,
     };
   }
 
@@ -1109,10 +1167,15 @@ export function handleBoardRoomSearch(save, room, lang = "zh") {
     item_id: itemId,
     item_name: lang === "en" ? "Lost Cargo" : "失去的货物",
     return_room_id: task.room_id,
+    stealth_recovered: Boolean(task.bandit_bypassed && !task.bandit_defeated),
     narrative:
-      lang === "en"
-        ? `After searching every crate and hidden corner of the Bandit Lair, you recover the Lost Cargo! Carry it back to ${task.room_id} to complete the task and clear the lair.`
-        : `你在贼窝杂物与暗格间仔细翻查，终于寻获被劫的“失去的货物”！请带着它返回原镖局（${task.room_id}）交割结算。`,
+      task.bandit_bypassed && !task.bandit_defeated
+        ? (lang === "en"
+            ? `Slipping silently past the oblivious guard, you locate and steal back the Lost Cargo! Carry it back to ${task.room_id} to complete the task.`
+            : `你趁贼窝看守毫无察觉，悄无声息地翻出并顺走了“失去的货物”！请带着它悄然撤离并返回原镖局（${task.room_id}）交割结算。`)
+        : (lang === "en"
+            ? `After searching every crate and hidden corner of the Bandit Lair, you recover the Lost Cargo! Carry it back to ${task.room_id} to complete the task and clear the lair.`
+            : `你在贼窝杂物与暗格间仔细翻查，终于寻获被劫的“失去的货物”！请带着它返回原镖局（${task.room_id}）交割结算。`),
   };
 }
 
@@ -1133,7 +1196,7 @@ export function onEscortArriveCity(save, destRoom, worldData, rng, lang = "zh") 
   const ambushes = [];
 
   for (const task of matching) {
-    if (!task.has_ambush || task.ambush_defeated) {
+    if (!task.has_ambush || task.ambush_defeated || task.ambush_bypassed) {
       // Safe delivery -> settle rewards immediately on arrival!
       const res = settleBoardTaskRewards(save, task, destRoom, rng, worldData, lang);
       completed.push(res);

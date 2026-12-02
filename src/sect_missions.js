@@ -433,7 +433,7 @@ export function acceptSectMission(save, sect, missionId, worldData, lang = "zh")
   const gate = checkOuterSkillMasteryGate(save, sect, worldData, lang);
   if (!gate.qualified) {
     throw new SoftError(
-      ERROR_CODES.REQUIREMENT_NOT_MET,
+      ERROR_CODES.SKILL_REQUIREMENT_UNMET,
       `Outer sect martial arts mastery insufficient: train any outer skill of ${sect.name[lang] ?? sect.name.zh} to level >= ${gate.min_level} before taking outside-sect Jianghu trials (current highest: ${gate.best_outer_level}).`,
       `Learn and practice one of [${gate.outer_skills.map((s) => `${s.skill_id}(lv.${s.level})`).join(", ")}] to lv.${gate.min_level}+ first.`
     );
@@ -442,7 +442,7 @@ export function acceptSectMission(save, sect, missionId, worldData, lang = "zh")
   const mState = ensureSectMissionState(save);
   if (mState.active) {
     throw new SoftError(
-      ERROR_CODES.INVALID_ACTION,
+      ERROR_CODES.ACTION_FORBIDDEN_IN_ROOM,
       `You already have an active sect Jianghu trial: '${mState.active.mission_id}' (${mState.active.title}).`,
       "Complete or abandon it first with `sect mission complete|abandon`."
     );
@@ -460,7 +460,7 @@ export function acceptSectMission(save, sect, missionId, worldData, lang = "zh")
   }
   if (target.status === "completed") {
     throw new SoftError(
-      ERROR_CODES.INVALID_ACTION,
+      ERROR_CODES.ACTION_FORBIDDEN_IN_ROOM,
       `Trial '${target.mission_id}' has already been completed this cycle.`,
       `Wait ${board.days_until_refresh} day(s) for the next refresh or pick another trial.`
     );
@@ -486,7 +486,15 @@ export function acceptSectMission(save, sect, missionId, worldData, lang = "zh")
     accepted_day: board.elapsed_days,
   };
   mState.active = record;
-  return { mission: record, gate };
+  return {
+    mission: record,
+    gate,
+    stop_and_await_player: true,
+    gm_pacing:
+      lang === "en"
+        ? `STOP HERE and hand control back to the player! Describe receiving the sect trial to ${record.target_city_name}; do NOT auto-travel.`
+        : `【立刻停步交还玩家】已领受前往${record.target_city_name}的门派历练。请描写师门叮嘱并交还选择权，严禁替玩家自动下山赶路！`,
+  };
 }
 
 /**
@@ -529,7 +537,7 @@ export function completeSectMission(save, room, rng, worldData, lang = "zh") {
 
   if (!active.arrived_target) {
     throw new SoftError(
-      ERROR_CODES.INVALID_ACTION,
+      ERROR_CODES.ACTION_FORBIDDEN_IN_ROOM,
       `You have not yet traveled to ${active.target_city_name} to carry out "${active.title}".`,
       `Travel to ${active.target_city} (go travel ${active.target_city}) first.`
     );

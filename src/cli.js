@@ -106,7 +106,7 @@ export const COMMANDS = Object.freeze({
   },
   check: {
     group: "sandbox_aux",
-    usage: "check --skill <attr|skill_id|dao> --diff <easy|normal|hard> [--target <npc_id> --tactic <ambush|impaired|unbalanced>] [--cost <neili:n|jingli:n>]",
+    usage: "check --skill <attr|skill_id|dao> --diff <easy|normal|hard> [--target <npc_id> --tactic <ambush|impaired|unbalanced|stealth>] [--cost <neili:n|jingli:n>]",
     description: "Execute a TRPG d20 check or tactical outsmarting maneuver against an eligible NPC.",
     options: ["--skill <attr|skill|dao>", "--diff <easy|normal|hard>", "--target <npc_id>", "--tactic <ambush|impaired|unbalanced>", "--cost <neili:n|jingli:n>"],
   },

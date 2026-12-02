@@ -293,7 +293,7 @@ export function clearActiveEncounter(save) {
 export function rollD21Encounter(save, worldData, rng, { taskSource = "jianghu_task", forcedRoll = null, lang = "zh" } = {}) {
   const currentRoomId = save.player?.room_id;
   if (!currentRoomId) {
-    throw new SoftError(ERROR_CODES.INVALID_ACTION, "Player has no active room for d21 encounter.");
+    throw new SoftError(ERROR_CODES.ACTION_FORBIDDEN_IN_ROOM, "Player has no active room for d21 encounter.");
   }
 
   // Restore any previous lingering temporary encounter NPC first

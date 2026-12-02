@@ -487,7 +487,7 @@ export function handleSect({ args, save, worldData, config, rng, activeSlot }) {
     if (action === "list") {
       if (!playerSect) {
         throw new SoftError(
-          ERROR_CODES.INVALID_ACTION,
+          ERROR_CODES.ACTION_FORBIDDEN_IN_ROOM,
           "You have not joined a sect yet.",
           "Join a sect first via 'sect join' at a sect headquarters."
         );
@@ -505,7 +505,7 @@ export function handleSect({ args, save, worldData, config, rng, activeSlot }) {
     } else if (action === "accept") {
       if (!playerSect) {
         throw new SoftError(
-          ERROR_CODES.INVALID_ACTION,
+          ERROR_CODES.ACTION_FORBIDDEN_IN_ROOM,
           "You must join a sect before taking sect Jianghu trials.",
           "Join a sect first via 'sect join'."
         );
