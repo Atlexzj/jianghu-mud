@@ -17,6 +17,7 @@ import { addMemoryEntry } from "../memories.js";
 import { buildContext, buildHud, maybeGmHint } from "../presenter.js";
 import { isShushanImmortal, revealImmortalToRoomNpcs, SHUSHAN_SPELLS } from "../shushan.js";
 import { isNpcVisible } from "../secrets.js";
+import { onBoardCombatVictory } from "../boards.js";
 import { persistSave } from "../storage.js";
 import { advanceStoryNode, ensureStoryDb, finalizeWorldEnding, triggerKuihuaFounderEmergence } from "../story_db.js";
 import { advanceTime, KE_PER_SHICHEN } from "../time.js";
@@ -25,7 +26,7 @@ const VALID_ACTIONS = new Set(["attack", "perform", "exert", "yujian", "flying_s
 const VALID_MODES = new Set(["spar", "kill"]);
 const COMBAT_DAO_SPELLS = new Set(["wulei", "qingxin", "huti"]);
 
-function handleVictory({ save, npcState, npcTpl, combat, worldData, config, lang }) {
+function handleVictory({ save, npcState, npcTpl, combat, worldData, config, rng, lang }) {
   const events = [];
   save.world.active_combat = null;
 
@@ -197,6 +198,9 @@ function handleVictory({ save, npcState, npcTpl, combat, worldData, config, lang
       rewards,
       detail: note,
     });
+  } else if (npcTpl.is_dynamic_board_npc) {
+    const boardVic = onBoardCombatVictory(save, npcTpl, worldData, rng, lang);
+    events.push(...boardVic.events);
   }
 
   return { ended: true, outcome: "kill_win", rewards, events };
@@ -580,7 +584,7 @@ export function handleFight({ args, flags, save, worldData, config, rng, activeS
           });
         }
         if (isNpcDefeated(mode, npcTpl, npcState)) {
-          const vRes = handleVictory({ save, npcState, npcTpl, combat, worldData, config, lang });
+          const vRes = handleVictory({ save, npcState, npcTpl, combat, worldData, config, rng, lang });
           events.push(...vRes.events);
           segmentOutcome = vRes.outcome;
           rewards = vRes.rewards;
@@ -632,7 +636,7 @@ export function handleFight({ args, flags, save, worldData, config, rng, activeS
         exchanges.push(yStrike);
         ceilingEffectTriggered = true;
         if (isNpcDefeated(mode, npcTpl, npcState)) {
-          const vRes = handleVictory({ save, npcState, npcTpl, combat, worldData, config, lang });
+          const vRes = handleVictory({ save, npcState, npcTpl, combat, worldData, config, rng, lang });
           events.push(...vRes.events);
           segmentOutcome = vRes.outcome;
           rewards = vRes.rewards;
@@ -654,7 +658,7 @@ export function handleFight({ args, flags, save, worldData, config, rng, activeS
           ceilingEffectTriggered = true;
         }
         if (isNpcDefeated(mode, npcTpl, npcState)) {
-          const vRes = handleVictory({ save, npcState, npcTpl, combat, worldData, config, lang });
+          const vRes = handleVictory({ save, npcState, npcTpl, combat, worldData, config, rng, lang });
           events.push(...vRes.events);
           segmentOutcome = vRes.outcome;
           rewards = vRes.rewards;
@@ -675,7 +679,7 @@ export function handleFight({ args, flags, save, worldData, config, rng, activeS
         exchanges.push(pStrike);
 
         if (isNpcDefeated(mode, npcTpl, npcState)) {
-          const vRes = handleVictory({ save, npcState, npcTpl, combat, worldData, config, lang });
+          const vRes = handleVictory({ save, npcState, npcTpl, combat, worldData, config, rng, lang });
           events.push(...vRes.events);
           segmentOutcome = vRes.outcome;
           rewards = vRes.rewards;

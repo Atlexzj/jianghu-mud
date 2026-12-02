@@ -287,6 +287,61 @@ export function handleEventEffect({ flags, save, worldData, config, activeSlot }
         `Allowed --branch values: ${Object.keys(STORY_BRANCH_FLAGS).join(", ")}`
       );
     }
+    const fl = save.world.flags || {};
+    const qingshuiUnlocked = Boolean(fl.boss_defeated);
+    const hiddenOrLateBranches = new Set([
+      "siguo_cave_found",
+      "xiangyang_lane_unlocked",
+      "lin_pingzhi_rescued",
+      "shaolin_siege_started",
+      "shaolin_three_duels",
+      "heimuya_assault",
+      "palace_unlocked",
+    ]);
+    if (hiddenOrLateBranches.has(candidate) && !qingshuiUnlocked) {
+      throw new SoftError(
+        ERROR_CODES.ACTION_FORBIDDEN_IN_ROOM,
+        `Story branch '${candidate}' cannot be bridged before leaving Qingshui Town (defeat bandit_boss first).`,
+        "Complete Qingshui Town first to keep the Xiaoao Jianghu progression grounded."
+      );
+    }
+    if (
+      (candidate === "shaolin_siege_started" || candidate === "shaolin_three_duels") &&
+      !fl.ren_woxing_freed &&
+      !fl.meizhuang_cleared
+    ) {
+      throw new SoftError(
+        ERROR_CODES.ACTION_FORBIDDEN_IN_ROOM,
+        `Story branch '${candidate}' requires freeing Ren Woxing or clearing Plum Manor (meizhuang_cleared/ren_woxing_freed) first.`,
+        "Follow the Xiaoao Jianghu playbook: resolve Plum Manor before triggering the Shaolin siege."
+      );
+    }
+    if (
+      candidate === "heimuya_assault" &&
+      !fl.ren_woxing_freed &&
+      !fl.meizhuang_cleared &&
+      !fl.shaolin_three_duels
+    ) {
+      throw new SoftError(
+        ERROR_CODES.ACTION_FORBIDDEN_IN_ROOM,
+        "Story branch 'heimuya_assault' requires Plum Manor or Shaolin progression first.",
+        "Advance Plum Manor (meizhuang_cleared/ren_woxing_freed) or Shaolin Three Duels before launching the Black Wood Cliff assault."
+      );
+    }
+    if (
+      candidate === "palace_unlocked" &&
+      !fl.dongfang_defeated &&
+      !fl.huang_shang_emerged &&
+      !fl.palace_clue_known &&
+      !fl.yue_exposed &&
+      !isShushanImmortal(save.player)
+    ) {
+      throw new SoftError(
+        ERROR_CODES.ACTION_FORBIDDEN_IN_ROOM,
+        "Cannot unlock the Imperial Palace ('palace_unlocked') before conquering Black Wood Cliff or uncovering the Sunflower origin.",
+        "Defeat Dongfang Bubai or expose Yue Buqun and consult Abbot Fangzheng first."
+      );
+    }
     branchId = candidate;
   }
 
@@ -306,6 +361,13 @@ export function handleEventEffect({ flags, save, worldData, config, activeSlot }
       throw new SoftError(
         ERROR_CODES.RESERVED_FLAG_FORBIDDEN,
         `Boss NPC '${moveNpcId}' is anchored to its gate/finale location and cannot be relocated via --move-npc.`
+      );
+    }
+    if (moveNpcId === "feng_qingyang" && !save.world.flags?.siguo_cave_found) {
+      throw new SoftError(
+        ERROR_CODES.ACTION_FORBIDDEN_IN_ROOM,
+        "Hidden elder 'feng_qingyang' cannot be relocated before Repentance Cliff Secret Cave (siguo_cave_found) is discovered.",
+        "Discover Siguo Cliff Secret Cave via 'look --search' or high-affinity Linghu Chong drinking first."
       );
     }
     if (!worldData.roomsById?.[moveRoomId]) {

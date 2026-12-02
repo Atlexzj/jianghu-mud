@@ -70,6 +70,50 @@ export function maybeGmHint(player, config, { force = false, lang = "zh", ended 
   return null;
 }
 
+
+export function buildCanonGuardrail(save, lang = "zh") {
+  const fl = save?.world?.flags || {};
+  const elapsedDays = Math.floor((save?.world?.time?.total_ke ?? 0) / 96);
+  const parts = [];
+  if (fl.game_ended) {
+    return lang === "en"
+      ? "[Kernel Anchor] World ending reached; deliver the epilogue and do not continue gameplay."
+      : "【内核硬锚点】本局已达终局，请总结编年史并写后日谈收束，禁再推进。";
+  }
+  if (elapsedDays < 60 && !fl.fuwei_saved) {
+    const left = 60 - elapsedDays;
+    parts.push(
+      lang === "en"
+        ? `Pre-canon calm period (${left}d until Day-60 Fuwei crisis): do NOT prematurely stage the massacre or Golden Basin.`
+        : `前两月缓冲期（距第60日福威风波尚余${left}日），严禁提前演灭门前夜或金盆洗手`
+    );
+  }
+  const hiddenLocked = [];
+  if (!fl.siguo_cave_found) hiddenLocked.push(lang === "en" ? "Siguo Cave/Feng Qingyang" : "思过崖秘洞/风清扬");
+  if (!fl.xiangyang_lane_unlocked) hiddenLocked.push(lang === "en" ? "Xiangyang Lane" : "向阳巷老宅");
+  if (hiddenLocked.length > 0) {
+    parts.push(
+      lang === "en"
+        ? `Locked secrets (${hiddenLocked.join(", ")}): strictly NO hints or spoilers.`
+        : `未解锁隐秘点（${hiddenLocked.join("、")}）严禁提示或剧透`
+    );
+  }
+  if (fl.huang_shang_emerged && !fl.huang_shang_defeated) {
+    parts.push(
+      lang === "en"
+        ? "Huang Shang has emerged: converge onto the Imperial Palace finale."
+        : "黄裳已出世，请收束支线直指皇城深宫终局决战"
+    );
+  } else {
+    parts.push(
+      lang === "en"
+        ? "Stay anchored to xiaoao_canon_playbook.md & the Black Wood Cliff -> Huang Shang finale; do not drift off-setting."
+        : "须严格锚定 xiaoao_canon_playbook.md 十幕框架与黑木崖→黄裳终局，勿脱离主线放飞"
+    );
+  }
+  return lang === "en" ? `[Kernel Anchor] ${parts.join(" | ")}` : `【内核硬锚点】${parts.join("；")}。`;
+}
+
 export function buildHud(save, worldData) {
   const { meta, player, world } = save;
   const lang = meta.lang === "en" ? "en" : "zh";
@@ -194,6 +238,7 @@ export function buildContext(save, worldData) {
       resolved_branches: TRACKED_STORY_BRANCHES.filter((b) => Boolean(flags[b])),
       pending_branches: TRACKED_STORY_BRANCHES.filter((b) => !flags[b]),
       sandbox_flags: sandboxFlags,
+      canon_guardrail: buildCanonGuardrail(save, lang),
     },
     story_graph: buildStoryGraphSummary(save, lang),
     memories: collectRelevantMemories(save, roomNpcs),

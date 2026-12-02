@@ -1,6 +1,6 @@
 import { ERROR_CODES, SoftError } from "./errors.js";
 
-const BOOLEAN_FLAGS = new Set(["help", "h", "stdin", "pin", "confirm", "refill", "search", "enter"]);
+const BOOLEAN_FLAGS = new Set(["help", "h", "stdin", "pin", "confirm", "refill", "search", "enter", "force"]);
 
 export const COMMANDS = Object.freeze({
   save: {
@@ -124,7 +124,7 @@ export const COMMANDS = Object.freeze({
   },
   story: {
     group: "sandbox_aux",
-    usage: "story <query|advance|record|clue|item|quest|scene|ending> [options]",
+    usage: "story <query|advance|record|clue|item|quest|scene|board|ending> [options]",
     description: "Query or advance the 9-node relational Xiaoao Jianghu story graph, player choices log, rumors, NPC personas, and autonomous world endings.",
     options: ["--node <id>", "--status <dormant|brewing|resolved>", "--outcome <id>", "--trajectory <id>", "--rumor <text>", "--summary <text>", "--tags <a,b>", "--tag <tag>", "--npc <id>", "--stdin"],
   },

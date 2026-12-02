@@ -1439,7 +1439,7 @@ test("Post-ending lock, DM manual story ending, and clean save reset", () => {
 
     // 1. DM manually triggers a World Ending with custom summary
     const manualEnd = runCli(
-      ["story", "ending", "sunmoon_unified", "--summary", "魔教兵不血刃一统中原，江湖从此易帜。"],
+      ["story", "ending", "sunmoon_unified", "--force", "--summary", "魔教兵不血刃一统中原，江湖从此易帜。"],
       tmpDir
     );
     assert.equal(manualEnd.ok, true);
@@ -2042,6 +2042,289 @@ test("DM dynamic temporary roadside sandbox (story scene): preset & custom creat
     const closed1 = runCli(["story", "scene", "close", "yaowang_miao"], tmpDir);
     assert.equal(closed1.ok, true);
     assert.ok(closed1.data.returned_npcs.some((r) => r.npc_id === "yue_buqun"));
+  } finally {
+    fs.rmSync(tmpDir, { recursive: true, force: true });
+  }
+});
+
+test("Anti-drift DM hard guardrails: branch prerequisites, hidden Feng Qingyang lock, 2-scene cap, premature ending block, and per-turn canon_guardrail", () => {
+  const tmpDir = fs.mkdtempSync(path.join(os.tmpdir(), "llmd-guardrail-"));
+  try {
+    const created = runCli(["save", "new", "g_guard", "--name", "守约侠", "--lang", "zh"], tmpDir);
+    assert.equal(created.ok, true);
+    assert.ok(created.context.story_state.canon_guardrail.includes("内核硬锚点"));
+    assert.ok(created.context.story_state.canon_guardrail.includes("缓冲期"));
+    assert.ok(created.context.story_state.canon_guardrail.includes("思过崖秘洞/风清扬"));
+
+    const earlyEnd = runCli(["story", "ending", "sunmoon_unified"], tmpDir);
+    assert.equal(earlyEnd.ok, false);
+    assert.equal(earlyEnd.error.code, "ACTION_FORBIDDEN_IN_ROOM");
+
+    const badMoveFeng = runCli(["event-effect", "--move-npc", "feng_qingyang:huashan"], tmpDir);
+    assert.equal(badMoveFeng.ok, false);
+    assert.equal(badMoveFeng.error.code, "ACTION_FORBIDDEN_IN_ROOM");
+
+    assert.equal(runCli(["event-effect", "--branch", "palace_unlocked"], tmpDir).ok, false);
+    assert.equal(runCli(["event-effect", "--branch", "siguo_cave_found"], tmpDir).ok, false);
+
+    const worldPath = path.join(tmpDir, ".llmd", "saves", "g_guard", "world.json");
+    const w = JSON.parse(fs.readFileSync(worldPath, "utf8"));
+    w.flags.boss_defeated = true;
+    w.npcs.bandit_boss.alive = false;
+    fs.writeFileSync(worldPath, JSON.stringify(w, null, 2));
+
+    assert.equal(runCli(["event-effect", "--branch", "shaolin_siege_started"], tmpDir).ok, false);
+    assert.equal(runCli(["event-effect", "--branch", "heimuya_assault"], tmpDir).ok, false);
+    assert.equal(runCli(["event-effect", "--branch", "palace_unlocked"], tmpDir).ok, false);
+
+    assert.equal(runCli(["story", "scene", "create", "--id", "s1", "--name", "半路一", "--anchor", "road"], tmpDir).ok, true);
+    assert.equal(runCli(["story", "scene", "create", "--id", "s2", "--name", "半路二", "--anchor", "road"], tmpDir).ok, true);
+    const s3 = runCli(["story", "scene", "create", "--id", "s3", "--name", "半路三", "--anchor", "road"], tmpDir);
+    assert.equal(s3.ok, false);
+    assert.ok(s3.error.reason.includes("2"));
+  } finally {
+    fs.rmSync(tmpDir, { recursive: true, force: true });
+  }
+});
+
+test("City Yamen bounty boards & Escort Agencies (护镖/寻镖): local Yamen direct settle, Recover Bandit Lair + fight + search + return cleanup, Escort ambush/peaceful auto-settle, 7-day refresh", async () => {
+  const { loadWorldData } = await import("../src/data.js");
+  const worldData = loadWorldData();
+
+  assert.equal(worldData.rooms.length, 115);
+  assert.equal(worldData.npcs.length, 54);
+
+  const expectedFacilities = [
+    ["fuzhou_yamen", "yamen", "yamen_head_fuzhou"],
+    ["fuzhou", "escort", "lin_zhennan"],
+    ["hengyang_yamen", "yamen", "yamen_head_hengyang"],
+    ["hengyang_escort", "escort", "escort_head_hengyang"],
+    ["luoyang_yamen", "yamen", "yamen_head_luoyang"],
+    ["luoyang_escort", "escort", "escort_head_luoyang"],
+    ["hangzhou_yamen", "yamen", "yamen_head_hangzhou"],
+    ["hangzhou_escort", "escort", "escort_head_hangzhou"],
+  ];
+  for (const [roomId, fType, npcId] of expectedFacilities) {
+    const room = worldData.roomsById[roomId];
+    assert.ok(room, `Missing room ${roomId}`);
+    assert.equal(room.facility_type, fType, `Room ${roomId} facility_type`);
+    const npc = worldData.npcsById[npcId];
+    assert.ok(npc, `Missing chief NPC ${npcId}`);
+    assert.equal(npc.room_id, roomId, `NPC ${npcId} should be in ${roomId}`);
+  }
+
+  const tmpDir = fs.mkdtempSync(path.join(os.tmpdir(), "llmd-boards-"));
+  try {
+    // Use Shushan Sword Immortal so combat finishes cleanly and we can test all 3 rules deterministically
+    runCli(["save", "new", "bd1", "--name", "楚长生", "--sect", "蜀山峨嵋", "--lang", "zh"], tmpDir);
+    const playerPath = path.join(tmpDir, ".llmd/saves/bd1/player.json");
+    const worldPath = path.join(tmpDir, ".llmd/saves/bd1/world.json");
+
+    // Unlock Qingshui exit gate so go travel works
+    const wInit = JSON.parse(fs.readFileSync(worldPath, "utf8"));
+    wInit.flags.boss_defeated = true;
+    fs.writeFileSync(worldPath, JSON.stringify(wInit, null, 2));
+
+    // =========================================================================
+    // RULE 1: Yamen bounty is strictly local to its city & settles directly anywhere in that city
+    // =========================================================================
+    const p1 = JSON.parse(fs.readFileSync(playerPath, "utf8"));
+    p1.room_id = "fuzhou_yamen";
+    p1.silver = 100;
+    fs.writeFileSync(playerPath, JSON.stringify(p1, null, 2));
+
+    const lookYamen = runCli(["look"], tmpDir);
+    assert.equal(lookYamen.ok, true);
+    assert.equal(lookYamen.data.facility_type, "yamen");
+    assert.equal(lookYamen.data.notice_board.cycle, 0);
+    assert.equal(lookYamen.data.notice_board.days_until_refresh, 7);
+    assert.equal(lookYamen.data.notice_board.tasks.length, 3);
+
+    const listYamen = runCli(["story", "board", "list"], tmpDir);
+    assert.equal(listYamen.ok, true);
+    assert.ok(listYamen.data.board.tasks.every((t) => t.local_only_city === true && t.target_city === "fuzhou"));
+    const firstBounty = listYamen.data.board.tasks[0];
+    const silverBeforeBounty = listYamen.hud.silver;
+
+    assert.equal(runCli(["story", "board", "accept", firstBounty.task_id], tmpDir).ok, true);
+
+    // Move to another room in Fuzhou (fuzhou_street) -> MUST settle directly without returning to Yamen
+    assert.equal(runCli(["go", "south"], tmpDir).ok, true); // fuzhou
+    assert.equal(runCli(["go", "west"], tmpDir).ok, true);  // fuzhou_street
+    const compYamen = runCli(["story", "board", "complete", firstBounty.task_id], tmpDir);
+    assert.equal(compYamen.ok, true);
+    assert.equal(compYamen.data.rewards.silver, firstBounty.silver_reward);
+    assert.equal(compYamen.data.rewards.chief_npc_id, "yamen_head_fuzhou");
+    assert.ok(compYamen.data.rewards.bonus_item?.id);
+    assert.equal(compYamen.hud.silver, silverBeforeBounty + firstBounty.silver_reward);
+
+    // =========================================================================
+    // RULE 2: Escort Recover (寻镖) -> temp Bandit Lair -> fight bandit -> look --search for Lost Cargo -> return to Escort Agency -> settle & remove lair
+    // =========================================================================
+    assert.equal(runCli(["go", "east"], tmpDir).ok, true); // back to fuzhou (福威镖局)
+    // Find a recover task on one of the 4 escort agencies (guaranteed across 4 boards)
+    let recoverTask = null;
+    let recoverAgencyRoom = null;
+    for (const agencyRoom of ["fuzhou", "hengyang_escort", "luoyang_escort", "hangzhou_escort"]) {
+      const pTmp = JSON.parse(fs.readFileSync(playerPath, "utf8"));
+      pTmp.room_id = agencyRoom;
+      fs.writeFileSync(playerPath, JSON.stringify(pTmp, null, 2));
+      const bList = runCli(["story", "board", "list"], tmpDir);
+      const found = bList.data.board.tasks.find((t) => t.category === "recover");
+      if (found) {
+        recoverTask = found;
+        recoverAgencyRoom = agencyRoom;
+        break;
+      }
+    }
+    assert.ok(recoverTask, "At least one city escort agency should offer a recover (寻镖) task");
+
+    const accRecover = runCli(["story", "board", "accept", recoverTask.task_id], tmpDir);
+    assert.equal(accRecover.ok, true);
+    assert.equal(accRecover.data.lair_created, true);
+    const lairSceneId = accRecover.data.lair_scene_id;
+    const banditNpcId = accRecover.data.bandit_npc_id;
+    assert.ok(lairSceneId && banditNpcId);
+
+    // Enter temporary Bandit Lair and move into hideout
+    assert.equal(runCli(["story", "scene", "enter", lairSceneId], tmpDir).ok, true);
+    assert.equal(runCli(["go", "south"], tmpDir).ok, true);
+
+    // Search BEFORE defeating bandit -> blocked, must NOT grant Lost Cargo
+    const searchEarly = runCli(["look", "--search"], tmpDir);
+    assert.equal(searchEarly.ok, true);
+    assert.equal(searchEarly.data.found_secret, false);
+
+    // Fight & defeat bandit in kill mode -> emits BOARD_LAIR_CLEARED hinting look --search
+    let fightRes = runCli(["fight", banditNpcId, "--mode", "kill", "--action", "yujian"], tmpDir);
+    assert.equal(fightRes.ok, true);
+    let safety = 0;
+    while (fightRes.data?.status === "ongoing" && safety < 10) {
+      fightRes = runCli(["fight", banditNpcId, "--action", "yujian"], tmpDir);
+      safety += 1;
+    }
+    assert.ok(
+      (fightRes.events || []).some((e) => e.type === "BOARD_LAIR_CLEARED" && e.action_hint === "look --search"),
+      "Defeating lair bandit must emit BOARD_LAIR_CLEARED prompting look --search"
+    );
+
+    // Now run look --search -> discovers & grants "失去的货物"
+    const searchAfter = runCli(["look", "--search"], tmpDir);
+    assert.equal(searchAfter.ok, true);
+    assert.equal(searchAfter.data.found_secret, true);
+    assert.equal(searchAfter.data.discovery.found_cargo, true);
+    assert.equal(searchAfter.data.discovery.item_name, "失去的货物");
+
+    // Trying to complete inside the lair MUST fail (must carry Lost Cargo back to issuing Escort Agency)
+    const compInLair = runCli(["story", "board", "complete", recoverTask.task_id], tmpDir);
+    assert.equal(compInLair.ok, false);
+
+    // Leave lair -> returns to issuing Escort Agency -> complete succeeds & removes lair!
+    assert.equal(runCli(["go", "leave"], tmpDir).ok, true);
+    const silverBeforeRecover = runCli(["bag"], tmpDir).hud.silver;
+    const compRecover = runCli(["story", "board", "complete", recoverTask.task_id], tmpDir);
+    assert.equal(compRecover.ok, true);
+    assert.equal(compRecover.data.completed_task.lair_closed, true);
+    assert.equal(compRecover.hud.silver, silverBeforeRecover + recoverTask.silver_reward);
+    assert.ok(compRecover.data.rewards.bonus_item?.id);
+
+    // Verify temporary Bandit Lair is completely removed
+    const wAfterLair = JSON.parse(fs.readFileSync(worldPath, "utf8"));
+    assert.equal(wAfterLair.temp_scenes[lairSceneId], undefined, "Bandit Lair scene must be deleted on completion");
+    assert.equal(wAfterLair.dynamic_npcs[banditNpcId], undefined, "Bandit NPC must be cleaned up on completion");
+
+    // =========================================================================
+    // RULE 3: Escort Delivery (运镖) -> random ambush vs peaceful -> auto-settle at destination
+    // =========================================================================
+    // Find two escort tasks to test BOTH peaceful (has_ambush=false) and ambush (has_ambush=true)
+    const escortTasks = [];
+    for (const agencyRoom of ["fuzhou", "hengyang_escort", "luoyang_escort", "hangzhou_escort"]) {
+      const pTmp = JSON.parse(fs.readFileSync(playerPath, "utf8"));
+      pTmp.room_id = agencyRoom;
+      fs.writeFileSync(playerPath, JSON.stringify(pTmp, null, 2));
+      const bList = runCli(["story", "board", "list"], tmpDir);
+      for (const t of bList.data.board.tasks) {
+        if (t.category === "escort") {
+          escortTasks.push({ agencyRoom, task: t });
+        }
+      }
+      if (escortTasks.length >= 2) break;
+    }
+    assert.ok(escortTasks.length >= 2, "Need at least 2 escort tasks to test peaceful and ambush paths");
+
+    // 3A. Peaceful escort (force has_ambush=false to verify peaceful auto-settlement on arrival)
+    {
+      const { agencyRoom, task } = escortTasks[0];
+      const pTmp = JSON.parse(fs.readFileSync(playerPath, "utf8"));
+      pTmp.room_id = agencyRoom;
+      fs.writeFileSync(playerPath, JSON.stringify(pTmp, null, 2));
+      assert.equal(runCli(["story", "board", "accept", task.task_id], tmpDir).ok, true);
+
+      const wMod = JSON.parse(fs.readFileSync(worldPath, "utf8"));
+      const act = wMod.board_state.active.find((t) => t.instance_id === task.task_id);
+      assert.equal(typeof act.has_ambush, "boolean", "Escort task must randomly roll boolean has_ambush");
+      act.has_ambush = false;
+      fs.writeFileSync(worldPath, JSON.stringify(wMod, null, 2));
+
+      const silverBefore = runCli(["bag"], tmpDir).hud.silver;
+      const travelRes = runCli(["go", "travel", task.target_city, "--by", "walk"], tmpDir);
+      assert.equal(travelRes.ok, true);
+      assert.ok(
+        (travelRes.events || []).some((e) => e.type === "BOARD_ESCORT_COMPLETED" && e.task_id === task.task_id),
+        "Peaceful escort must auto-settle immediately on arriving at destination city"
+      );
+      assert.equal(travelRes.hud.silver, silverBefore + task.silver_reward);
+    }
+
+    // 3B. Ambushed escort (force has_ambush=true -> ambush spawns -> defeat hijacker -> auto-settles!)
+    {
+      const { agencyRoom, task } = escortTasks[1];
+      const pTmp = JSON.parse(fs.readFileSync(playerPath, "utf8"));
+      pTmp.room_id = agencyRoom;
+      fs.writeFileSync(playerPath, JSON.stringify(pTmp, null, 2));
+      assert.equal(runCli(["story", "board", "accept", task.task_id], tmpDir).ok, true);
+
+      const wMod = JSON.parse(fs.readFileSync(worldPath, "utf8"));
+      const act = wMod.board_state.active.find((t) => t.instance_id === task.task_id);
+      act.has_ambush = true;
+      fs.writeFileSync(worldPath, JSON.stringify(wMod, null, 2));
+
+      const silverBefore = runCli(["bag"], tmpDir).hud.silver;
+      const travelRes = runCli(["go", "travel", task.target_city, "--by", "walk"], tmpDir);
+      assert.equal(travelRes.ok, true);
+      const ambushEv = (travelRes.events || []).find((e) => e.type === "BOARD_ESCORT_AMBUSH");
+      assert.ok(ambushEv && ambushEv.ambush_npc_id, "Ambushed escort must trigger BOARD_ESCORT_AMBUSH and spawn hijacker");
+
+      // Cannot manually complete before defeating hijacker
+      assert.equal(runCli(["story", "board", "complete", task.task_id], tmpDir).ok, false);
+
+      // Defeat hijacker -> immediately auto-settles escort reward!
+      let ambFight = runCli(["fight", ambushEv.ambush_npc_id, "--mode", "kill", "--action", "yujian"], tmpDir);
+      assert.equal(ambFight.ok, true);
+      let s2 = 0;
+      while (ambFight.data?.status === "ongoing" && s2 < 10) {
+        ambFight = runCli(["fight", ambushEv.ambush_npc_id, "--action", "yujian"], tmpDir);
+        s2 += 1;
+      }
+      assert.ok(
+        (ambFight.events || []).some((e) => e.type === "BOARD_ESCORT_COMPLETED" && e.ambush_repelled === true),
+        "Defeating escort hijacker must immediately auto-settle escort reward"
+      );
+      assert.ok(ambFight.hud.silver >= silverBefore + task.silver_reward);
+    }
+
+    // =========================================================================
+    // 7-DAY REFRESH CHECK
+    // =========================================================================
+    const pRef = JSON.parse(fs.readFileSync(playerPath, "utf8"));
+    pRef.room_id = "fuzhou";
+    fs.writeFileSync(playerPath, JSON.stringify(pRef, null, 2));
+    const beforeCycle = runCli(["story", "board", "list"], tmpDir).data.board.cycle;
+    assert.equal(runCli(["train", "meditate", "--days", "7"], tmpDir).ok, true);
+    const after7 = runCli(["story", "board", "list"], tmpDir);
+    assert.equal(after7.ok, true);
+    assert.equal(after7.data.board.cycle, beforeCycle + 1);
+    assert.equal(after7.data.board.tasks.length, 3);
   } finally {
     fs.rmSync(tmpDir, { recursive: true, force: true });
   }

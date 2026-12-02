@@ -4,6 +4,14 @@ import { buildContext, buildHud, maybeGmHint } from "../presenter.js";
 import { addInvItem } from "../inventory.js";
 import { withDynamicWorldData } from "../data.js";
 import { closeTempScene, createTempScene, ensureTempScenes, enterTempScene } from "../scenes.js";
+import {
+  abandonBoardTask,
+  acceptBoardTask,
+  completeBoardTask,
+  ensureBoardState,
+  generateBoardTasksForRoom,
+  getBoardCycleInfo,
+} from "../boards.js";
 import { persistSave } from "../storage.js";
 import {
   addStoryClue,
@@ -27,7 +35,7 @@ function parseTags(raw) {
     .filter(Boolean);
 }
 
-export function handleStory({ args, flags, save, worldData, config, activeSlot }) {
+export function handleStory({ args, flags, save, worldData, config, rng, activeSlot }) {
   const sub = args[0] || "query";
   const lang = save.meta.lang === "en" ? "en" : "zh";
   const db = ensureStoryDb(save);
@@ -415,6 +423,21 @@ export function handleStory({ args, flags, save, worldData, config, activeSlot }
         `Available endings: ${Object.keys(WORLD_ENDINGS).join(", ")}`
       );
     }
+    const fl = save.world?.flags || {};
+    const elapsedDays = Math.floor((save.world?.time?.total_ke ?? 0) / 96);
+    const endgameReady =
+      Boolean(fl.game_ended) ||
+      Boolean(fl.dongfang_defeated) ||
+      Boolean(fl.huang_shang_emerged) ||
+      Boolean(fl.huang_shang_defeated) ||
+      elapsedDays >= 3600;
+    if (!endgameReady && !flags.force) {
+      throw new SoftError(
+        ERROR_CODES.ACTION_FORBIDDEN_IN_ROOM,
+        `Cannot prematurely terminate the campaign with ending '${endingId}' before reaching the endgame arc (Day ${elapsedDays}, Dongfang Bubai / Huang Shang unresolved).`,
+        "Stay anchored to the Xiaoao Jianghu 10-act arc and Huang Shang finale, or pass --force only for an explicit GM override."
+      );
+    }
     const customSummary = flags.summary
       ? String(flags.summary).trim()
       : flags._stdinText
@@ -566,9 +589,121 @@ export function handleStory({ args, flags, save, worldData, config, activeSlot }
     );
   }
 
+  if (sub === "board") {
+    const action = (args[1] || "list").trim().toLowerCase();
+    const room = worldData.roomsById?.[save.player.room_id];
+    const boardState = ensureBoardState(save);
+
+    if (action === "list") {
+      const boardView = generateBoardTasksForRoom(save, room, lang);
+      const cycleInfo = getBoardCycleInfo(save);
+      return buildSuccessEnvelope({
+        activeSlot,
+        lang,
+        hud: buildHud(save, worldData),
+        context: buildContext(save, worldData),
+        data: {
+          action: "board_list",
+          in_board_room: Boolean(boardView),
+          board: boardView,
+          cycle_info: cycleInfo,
+          active_tasks: boardState.active,
+          completed_count: boardState.completed_count,
+          available_cities: ["fuzhou", "hengyang", "luoyang", "meizhuang"],
+        },
+      });
+    }
+
+    if (action === "accept") {
+      const taskId = String(args[2] || flags.id || "").trim();
+      if (!taskId) {
+        throw new SoftError(
+          ERROR_CODES.INVALID_ARGS,
+          "Missing task_id for story board accept.",
+          "Use: story board accept <task_id>"
+        );
+      }
+      const res = acceptBoardTask(save, room, taskId, rng, lang);
+      const nextWorldData = withDynamicWorldData(worldData, save);
+      save.player.turn_count = (save.player.turn_count ?? 0) + 1;
+      persistSave(activeSlot, save, ["meta", "player", "world"]);
+      return buildSuccessEnvelope({
+        activeSlot,
+        lang,
+        hud: buildHud(save, nextWorldData),
+        context: buildContext(save, nextWorldData),
+        data: {
+          action: "board_accept",
+          accepted: res.task,
+          active_count: res.active_count,
+          ...Object.fromEntries(Object.entries(res).filter(([k]) => k !== "task" && k !== "active_count")),
+        },
+        gmHint: maybeGmHint(save.player, config, { lang }),
+      });
+    }
+
+    if (action === "complete") {
+      const taskId = String(args[2] || flags.id || "").trim();
+      if (!taskId) {
+        throw new SoftError(
+          ERROR_CODES.INVALID_ARGS,
+          "Missing task_id for story board complete.",
+          "Use: story board complete <task_id>"
+        );
+      }
+      const res = completeBoardTask(save, room, taskId, rng, worldData, lang);
+      const nextWorldData = withDynamicWorldData(worldData, save);
+      save.player.turn_count = (save.player.turn_count ?? 0) + 1;
+      persistSave(activeSlot, save, ["meta", "player", "world", "story_db"]);
+      return buildSuccessEnvelope({
+        activeSlot,
+        lang,
+        hud: buildHud(save, nextWorldData),
+        context: buildContext(save, nextWorldData),
+        data: {
+          action: "board_complete",
+          ...res,
+        },
+        gmHint: maybeGmHint(save.player, config, { lang }),
+      });
+    }
+
+    if (action === "abandon") {
+      const taskId = String(args[2] || flags.id || "").trim();
+      if (!taskId) {
+        throw new SoftError(
+          ERROR_CODES.INVALID_ARGS,
+          "Missing task_id for story board abandon.",
+          "Use: story board abandon <task_id>"
+        );
+      }
+      const res = abandonBoardTask(save, taskId);
+      const nextWorldData = withDynamicWorldData(worldData, save);
+      save.player.turn_count = (save.player.turn_count ?? 0) + 1;
+      persistSave(activeSlot, save, ["meta", "player", "world", "story_db"]);
+      return buildSuccessEnvelope({
+        activeSlot,
+        lang,
+        hud: buildHud(save, nextWorldData),
+        context: buildContext(save, nextWorldData),
+        data: {
+          action: "board_abandon",
+          ...res,
+        },
+        gmHint: maybeGmHint(save.player, config, { lang }),
+      });
+    }
+
+    throw new SoftError(
+      ERROR_CODES.INVALID_ARGS,
+      `Invalid story board action '${action}'.`,
+      "Use: story board <list|accept|complete|abandon> [task_id]"
+    );
+  }
+
   throw new SoftError(
     ERROR_CODES.INVALID_ARGS,
     `Invalid story subcommand '${sub}'.`,
-    "Use: story <query|advance|record|clue|item|quest|scene|ending>"
+    "Use: story <query|advance|record|clue|item|quest|scene|board|ending>"
   );
 }

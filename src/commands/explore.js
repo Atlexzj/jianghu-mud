@@ -17,6 +17,8 @@ import {
 import { findInvItem, hasInvItem } from "../inventory.js";
 import { writeMapSvg } from "../map.js";
 import { isNpcVisible, isRoomUnlocked, isRoomVisible } from "../secrets.js";
+import { getBoardSummaryForRoom, handleBoardRoomSearch, onEscortArriveCity } from "../boards.js";
+import { withDynamicWorldData } from "../data.js";
 import { buildContext, buildHud, maybeGmHint } from "../presenter.js";
 import {
   formatShushanIdentity,
@@ -121,6 +123,7 @@ function serializeRoomData(room, save, worldData, lang) {
     },
     npcs,
     items,
+    ...(room.facility_type ? { facility_type: room.facility_type, notice_board: getBoardSummaryForRoom(save, room, lang) } : {}),
   };
 }
 
@@ -182,11 +185,21 @@ function handleRoomSearch({ save, worldData, config, rng, activeSlot }) {
     };
   }
 
+  let boardSearch = null;
+  if (!discovered) {
+    boardSearch = handleBoardRoomSearch(save, room, lang);
+    if (boardSearch && boardSearch.found_cargo) {
+      discovered = boardSearch;
+    }
+  }
+
   player.turn_count = (player.turn_count ?? 0) + 1;
   persistSave(
     activeSlot,
     save,
-    worldEnding || storySync.changed ? ["meta", "player", "world", "story_db"] : ["meta", "player", "world"]
+    worldEnding || storySync.changed || boardSearch?.found_cargo
+      ? ["meta", "player", "world", "story_db"]
+      : ["meta", "player", "world"]
   );
   writeMapSvg(worldData, player.explored_rooms, player.room_id, lang);
 
@@ -207,9 +220,10 @@ function handleRoomSearch({ save, worldData, config, rng, activeSlot }) {
         ? { discovery: discovered }
         : {
             note:
-              lang === "en"
+              boardSearch?.narrative ||
+              (lang === "en"
                 ? "You spent a full shichen quietly inspecting every corner here, but noticed nothing unusual."
-                : "你静心细探了一个时辰，将四周景致端详了一遍，并未发现异常隐秘。",
+                : "你静心细探了一个时辰，将四周景致端详了一遍，并未发现异常隐秘。"),
           }),
       ...(storySync.progressed.length > 0 ? { world_events: storySync.progressed } : {}),
       ...(worldEnding ? { game_ended: true, world_ending: worldEnding } : {}),
@@ -381,18 +395,21 @@ function handleSwordFlight({ targetRoomId, save, worldData, config, activeSlot }
     player.explored_rooms.push(targetRoomId);
   }
 
-  player.turn_count = (player.turn_count ?? 0) + 1;
-  persistSave(activeSlot, save, ["meta", "player", "world"]);
-  writeMapSvg(worldData, player.explored_rooms, player.room_id, lang);
-
   const fromRoom = worldData.roomsById[oldRoomId];
   const toRoom = worldData.roomsById[targetRoomId];
+  const escortArrival = onEscortArriveCity(save, toRoom, worldData, null, lang);
+  events.push(...escortArrival.events);
+  const nextWorldData = withDynamicWorldData(worldData, save);
+
+  player.turn_count = (player.turn_count ?? 0) + 1;
+  persistSave(activeSlot, save, ["meta", "player", "world"]);
+  writeMapSvg(nextWorldData, player.explored_rooms, player.room_id, lang);
 
   return buildSuccessEnvelope({
     activeSlot,
     lang,
-    hud: buildHud(save, worldData),
-    context: buildContext(save, worldData),
+    hud: buildHud(save, nextWorldData),
+    context: buildContext(save, nextWorldData),
     events,
     data: {
       mode: "sword_flight",
@@ -578,6 +595,10 @@ function handleWorldTravel({ targetRoomId, modeArg, save, worldData, config, rng
     player.explored_rooms.push(targetRoomId);
   }
 
+  const escortArrival = onEscortArriveCity(save, toRoom, worldData, rng, lang);
+  events.push(...escortArrival.events);
+  const nextWorldData = withDynamicWorldData(worldData, save);
+
   const lifeRes = evaluateMortalLifespan(save, { rng, lang });
   let worldEnding = null;
   if (lifeRes.died) {
@@ -607,16 +628,18 @@ function handleWorldTravel({ targetRoomId, modeArg, save, worldData, config, rng
     save,
     worldEnding || storySync.changed ? ["meta", "player", "world", "story_db"] : ["meta", "player", "world"]
   );
-  writeMapSvg(worldData, player.explored_rooms, player.room_id, lang);
+  writeMapSvg(nextWorldData, player.explored_rooms, player.room_id, lang);
 
   return buildSuccessEnvelope({
     activeSlot,
     lang,
-    hud: buildHud(save, worldData),
-    context: buildContext(save, worldData),
+    hud: buildHud(save, nextWorldData),
+    context: buildContext(save, nextWorldData),
     events,
     data: {
       mode: `travel_${mode}`,
+      ...(escortArrival.completed.length > 0 ? { board_escort_completed: escortArrival.completed } : {}),
+      ...(escortArrival.ambushes.length > 0 ? { board_escort_ambush: escortArrival.ambushes } : {}),
       travel_by: mode,
       from_room: oldRoomId,
       from_room_name: fromRoom ? (fromRoom.name[lang] ?? fromRoom.name.zh) : oldRoomId,

@@ -1806,5 +1806,234 @@
       "key_ties": "与余沧海明争暗斗；在衡阳城挟持过落难的林平之"
     },
     "rumor_scope": "jianghu_rumor"
+  },
+  {
+    "id": "yamen_head_fuzhou",
+    "name": {
+      "zh": "陈捕头",
+      "en": "Chief Constable Chen"
+    },
+    "room_id": "fuzhou_yamen",
+    "allowed_modes": [
+      "spar"
+    ],
+    "effective_level": 18,
+    "hp_max": 210,
+    "neili_max": 90,
+    "weapon_atk": 11,
+    "default_jiali": 4,
+    "jiali_reserve_neili": 0,
+    "merchant_items": [],
+    "voice": {
+      "zh": "干练沉稳的福州府衙总捕头，熟稔东南官道与海捕旧案，对揭榜助官府缉盗的江湖义士颇为客气",
+      "en": "Crisp, seasoned chief constable of Fuzhou Yamen, well-versed in coastal warrants and appreciative of helpful Jianghu hands."
+    },
+    "rewards": null,
+    "respawn_shichen": null,
+    "persona": {
+      "obsession": "清肃福州治安、按期结案领功",
+      "bottom_line": "不徇私枉法，但深知江湖事须借江湖人之手",
+      "speech_style": "公门干练口吻，赏罚分明",
+      "key_ties": "与福威镖局林震南素有公私往来"
+    },
+    "rumor_scope": "jianghu_rumor"
+  },
+  {
+    "id": "yamen_head_hengyang",
+    "name": {
+      "zh": "赵捕头",
+      "en": "Chief Constable Zhao"
+    },
+    "room_id": "hengyang_yamen",
+    "allowed_modes": [
+      "spar"
+    ],
+    "effective_level": 19,
+    "hp_max": 220,
+    "neili_max": 95,
+    "weapon_atk": 12,
+    "default_jiali": 4,
+    "jiali_reserve_neili": 0,
+    "merchant_items": [],
+    "voice": {
+      "zh": "精明警觉的衡阳县衙总捕头，眼下城中江湖客云集，他既要稳住市井治安，又广发悬赏借力缉匪",
+      "en": "Alert chief constable of Hengyang Yamen, balancing restless Jianghu visitors while posting bounties to keep local order."
+    },
+    "rewards": null,
+    "respawn_shichen": null,
+    "persona": {
+      "obsession": "保衡阳城太平，不让江湖火并波及百姓",
+      "bottom_line": "严守王法底线，不轻易介入名门大派私怨",
+      "speech_style": "语速利落、务实谨慎",
+      "key_ties": "熟识衡阳城内商贾与湘江威远镖局"
+    },
+    "rumor_scope": "jianghu_rumor"
+  },
+  {
+    "id": "yamen_head_luoyang",
+    "name": {
+      "zh": "周总捕",
+      "en": "Chief Constable Zhou"
+    },
+    "room_id": "luoyang_yamen",
+    "allowed_modes": [
+      "spar"
+    ],
+    "effective_level": 22,
+    "hp_max": 250,
+    "neili_max": 110,
+    "weapon_atk": 14,
+    "default_jiali": 5,
+    "jiali_reserve_neili": 0,
+    "merchant_items": [],
+    "voice": {
+      "zh": "威严持重的洛阳府衙总捕头，出身六扇门外派，一手铁尺擒拿术颇负盛名，对揭榜行侠者赏格丰厚",
+      "en": "Stern veteran constable of Luoyang Yamen trained in Six-Doors arrest arts, generous to bounty hunters who deliver results."
+    },
+    "rewards": null,
+    "respawn_shichen": null,
+    "persona": {
+      "obsession": "肃清中原绿林大盗、维系古都法度",
+      "bottom_line": "铁面无私，赏银分文不扣",
+      "speech_style": "沉厚威严，字字干脆",
+      "key_ties": "与洛阳金刀王家及镇远镖局皆有交道"
+    },
+    "rumor_scope": "jianghu_rumor"
+  },
+  {
+    "id": "yamen_head_hangzhou",
+    "name": {
+      "zh": "沈捕头",
+      "en": "Chief Constable Shen"
+    },
+    "room_id": "hangzhou_yamen",
+    "allowed_modes": [
+      "spar"
+    ],
+    "effective_level": 21,
+    "hp_max": 240,
+    "neili_max": 105,
+    "weapon_atk": 13,
+    "default_jiali": 5,
+    "jiali_reserve_neili": 0,
+    "merchant_items": [],
+    "voice": {
+      "zh": "心思缜密的杭州府衙总捕头，擅断江南水陆奇案，常在衙门口悬赏征集江湖线报与缉捕人手",
+      "en": "Perceptive chief constable of Hangzhou Yamen, skilled at Jiangnan river-bandit cases and keen to hire reliable wanderers."
+    },
+    "rewards": null,
+    "respawn_shichen": null,
+    "persona": {
+      "obsession": "查破江南漕运劫案与隐秘失窃案",
+      "bottom_line": "重证据、讲信诺，不冤枉无辜",
+      "speech_style": "温文而敏锐，条理清晰",
+      "key_ties": "常与钱塘龙门镖局互通水路匪情"
+    },
+    "rumor_scope": "jianghu_rumor"
+  },
+  {
+    "id": "escort_head_hengyang",
+    "name": {
+      "zh": "雷震山",
+      "en": "Chief Escort Lei Zhenshan"
+    },
+    "room_id": "hengyang_escort",
+    "allowed_modes": [
+      "spar"
+    ],
+    "effective_level": 21,
+    "hp_max": 260,
+    "neili_max": 115,
+    "weapon_atk": 14,
+    "default_jiali": 5,
+    "jiali_reserve_neili": 0,
+    "merchant_items": [
+      "ration",
+      "jinchuang_yao",
+      "iron_saber"
+    ],
+    "voice": {
+      "zh": "豪爽魁梧的湘江威远镖局总镖头，使一口沉重八卦刀，走惯湘粤官道，最重江湖信义与护镖规矩",
+      "en": "Hearty, broad-shouldered Chief Escort of Xiangjiang Weiyuan Agency, a Bagua saber veteran who prizes road honor above all."
+    },
+    "rewards": null,
+    "respawn_shichen": null,
+    "persona": {
+      "obsession": "人在镖在，绝不丢威远镖局一块金字招牌",
+      "bottom_line": "镖银可赔，信义不可亏；绝不接脏镖黑货",
+      "speech_style": "声若洪钟，江湖黑话与客套兼备",
+      "key_ties": "与福州林震南是南北同行，彼此照应"
+    },
+    "rumor_scope": "jianghu_rumor"
+  },
+  {
+    "id": "escort_head_luoyang",
+    "name": {
+      "zh": "韩镇海",
+      "en": "Chief Escort Han Zhenhai"
+    },
+    "room_id": "luoyang_escort",
+    "allowed_modes": [
+      "spar"
+    ],
+    "effective_level": 24,
+    "hp_max": 290,
+    "neili_max": 130,
+    "weapon_atk": 16,
+    "default_jiali": 6,
+    "jiali_reserve_neili": 0,
+    "merchant_items": [
+      "ration",
+      "heiyu_duanxu",
+      "liuye_saber"
+    ],
+    "voice": {
+      "zh": "老成持重的中原镇远镖局总镖头，走镖三十载未失一趟大镖，常雇江湖好手护送官银重货或追寻失镖",
+      "en": "Seasoned Chief Escort of Zhongyuan Zhenyuan Agency with thirty flawless years on Central Plains routes."
+    },
+    "rewards": null,
+    "respawn_shichen": null,
+    "persona": {
+      "obsession": "打通中原至江南全线安稳镖路",
+      "bottom_line": "严守保镖三不接规矩，对有功镖师绝不吝惜重赏",
+      "speech_style": "沉稳老练，句句透着老镖头的分寸感",
+      "key_ties": "熟络洛阳王元霸及各地绿林拜山规矩"
+    },
+    "rumor_scope": "jianghu_rumor"
+  },
+  {
+    "id": "escort_head_hangzhou",
+    "name": {
+      "zh": "戚万里",
+      "en": "Chief Escort Qi Wanli"
+    },
+    "room_id": "hangzhou_escort",
+    "allowed_modes": [
+      "spar"
+    ],
+    "effective_level": 23,
+    "hp_max": 275,
+    "neili_max": 125,
+    "weapon_atk": 15,
+    "default_jiali": 6,
+    "jiali_reserve_neili": 0,
+    "merchant_items": [
+      "ration",
+      "shaoxing_wine",
+      "steel_sword"
+    ],
+    "voice": {
+      "zh": "精干豁达的钱塘龙门镖局总镖头，擅水陆两栖护镖与暗镖急递，对寻回被劫红货的侠客向来重金相酬",
+      "en": "Sharp, resourceful Chief Escort of Qiantang Longmen Agency, master of Jiangnan river-and-road escorts and urgent dispatches."
+    },
+    "rewards": null,
+    "respawn_shichen": null,
+    "persona": {
+      "obsession": "保江南绸缎名茶与水路镖船万无一失",
+      "bottom_line": "讲求契约精神，失镖必追到底",
+      "speech_style": "爽利周全，带着江南老江湖的精明",
+      "key_ties": "与杭州府衙及江南商帮关系密切"
+    },
+    "rumor_scope": "jianghu_rumor"
   }
 ]

@@ -423,7 +423,8 @@
     "exits": {
       "west": "fuzhou_street",
       "east": "xiangyang_lane",
-      "south": "fuzhou_dojo"
+      "south": "fuzhou_dojo",
+      "north": "fuzhou_yamen"
     },
     "can_rest": true,
     "rest_cost": 4,
@@ -437,12 +438,14 @@
       "zh": [
         "金字镖旗",
         "演武石坪",
-        "整装镖车"
+        "整装镖车",
+        "镖务榜牌"
       ],
       "en": [
         "gilded escort banner",
         "courtyard stones",
-        "loaded escort wagons"
+        "loaded escort wagons",
+        "escort commission board"
       ]
     },
     "crisis_node": "fuwei_crisis",
@@ -461,7 +464,8 @@
         "courtyard stones",
         "Qingcheng scouts"
       ]
-    }
+    },
+    "facility_type": "escort"
   },
   {
     "id": "xiangyang_lane",
@@ -991,7 +995,8 @@
       "y": 0
     },
     "exits": {
-      "south": "luoyang_street"
+      "south": "luoyang_street",
+      "west": "luoyang_yamen"
     },
     "can_rest": true,
     "rest_cost": 4,
@@ -1172,7 +1177,8 @@
       "y": 1
     },
     "exits": {
-      "west": "luoyang"
+      "west": "luoyang",
+      "south": "luoyang_escort"
     },
     "can_rest": false,
     "rest_cost": null,
@@ -1390,7 +1396,8 @@
       "y": 1
     },
     "exits": {
-      "west": "hengyang"
+      "west": "hengyang",
+      "south": "hengyang_escort"
     },
     "can_rest": true,
     "rest_cost": 0,
@@ -1527,7 +1534,8 @@
       "y": 2
     },
     "exits": {
-      "north": "hengyang_street"
+      "north": "hengyang_street",
+      "south": "hengyang_yamen"
     },
     "can_rest": false,
     "rest_cost": null,
@@ -2915,7 +2923,8 @@
       "y": 2
     },
     "exits": {
-      "west": "hangzhou_street"
+      "west": "hangzhou_street",
+      "south": "hangzhou_yamen"
     },
     "can_rest": true,
     "rest_cost": 4,
@@ -2960,7 +2969,8 @@
       "y": 3
     },
     "exits": {
-      "north": "hangzhou_street"
+      "north": "hangzhou_street",
+      "west": "hangzhou_escort"
     },
     "can_rest": false,
     "rest_cost": null,
@@ -4989,6 +4999,314 @@
         "centuries-old scrolls",
         "demi-immortal aura"
       ]
+    }
+  },
+  {
+    "id": "fuzhou_yamen",
+    "region": "fuzhou",
+    "region_name": {
+      "zh": "福州",
+      "en": "Fuzhou"
+    },
+    "name": {
+      "zh": "福州·福州府衙",
+      "en": "Fuzhou · Fuzhou Yamen"
+    },
+    "coord": {
+      "x": 2,
+      "y": 0
+    },
+    "exits": {
+      "south": "fuzhou"
+    },
+    "can_rest": false,
+    "rest_cost": 0,
+    "can_train": false,
+    "can_refill": false,
+    "facility_type": "yamen",
+    "desc": {
+      "zh": "福州府衙威严矗立，朱漆大门外石狮蹲踞，大堂内高悬“明镜高悬”匾额，衙役捕快往来值守。大门一侧立着红漆悬赏告示牌，张贴着海捕文书与城中悬赏榜文，每七日更换一次。",
+      "en": "Fuzhou Prefectural Yamen stands behind stone lions, its main hall beneath a 'Clear Mirror' plaque. Beside the gate stands a vermilion Bounty Noticeboard posting official warrants refreshed every 7 days."
+    },
+    "env_hints": {
+      "zh": [
+        "明镜高悬匾",
+        "门口悬赏告示",
+        "公堂惊堂木"
+      ],
+      "en": [
+        "Clear Mirror plaque",
+        "entrance bounty noticeboard",
+        "magistrate's gavel"
+      ]
+    },
+    "world_coord": {
+      "x": 5,
+      "y": 4
+    }
+  },
+  {
+    "id": "hengyang_yamen",
+    "region": "hengyang",
+    "region_name": {
+      "zh": "衡阳",
+      "en": "Hengyang"
+    },
+    "name": {
+      "zh": "衡阳·衡阳县衙",
+      "en": "Hengyang · Hengyang Yamen"
+    },
+    "coord": {
+      "x": 0,
+      "y": 3
+    },
+    "exits": {
+      "north": "hengyang_pharmacy"
+    },
+    "can_rest": false,
+    "rest_cost": 0,
+    "can_train": false,
+    "can_refill": false,
+    "facility_type": "yamen",
+    "desc": {
+      "zh": "衡阳县衙青砖黑瓦，大堂威严肃穆，堂前仪门鼓亭齐全。衙门门口立着一面风吹日晒的悬赏告示牌，贴满湘南缉盗与江湖通缉榜文，每七日由刑房重贴新榜。",
+      "en": "Hengyang County Yamen rises in grey brick and dark tile with a solemn courtroom inside. Outside the entrance stands a weathered Bounty Noticeboard refreshed every 7 days with local warrants."
+    },
+    "env_hints": {
+      "zh": [
+        "鸣冤大鼓",
+        "门口悬赏告示",
+        "衙役班房"
+      ],
+      "en": [
+        "petition drum",
+        "entrance bounty noticeboard",
+        "constable quarters"
+      ]
+    },
+    "world_coord": {
+      "x": 3,
+      "y": 3
+    }
+  },
+  {
+    "id": "hengyang_escort",
+    "region": "hengyang",
+    "region_name": {
+      "zh": "衡阳",
+      "en": "Hengyang"
+    },
+    "name": {
+      "zh": "衡阳·湘江威远镖局",
+      "en": "Hengyang · Xiangjiang Weiyuan Escort Agency"
+    },
+    "coord": {
+      "x": 2,
+      "y": 2
+    },
+    "exits": {
+      "north": "hengyang_dojo"
+    },
+    "can_rest": true,
+    "rest_cost": 4,
+    "can_train": false,
+    "can_refill": true,
+    "facility_type": "escort",
+    "desc": {
+      "zh": "湘江威远镖局坐落衡阳城南，黑底金字“威远”大旗迎风招展。院中停着数辆铁箍镖车，堂前木牌挂着护镖与寻镖委托，总镖头正核对南北水陆镖单。",
+      "en": "Xiangjiang Weiyuan Escort Agency flies black-and-gold banners over iron-bound wagons. Escort and cargo-recovery commissions hang on the courtyard board under the Chief Escort Master's eye."
+    },
+    "env_hints": {
+      "zh": [
+        "威远金字镖旗",
+        "铁箍镖车",
+        "镖务榜牌"
+      ],
+      "en": [
+        "Weiyuan escort banner",
+        "iron-bound wagons",
+        "escort commission board"
+      ]
+    },
+    "world_coord": {
+      "x": 3,
+      "y": 3
+    }
+  },
+  {
+    "id": "luoyang_yamen",
+    "region": "luoyang",
+    "region_name": {
+      "zh": "洛阳",
+      "en": "Luoyang"
+    },
+    "name": {
+      "zh": "洛阳·洛阳府衙",
+      "en": "Luoyang · Luoyang Yamen"
+    },
+    "coord": {
+      "x": 0,
+      "y": 0
+    },
+    "exits": {
+      "east": "luoyang_inn"
+    },
+    "can_rest": false,
+    "rest_cost": 0,
+    "can_train": false,
+    "can_refill": false,
+    "facility_type": "yamen",
+    "desc": {
+      "zh": "洛阳府衙气象宏阔，正堂高耸，公案整肃，往来公差络绎不绝。府衙大门右侧的悬赏告示牌前常围着江湖豪客，榜上悬红缉拿中原江洋大盗与失案线索，每七日刷新。",
+      "en": "Luoyang Prefectural Yamen boasts a grand courtroom and brisk official traffic. Beside the main gate, martial wanderers gather before the Bounty Noticeboard whose Central Plains warrants refresh every 7 days."
+    },
+    "env_hints": {
+      "zh": [
+        "威严正堂",
+        "门口悬赏告示",
+        "石狮仪门"
+      ],
+      "en": [
+        "grand courtroom",
+        "entrance bounty noticeboard",
+        "stone-lion gate"
+      ]
+    },
+    "world_coord": {
+      "x": 2,
+      "y": 1
+    }
+  },
+  {
+    "id": "luoyang_escort",
+    "region": "luoyang",
+    "region_name": {
+      "zh": "洛阳",
+      "en": "Luoyang"
+    },
+    "name": {
+      "zh": "洛阳·中原镇远镖局",
+      "en": "Luoyang · Zhongyuan Zhenyuan Escort Agency"
+    },
+    "coord": {
+      "x": 3,
+      "y": 2
+    },
+    "exits": {
+      "north": "luoyang_wharf"
+    },
+    "can_rest": true,
+    "rest_cost": 4,
+    "can_train": false,
+    "can_refill": true,
+    "facility_type": "escort",
+    "desc": {
+      "zh": "中原镇远镖局背靠洛水码头，院落宽敞，兵器架上刀枪林立。正厅匾额写着“信义千金”，门口镖务榜上贴满押运官银、绸缎及追寻失镖的悬赏委托。",
+      "en": "Zhongyuan Zhenyuan Escort Agency sits near Luoyang Wharf with weapon racks lining its courtyard. Beneath a 'Trust Worth a Thousand Gold' plaque, escort and lost-cargo commissions await capable hands."
+    },
+    "env_hints": {
+      "zh": [
+        "信义千金匾",
+        "兵器架",
+        "镖务榜牌"
+      ],
+      "en": [
+        "Trust plaque",
+        "weapon racks",
+        "escort commission board"
+      ]
+    },
+    "world_coord": {
+      "x": 2,
+      "y": 1
+    }
+  },
+  {
+    "id": "hangzhou_yamen",
+    "region": "meizhuang",
+    "region_name": {
+      "zh": "杭州",
+      "en": "Hangzhou"
+    },
+    "name": {
+      "zh": "杭州·杭州府衙",
+      "en": "Hangzhou · Hangzhou Yamen"
+    },
+    "coord": {
+      "x": 3,
+      "y": 3
+    },
+    "exits": {
+      "north": "hangzhou_inn"
+    },
+    "can_rest": false,
+    "rest_cost": 0,
+    "can_train": false,
+    "can_refill": false,
+    "facility_type": "yamen",
+    "desc": {
+      "zh": "杭州府衙粉墙黛瓦，官堂清肃，堂外照壁镌刻戒石铭。大门左侧的悬赏告示牌上贴着江南缉捕水寇、追查盗案的官府榜文，每七日更换新单。",
+      "en": "Hangzhou Prefectural Yamen pairs whitewashed walls with a stern magistrate's hall. To the left of the gate, the Bounty Noticeboard posts Jiangnan warrants and water-bandit bounties refreshed every 7 days."
+    },
+    "env_hints": {
+      "zh": [
+        "戒石铭照壁",
+        "门口悬赏告示",
+        "府衙公堂"
+      ],
+      "en": [
+        "admonition screen wall",
+        "entrance bounty noticeboard",
+        "magistrate hall"
+      ]
+    },
+    "world_coord": {
+      "x": 5,
+      "y": 3
+    }
+  },
+  {
+    "id": "hangzhou_escort",
+    "region": "meizhuang",
+    "region_name": {
+      "zh": "杭州",
+      "en": "Hangzhou"
+    },
+    "name": {
+      "zh": "杭州·钱塘龙门镖局",
+      "en": "Hangzhou · Qiantang Longmen Escort Agency"
+    },
+    "coord": {
+      "x": 1,
+      "y": 3
+    },
+    "exits": {
+      "east": "hangzhou_pharmacy"
+    },
+    "can_rest": true,
+    "rest_cost": 4,
+    "can_train": false,
+    "can_refill": true,
+    "facility_type": "escort",
+    "desc": {
+      "zh": "钱塘龙门镖局临近江南繁华商街，院中骡马嘶鸣、红漆镖箱叠放整齐。堂前挂着护镖与寻镖的悬红榜文，总镖头常在此延请江湖好手押运江南名货。",
+      "en": "Qiantang Longmen Escort Agency buzzes with mules and stacked crimson cargo chests near Hangzhou's market. Escort and lost-cargo contracts are posted by the hall for skilled Jianghu hands."
+    },
+    "env_hints": {
+      "zh": [
+        "龙门镖旗",
+        "红漆镖箱",
+        "镖务榜牌"
+      ],
+      "en": [
+        "Longmen escort banner",
+        "red cargo chests",
+        "escort commission board"
+      ]
+    },
+    "world_coord": {
+      "x": 5,
+      "y": 3
     }
   }
 ]

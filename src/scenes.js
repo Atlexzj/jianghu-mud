@@ -8,7 +8,7 @@ const OPPOSITE_DIR = Object.freeze({
   west: "east",
 });
 
-const MAX_ACTIVE_SCENES = 8;
+const MAX_ACTIVE_SCENES = 2;
 const MAX_ROOMS_PER_SCENE = 12;
 
 export function ensureTempScenes(save) {
@@ -113,7 +113,7 @@ function buildDefaultPresetRooms(sceneId, sceneName, mainDesc, anchorRoom) {
 
 export function createTempScene(save, worldData, { rawId, name, desc, anchorRoomId, roomsSpec, lang = "zh" }) {
   const scenes = ensureTempScenes(save);
-  const activeCount = Object.values(scenes).filter((s) => s && s.active).length;
+  const activeCount = Object.values(scenes).filter((s) => s && s.active && !s.is_board_scene).length;
   if (activeCount >= MAX_ACTIVE_SCENES) {
     throw new SoftError(
       ERROR_CODES.INVALID_ARGS,

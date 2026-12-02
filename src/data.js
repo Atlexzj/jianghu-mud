@@ -43,19 +43,36 @@ export function loadWorldData() {
 }
 
 /**
- * Overlay active DM-created temporary sandbox rooms from the current save onto base worldData.
+ * Overlay active temporary sandbox rooms and dynamic task NPCs (e.g. bandit lair / escort ambush)
+ * from the current save onto base worldData.
  */
 export function withDynamicWorldData(baseWorldData, save) {
   const tempRooms = getActiveTempRooms(save);
-  if (!tempRooms.length) return baseWorldData;
-  const rooms = [...baseWorldData.rooms, ...tempRooms];
-  const roomsById = Object.assign(Object.create(null), baseWorldData.roomsById);
+  const dynNpcMap = save?.world?.dynamic_npcs;
+  const dynNpcs = dynNpcMap && typeof dynNpcMap === "object" ? Object.values(dynNpcMap).filter(Boolean) : [];
+  if (!tempRooms.length && !dynNpcs.length) return baseWorldData;
+
+  const rooms = tempRooms.length ? [...baseWorldData.rooms, ...tempRooms] : baseWorldData.rooms;
+  const roomsById = tempRooms.length
+    ? Object.assign(Object.create(null), baseWorldData.roomsById)
+    : baseWorldData.roomsById;
   for (const r of tempRooms) {
     roomsById[r.id] = r;
   }
+
+  const npcs = dynNpcs.length ? [...baseWorldData.npcs, ...dynNpcs] : baseWorldData.npcs;
+  const npcsById = dynNpcs.length
+    ? Object.assign(Object.create(null), baseWorldData.npcsById)
+    : baseWorldData.npcsById;
+  for (const n of dynNpcs) {
+    npcsById[n.id] = n;
+  }
+
   return {
     ...baseWorldData,
     rooms,
     roomsById,
+    npcs,
+    npcsById,
   };
 }
