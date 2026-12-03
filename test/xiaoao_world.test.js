@@ -209,12 +209,14 @@ test("Xiaoao Jianghu IF ripple audit: bixie_manual pickup, Plum Manor dungeon ga
     assert.ok(yyTalk.data.if_impacts.some((x) => x.includes("liu_qu_saved")));
     assert.equal(yyTalk.data.affinity, 15);
 
-    // 4. Plum Manor dungeon gate: Ren Woxing (in meizhuang_dungeon) blocked before defeating Huangzhonggong
-    runCli(["go", "fly", "meizhuang_dungeon"], tmpDir);
-    const rwxBlocked = runCli(["talk", "ren_woxing"], tmpDir);
-    assert.equal(rwxBlocked.ok, false);
-    assert.equal(rwxBlocked.error.code, "ACTION_FORBIDDEN_IN_ROOM");
-    runCli(["go", "south"], tmpDir); // back to meizhuang hall
+    // 4. Plum Manor dungeon gate: meizhuang_dungeon hidden & blocked before defeating Huangzhonggong
+    const flyBlocked = runCli(["go", "fly", "meizhuang_dungeon"], tmpDir);
+    assert.equal(flyBlocked.ok, false);
+    assert.equal(flyBlocked.error.code, "ACTION_FORBIDDEN_IN_ROOM");
+    runCli(["go", "fly", "meizhuang"], tmpDir);
+    const northBlocked = runCli(["go", "north"], tmpDir);
+    assert.equal(northBlocked.ok, false);
+    assert.equal(northBlocked.error.code, "NO_EXIT");
     runCli(["fight", "huangzhonggong", "--mode", "kill", "--stance", "aggro", "--action", "yujian"], tmpDir);
     runCli(["fight", "huangzhonggong", "--mode", "kill", "--stance", "aggro", "--action", "yujian"], tmpDir);
     runCli(["go", "north"], tmpDir); // enter meizhuang_dungeon
@@ -381,6 +383,7 @@ test("Tiered weapons, named Xiaoao swords, non-sword weapons, consumables, and e
     player.stats.hp = 50;
     player.stats.neili = 20;
     world.npcs.bandit_boss.alive = false;
+    world.flags.boss_defeated = true;
     fs.writeFileSync(playerPath, JSON.stringify(player, null, 2));
     fs.writeFileSync(worldPath, JSON.stringify(world, null, 2));
 
@@ -2578,6 +2581,59 @@ test("Non-lethal stealth completion (--tactic stealth): recover Lost Cargo witho
     assert.ok(done.data.rewards.silver > 0);
     const wAfter = JSON.parse(fs.readFileSync(worldPath, "utf8"));
     assert.equal(wAfter.temp_scenes?.[sceneId], undefined, "Bandit Lair scene should be removed after completion");
+  } finally {
+    fs.rmSync(tmpDir, { recursive: true, force: true });
+  }
+});
+
+test("35. Legacy save NPC sub-room migration and Plum Manor dungeon gate/description", () => {
+  const tmpDir = fs.mkdtempSync(path.join(os.tmpdir(), "llmd-xiaoao-mig-"));
+  try {
+    runCli(["save", "new", "slot_mig", "--name", "楚长生", "--sect", "蜀山峨嵋", "--lang", "zh"], tmpDir);
+    const worldPath = path.join(tmpDir, ".llmd", "saves", "slot_mig", "world.json");
+    const world = JSON.parse(fs.readFileSync(worldPath, "utf8"));
+    // Unlock Qingshui and simulate pre-expansion legacy NPC room_ids
+    world.npcs.bandit_boss.alive = false;
+    world.flags.boss_defeated = true;
+    world.npcs.ren_woxing.room_id = "meizhuang";
+    world.npcs.qu_yang.room_id = "liu_manor";
+    world.npcs.fei_bin.room_id = "songshan";
+    world.npcs.zuo_lengchan.room_id = "songshan";
+    world.npcs.dongfang_bubai.room_id = "heimuya";
+    world.npcs.fangsheng.room_id = "shaolin";
+    fs.writeFileSync(worldPath, JSON.stringify(world, null, 2));
+
+    // Any CLI command auto-migrates legacy NPC positions to their sub-rooms and persists world.json
+    const lookRes = runCli(["look"], tmpDir);
+    assert.equal(lookRes.ok, true);
+    const migrated = JSON.parse(fs.readFileSync(worldPath, "utf8"));
+    assert.equal(migrated.npcs.ren_woxing.room_id, "meizhuang_dungeon");
+    assert.equal(migrated.npcs.qu_yang.room_id, "hengyang_valley");
+    assert.equal(migrated.npcs.fei_bin.room_id, "songshan_hall");
+    assert.equal(migrated.npcs.zuo_lengchan.room_id, "songshan_junji");
+    assert.equal(migrated.npcs.dongfang_bubai.room_id, "heimuya_garden");
+    assert.equal(migrated.npcs.fangsheng.room_id, "shaolin_damo");
+
+    // Before meizhuang_cleared: meizhuang_dungeon is hidden from meizhuang exits and cannot be entered
+    assert.equal(runCli(["go", "fly", "meizhuang"], tmpDir).ok, true);
+    const mzLook = runCli(["look"], tmpDir);
+    assert.equal(mzLook.data.exits.some((e) => e.room_id === "meizhuang_dungeon"), false);
+    assert.equal(runCli(["go", "north"], tmpDir).ok, false);
+    assert.equal(runCli(["go", "fly", "meizhuang_dungeon"], tmpDir).ok, false);
+
+    // After meizhuang_cleared: dungeon unlocks, shows present-tense desc and ren_woxing
+    assert.equal(runCli(["event-effect", "--branch", "meizhuang_cleared"], tmpDir).ok, true);
+    assert.equal(runCli(["go", "north"], tmpDir).ok, true);
+    const dLookBefore = runCli(["look"], tmpDir);
+    assert.equal(dLookBefore.ok, true);
+    assert.ok(dLookBefore.data.npcs.some((n) => n.id === "ren_woxing"));
+    assert.match(dLookBefore.data.desc, /正被东方不败囚禁于此/);
+
+    // Talking to ren_woxing sets ren_woxing_freed and switches room description to unlocked_desc
+    const talkRwx = runCli(["talk", "ren_woxing"], tmpDir);
+    assert.equal(talkRwx.ok, true);
+    const dLookAfter = runCli(["look"], tmpDir);
+    assert.match(dLookAfter.data.desc, /任我行已脱困重出江湖/);
   } finally {
     fs.rmSync(tmpDir, { recursive: true, force: true });
   }

@@ -23,7 +23,7 @@ import { buildErrorEnvelope, buildSuccessEnvelope, writeEnvelope } from "./envel
 import { ERROR_CODES, SoftError } from "./errors.js";
 import { buildContext, buildHud } from "./presenter.js";
 import { createRng } from "./rng.js";
-import { loadSave, readActiveSlot, saveExists } from "./storage.js";
+import { loadSave, persistSave, readActiveSlot, saveExists } from "./storage.js";
 
 function buildHelpData(command) {
   const totalCmds = Object.keys(COMMANDS).length;
@@ -110,6 +110,16 @@ export async function runCli(argv = process.argv.slice(2)) {
       if (!activeMeta.save.world.npcs || typeof activeMeta.save.world.npcs !== "object") {
         activeMeta.save.world.npcs = {};
       }
+      const LEGACY_NPC_ROOM_MIGRATIONS = {
+        ren_woxing: { from: "meizhuang", to: "meizhuang_dungeon", skipIfFlag: "ren_woxing_freed" },
+        qu_yang: { from: "liu_manor", to: "hengyang_valley", requireDormantNode: "golden_basin" },
+        fei_bin: { from: "songshan", to: "songshan_hall" },
+        zuo_lengchan: { from: "songshan", to: "songshan_junji" },
+        dongfang_bubai: { from: "heimuya", to: "heimuya_garden" },
+        fangsheng: { from: "shaolin", to: "shaolin_damo" },
+      };
+      const activeEncNpcId = activeMeta.save.world.active_encounter?.npc_id ?? null;
+      let worldMigrated = false;
       for (const npc of worldData.npcs) {
         if (!activeMeta.save.world.npcs[npc.id]) {
           activeMeta.save.world.npcs[npc.id] = {
@@ -124,7 +134,30 @@ export async function runCli(argv = process.argv.slice(2)) {
             tactical_debuff: null,
             last_spar_day: null,
           };
+          worldMigrated = true;
+          continue;
         }
+        const mig = LEGACY_NPC_ROOM_MIGRATIONS[npc.id];
+        const st = activeMeta.save.world.npcs[npc.id];
+        if (
+          mig &&
+          st.room_id === mig.from &&
+          !st.is_companion &&
+          activeEncNpcId !== npc.id &&
+          worldData.roomsById[mig.to] &&
+          !(mig.skipIfFlag && activeMeta.save.world.flags?.[mig.skipIfFlag]) &&
+          !(
+            mig.requireDormantNode &&
+            activeMeta.save.story_db?.nodes?.[mig.requireDormantNode]?.status &&
+            activeMeta.save.story_db.nodes[mig.requireDormantNode].status !== "dormant"
+          )
+        ) {
+          st.room_id = mig.to;
+          worldMigrated = true;
+        }
+      }
+      if (worldMigrated && activeMeta.activeSlot) {
+        persistSave(activeMeta.activeSlot, activeMeta.save, ["world"]);
       }
     }
     const parsed = parseArgs(argv);

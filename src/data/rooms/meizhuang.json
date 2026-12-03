@@ -76,8 +76,8 @@
     "can_train": true,
     "can_refill": false,
     "desc": {
-      "zh": "穿过梅庄密道与数道精铁闸门方能抵达的湖底地牢，四周寒湿幽暗，铁链沉重，当年任我行便被东方不败囚禁于此整整十二载。",
-      "en": "A damp, pitch-dark subterranean cell beneath West Lake reached past heavy iron gates. Here Ren Woxing was imprisoned in chains by Dongfang Bubai for twelve years."
+      "zh": "穿过梅庄密道与数道精铁闸门方能抵达的湖底地牢，四周寒湿幽暗，粗重铁链锁着石壁深处的一名铁骨铮铮的囚徒——日月神教前教主任我行正被东方不败囚禁于此，迄今已近十二载。",
+      "en": "A damp, pitch-dark subterranean cell beneath West Lake reached past heavy iron gates. Thick iron chains bind former Sun Moon Cult leader Ren Woxing, currently imprisoned here by Dongfang Bubai for nearly twelve years."
     },
     "env_hints": {
       "zh": [
@@ -90,6 +90,13 @@
         "thick chains",
         "carved Star-Absorbing notes"
       ]
+    },
+    "requires_flag": "meizhuang_cleared",
+    "hidden_until_unlocked": true,
+    "unlocked_flag": "ren_woxing_freed",
+    "unlocked_desc": {
+      "zh": "穿过梅庄密道与数道精铁闸门抵达的湖底地牢，如今精铁牢门大开，断链垂落石壁，任我行已脱困重出江湖，唯余石壁上隐约可见的吸星刻字与满室湿寒。",
+      "en": "The damp subterranean cell beneath West Lake now stands empty with its heavy iron door thrown open and broken chains hanging loose; Ren Woxing has escaped, leaving only his carved Star-Absorbing notes on the stone wall."
     }
   },
   {

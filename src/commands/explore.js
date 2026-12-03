@@ -346,6 +346,7 @@ function handleSwordFlight({ targetRoomId, save, worldData, config, activeSlot }
       palace_unlocked: "Defeat Dongfang Bubai at Black Wood Cliff (heimuya_garden) to obtain the Imperial Inner Sanctum Token.",
       siguo_cave_found: "You have not discovered any hidden cave here yet.",
       xiangyang_lane_unlocked: "You have not learned of any secret address in Fuzhou yet.",
+      meizhuang_cleared: "The submerged dungeon beneath Plum Manor is sealed; defeat Huangzhonggong at Plum Manor (meizhuang) or unlock the passage first.",
     };
     throw new SoftError(
       ERROR_CODES.ACTION_FORBIDDEN_IN_ROOM,
