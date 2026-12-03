@@ -31,8 +31,29 @@ function findAvailableQuestsAtNpc(save, npcId, worldData, lang = "zh") {
     if (q.type === "story_branch") {
       const node = db.nodes?.[q.id];
       if (node?.status === "resolved") continue;
-      if (q.id === "fuwei_crisis" && elapsedDays < 60 && !save.world.flags?.fuwei_saved) continue;
-      if (q.id === "golden_basin" && elapsedDays < 90 && !save.world.flags?.liu_qu_saved) continue;
+      const fl = save.world.flags || {};
+      if (q.id === "fuwei_crisis" && elapsedDays < 60 && !fl.fuwei_saved) continue;
+      if (q.id === "golden_basin" && elapsedDays < 90 && !fl.liu_qu_saved) continue;
+      if (
+        q.id === "siguo_sword" &&
+        !fl.linghu_siguo_punished &&
+        !fl.siguo_cave_found &&
+        save.world.npcs?.linghu_chong?.room_id !== "siguo_cliff" &&
+        elapsedDays < 105
+      ) continue;
+      if (
+        q.id === "heimuya_battle" &&
+        !fl.meizhuang_cleared &&
+        !fl.ren_woxing_freed &&
+        !fl.shaolin_three_duels &&
+        !fl.heimuya_assault
+      ) continue;
+      if (
+        q.id === "palace_finale" &&
+        !fl.palace_unlocked &&
+        !fl.palace_clue_known &&
+        !fl.huang_shang_emerged
+      ) continue;
     }
     available.push({
       id: q.id,
@@ -186,6 +207,47 @@ function handleQuestTalk({ save, npcId, questFilter, worldData, rng, lang }) {
       );
     }
   }
+  const flGate = save.world.flags || {};
+  const elapsedDaysGate = Math.floor((save.world?.time?.total_ke ?? 0) / 96);
+  if (targetTpl.id === "palace_finale" && !flGate.palace_unlocked && !flGate.palace_clue_known && !flGate.huang_shang_emerged) {
+    throw new SoftError(
+      ERROR_CODES.QUEST_NOT_ACTIVE,
+      lang === "en"
+        ? "You have not uncovered any clue about the Imperial Inner Sanctum yet."
+        : "你尚未查明深宫大内背后的隐秘线索，眼下无法接取此终局委托。",
+      lang === "en" ? "Continue investigating Black Wood Cliff or Shaolin secrets first." : "请先推进黑木崖或少林相关线索。"
+    );
+  }
+  if (
+    targetTpl.id === "heimuya_battle" &&
+    !flGate.meizhuang_cleared &&
+    !flGate.ren_woxing_freed &&
+    !flGate.shaolin_three_duels &&
+    !flGate.heimuya_assault
+  ) {
+    throw new SoftError(
+      ERROR_CODES.QUEST_NOT_ACTIVE,
+      lang === "en"
+        ? "It is too early to launch the Black Wood Cliff assault before Plum Manor or Shaolin events unfold."
+        : "梅庄与少林风云尚未明朗，眼下尚非总攻黑木崖之机。",
+      lang === "en" ? "Investigate Plum Manor or talk to gather background first." : "可先普通交谈打听背景，或推进梅庄线。"
+    );
+  }
+  if (
+    targetTpl.id === "siguo_sword" &&
+    !flGate.linghu_siguo_punished &&
+    !flGate.siguo_cave_found &&
+    save.world.npcs?.linghu_chong?.room_id !== "siguo_cliff" &&
+    elapsedDaysGate < 105
+  ) {
+    throw new SoftError(
+      ERROR_CODES.QUEST_NOT_ACTIVE,
+      lang === "en"
+        ? "Linghu Chong has not been sent to Repentance Cliff yet."
+        : "令狐冲尚未被罚上思过崖面壁，此段奇遇尚未启幕。",
+      lang === "en" ? "You can still chat normally with Linghu Chong for background." : "你仍可直接与令狐冲普通交谈打听江湖见闻。"
+    );
+  }
 
   const activeEntry = { id: targetTpl.id };
   if (targetTpl.id === "find_sewing_kit") {
@@ -263,11 +325,12 @@ export function handleTalk({ args, flags = {}, save, worldData, config, rng, act
       "Run: look"
     );
   }
-  if (npcId === "ren_woxing" && !save.world.flags?.meizhuang_cleared) {
+  const renWoxingImprisoned = npcId === "ren_woxing" && !save.world.flags?.meizhuang_cleared;
+  if (renWoxingImprisoned && args[1]) {
     throw new SoftError(
       ERROR_CODES.ACTION_FORBIDDEN_IN_ROOM,
-      "Ren Woxing is imprisoned in the submerged dungeon beneath Plum Manor.",
-      "Defeat Huangzhonggong at Plum Manor (meizhuang) first to unlock the dungeon."
+      "Ren Woxing is still locked behind heavy iron bars in the submerged dungeon; you may talk across the bars for background, but cannot free him, exchange items, or train skills yet.",
+      "Resolve Huangzhonggong at Plum Manor (meizhuang) first to unlock the dungeon (meizhuang_cleared)."
     );
   }
 
@@ -614,6 +677,19 @@ export function handleTalk({ args, flags = {}, save, worldData, config, rng, act
       for (const skillId of tpl.teaches_skills) {
         if (save.player.skills[skillId]) continue;
         const sTpl = worldData.skillsById[skillId];
+        if (renWoxingImprisoned) {
+          lockedSkills.push({
+            skill_id: skillId,
+            skill_name: sTpl?.name?.[lang] ?? skillId,
+            tier: sTpl?.tier ?? 4,
+            missing: [
+              lang === "en"
+                ? "Ren Woxing is still chained behind iron bars (requires meizhuang_cleared)"
+                : "任我行仍被铁锁囚于栅后（须先打通梅庄密道 meizhuang_cleared）",
+            ],
+          });
+          continue;
+        }
         if (formalSectMaster && !npcState.inner_disciple) {
           lockedSkills.push({
             skill_id: skillId,
@@ -834,6 +910,15 @@ export function handleTalk({ args, flags = {}, save, worldData, config, rng, act
         ? { personal_treasures: npcState.personal_treasures }
         : {}),
       ...(lockedSkills.length > 0 ? { locked_skills: lockedSkills } : {}),
+      ...(renWoxingImprisoned
+        ? {
+            imprisoned_across_bars: true,
+            interaction_restriction:
+              lang === "en"
+                ? "Ren Woxing is still chained behind heavy iron bars. You may converse across the bars to learn his identity, past, and Sun Moon Cult background, but you cannot unlock the cell (ren_woxing_freed), exchange items, or learn his martial arts until Plum Manor is resolved (meizhuang_cleared)."
+                : "任我行仍被精铁牢门与沉重铁链锁于湖底黑牢中。你可隔着铁栅与其交谈，打听其身世渊源、被囚十二载的经过与日月神教旧事；但此刻尚无法开锁救人（不会触发 ren_woxing_freed）、不可递物或请教《吸星大法》等绝学，须先了断梅庄黄钟公一节（meizhuang_cleared）。",
+          }
+        : {}),
       ...(availableQuests.length > 0 ? { available_quests: availableQuests } : {}),
       ...(completableQuests.length > 0 ? { completable_quests: completableQuests } : {}),
       boss_defeated_celebration: Boolean(fl.boss_defeated),

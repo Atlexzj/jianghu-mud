@@ -2621,6 +2621,34 @@ test("35. Legacy save NPC sub-room migration and Plum Manor dungeon gate/descrip
     assert.equal(runCli(["go", "north"], tmpDir).ok, false);
     assert.equal(runCli(["go", "fly", "meizhuang_dungeon"], tmpDir).ok, false);
 
+    // Anti-spoiler check on early plain talk: Fangzheng (Day 1) must NOT leak palace_finale; Linghu Chong (Hengyang Day 1) must NOT leak siguo_sword
+    assert.equal(runCli(["go", "fly", "shaolin"], tmpDir).ok, true);
+    const fzEarly = runCli(["talk", "fangzheng"], tmpDir);
+    assert.equal(fzEarly.ok, true);
+    assert.equal((fzEarly.data.available_quests || []).some((q) => q.id === "palace_finale"), false);
+    assert.equal(runCli(["talk", "fangzheng", "quest", "palace_finale"], tmpDir).ok, false);
+    assert.equal(runCli(["go", "fly", "hengyang"], tmpDir).ok, true);
+    const lhcEarly = runCli(["talk", "linghu_chong"], tmpDir);
+    assert.equal(lhcEarly.ok, true);
+    assert.equal((lhcEarly.data.available_quests || []).some((q) => q.id === "siguo_sword"), false);
+    assert.equal(runCli(["go", "fly", "meizhuang"], tmpDir).ok, true);
+
+    // Even if a legacy save was already standing inside meizhuang_dungeon before meizhuang_cleared:
+    // plain talk ren_woxing works across the iron bars for background info without freeing or teaching skills
+    const playerPath = path.join(tmpDir, ".llmd", "saves", "slot_mig", "player.json");
+    const pObj = JSON.parse(fs.readFileSync(playerPath, "utf8"));
+    pObj.room_id = "meizhuang_dungeon";
+    fs.writeFileSync(playerPath, JSON.stringify(pObj, null, 2));
+    const acrossBars = runCli(["talk", "ren_woxing"], tmpDir);
+    assert.equal(acrossBars.ok, true);
+    assert.equal(acrossBars.data.imprisoned_across_bars, true);
+    assert.ok(acrossBars.data.persona && acrossBars.data.interaction_restriction);
+    assert.equal(acrossBars.data.learned_skills.length, 0);
+    assert.equal(acrossBars.context.story_state.resolved_branches.includes("ren_woxing_freed"), false);
+    // Action subcommands remain blocked until meizhuang_cleared
+    assert.equal(runCli(["talk", "ren_woxing", "quest"], tmpDir).ok, false);
+    assert.equal(runCli(["go", "south"], tmpDir).ok, true);
+
     // After meizhuang_cleared: dungeon unlocks, shows present-tense desc and ren_woxing
     assert.equal(runCli(["event-effect", "--branch", "meizhuang_cleared"], tmpDir).ok, true);
     assert.equal(runCli(["go", "north"], tmpDir).ok, true);
