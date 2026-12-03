@@ -358,12 +358,6 @@ export function handleTalk({ args, flags = {}, save, worldData, config, rng, act
     addMemoryEntry(save, "player", note, { pin: false, config, lang });
     addMemoryEntry(save, `npc:${npcId}`, note, { pin: false, config, lang });
 
-    const availableQuests = findAvailableQuestsAtNpc(save, npcId, worldData, lang);
-    const completableQuests = findCompletableQuestsAtNpc(save, npcId, worldData).map(({ tpl }) => ({
-      id: tpl.id,
-      name: tpl.name?.[lang] ?? tpl.name?.zh ?? tpl.id,
-      turn_in_command: `talk ${npcId} quest`,
-    }));
     data = {
       npc_id: npcId,
       npc_name: npcName,
@@ -773,6 +767,12 @@ export function handleTalk({ args, flags = {}, save, worldData, config, rng, act
       ifImpacts.push("heimuya_assault: The joint assault on Black Wood Cliff begins—Dongfang Bubai faces a coordinated siege.");
     }
 
+    const availableQuests = findAvailableQuestsAtNpc(save, npcId, worldData, lang);
+    const completableQuests = findCompletableQuestsAtNpc(save, npcId, worldData).map(({ tpl }) => ({
+      id: tpl.id,
+      name: tpl.name?.[lang] ?? tpl.name?.zh ?? tpl.id,
+      turn_in_command: `talk ${npcId} quest`,
+    }));
     data = {
       npc_id: npcId,
       npc_name: tpl.name[lang] ?? tpl.name.zh,
