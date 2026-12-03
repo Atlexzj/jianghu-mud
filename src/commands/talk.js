@@ -18,6 +18,32 @@ import { persistSave } from "../storage.js";
 import { ensureStoryDb, syncWorldStoryOnTimeAdvance } from "../story_db.js";
 import { advanceTime } from "../time.js";
 
+function findAvailableQuestsAtNpc(save, npcId, worldData, lang = "zh") {
+  const activeIds = new Set((save.world.quests?.active || []).map((q) => q.id));
+  const doneToday = new Set(save.world.quests?.completed_today || []);
+  const elapsedDays = Math.floor((save.world?.time?.total_ke ?? 0) / 96);
+  const db = ensureStoryDb(save);
+  const available = [];
+  for (const q of worldData.quests || []) {
+    if (q.giver !== npcId) continue;
+    if (activeIds.has(q.id)) continue;
+    if (q.type !== "story_branch" && doneToday.has(q.id)) continue;
+    if (q.type === "story_branch") {
+      const node = db.nodes?.[q.id];
+      if (node?.status === "resolved") continue;
+      if (q.id === "fuwei_crisis" && elapsedDays < 60 && !save.world.flags?.fuwei_saved) continue;
+      if (q.id === "golden_basin" && elapsedDays < 90 && !save.world.flags?.liu_qu_saved) continue;
+    }
+    available.push({
+      id: q.id,
+      name: q.name?.[lang] ?? q.name?.zh ?? q.id,
+      desc: q.desc?.[lang] ?? q.desc?.zh ?? "",
+      accept_command: `talk ${npcId} quest`,
+    });
+  }
+  return available;
+}
+
 function findCompletableQuestsAtNpc(save, npcId, worldData) {
   const active = save.world.quests?.active || [];
   const matches = [];
@@ -332,6 +358,12 @@ export function handleTalk({ args, flags = {}, save, worldData, config, rng, act
     addMemoryEntry(save, "player", note, { pin: false, config, lang });
     addMemoryEntry(save, `npc:${npcId}`, note, { pin: false, config, lang });
 
+    const availableQuests = findAvailableQuestsAtNpc(save, npcId, worldData, lang);
+    const completableQuests = findCompletableQuestsAtNpc(save, npcId, worldData).map(({ tpl }) => ({
+      id: tpl.id,
+      name: tpl.name?.[lang] ?? tpl.name?.zh ?? tpl.id,
+      turn_in_command: `talk ${npcId} quest`,
+    }));
     data = {
       npc_id: npcId,
       npc_name: npcName,
@@ -789,7 +821,7 @@ export function handleTalk({ args, flags = {}, save, worldData, config, rng, act
                   perception_note:
                     lang === "en"
                       ? "This NPC believes you are an ordinary mortal Jianghu wanderer; do NOT let them mention flying swords, Daoist magic, or Sword Immortal identity unless revealed."
-                      : "此 NPC 仅视你为寻常江湖凡人；在玩家主动亮明身份或当面施展仙法前，严禁让其提及飞剑、道法、穿越或剑仙身份。",
+                      : "【仅GM幕后参考，勿写入正文括号】此 NPC 仅视你为寻常江湖凡人；在玩家主动亮明身份或当面施展仙法前，严禁让其提及飞剑、道法、穿越或剑仙身份。",
                 }
               : {}),
           }
@@ -802,6 +834,8 @@ export function handleTalk({ args, flags = {}, save, worldData, config, rng, act
         ? { personal_treasures: npcState.personal_treasures }
         : {}),
       ...(lockedSkills.length > 0 ? { locked_skills: lockedSkills } : {}),
+      ...(availableQuests.length > 0 ? { available_quests: availableQuests } : {}),
+      ...(completableQuests.length > 0 ? { completable_quests: completableQuests } : {}),
       boss_defeated_celebration: Boolean(fl.boss_defeated),
       ...(ifImpacts.length > 0 ? { if_impacts: ifImpacts } : {}),
       world_if_flags: {

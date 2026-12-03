@@ -114,6 +114,64 @@ export function buildCanonGuardrail(save, lang = "zh") {
   return lang === "en" ? `[Kernel Anchor] ${parts.join(" | ")}` : `【内核硬锚点】${parts.join("；")}。`;
 }
 
+function computeJianghuReputation(save, lang = "zh") {
+  const player = save.player || {};
+  const flags = save.world?.flags || {};
+  if (flags.huang_shang_defeated) {
+    return lang === "en" ? "Peerless Sovereign" : "天下第一";
+  }
+  if (player.faction_title) {
+    return player.faction_title;
+  }
+  const exp = Number(player.exp ?? 0);
+  if (exp >= 5000) return lang === "en" ? "Martial Grandmaster" : "武林泰斗";
+  if (exp >= 2500) return lang === "en" ? "Famed Master" : "名震江湖";
+  if (exp >= 1200) return lang === "en" ? "Renowned Hero" : "一方豪杰";
+  if (exp >= 500) return lang === "en" ? "Seasoned Fighter" : "江湖好手";
+  if (exp >= 150) return lang === "en" ? "Rising Blade" : "小有名气";
+  return lang === "en" ? "Wandering Youth" : "寻常侠少";
+}
+
+function collectActiveErrands(save, worldData, lang = "zh") {
+  const titles = [];
+  const seen = new Set();
+  const pushTitle = (t) => {
+    const clean = String(t || "").trim();
+    if (clean && !seen.has(clean)) {
+      seen.add(clean);
+      titles.push(clean);
+    }
+  };
+
+  // 1. Active Yamen / Escort board tasks
+  for (const t of save.world?.board_state?.active || []) {
+    pushTitle(t.title);
+  }
+  // 2. Active Sect outside-sect trials
+  for (const m of save.world?.sect_mission_state?.active || []) {
+    pushTitle(m.title);
+  }
+  // 3. Active GM dynamic quests
+  const dynQuests = save.story_db?.dynamic_quests || {};
+  for (const q of Object.values(dynQuests)) {
+    if (q && q.status === "active") {
+      pushTitle(q.title);
+    }
+  }
+  // 4. Active fixed micro-quests & story-branch quests (stored in save.world.quests.active array)
+  const fixedActive = Array.isArray(save.world?.quests?.active) ? save.world.quests.active : [];
+  for (const q of fixedActive) {
+    if (!q?.id) continue;
+    const tpl = worldData?.questsById?.[q.id];
+    pushTitle(tpl?.name?.[lang] ?? tpl?.name?.zh ?? tpl?.title?.[lang] ?? tpl?.title?.zh ?? q.id);
+  }
+
+  if (titles.length === 0) {
+    return lang === "en" ? "None" : "无";
+  }
+  return titles.join(lang === "en" ? ", " : "、");
+}
+
 export function buildHud(save, worldData) {
   const { meta, player, world } = save;
   const lang = meta.lang === "en" ? "en" : "zh";
@@ -130,6 +188,8 @@ export function buildHud(save, worldData) {
     jingli: `${player.stats.jingli}/${player.stats.jingli_max}`,
     food: immortal ? SHUSHAN_FOOD_DISPLAY : player.stats.food,
     silver: player.silver,
+    reputation: computeJianghuReputation(save, lang),
+    active_errands: collectActiveErrands(save, worldData, lang),
   };
 
   if (immortal && player.faction_title) {
